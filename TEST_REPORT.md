@@ -48,7 +48,15 @@
 - Local HTTP server-এ 16টা asset path — সব 200, কোনোটা খালি নয়
 
 ## Live যাচাই
-- (publish-এর পর update করা হবে)
+- Push: commit `8d06224` (v2 upgrade, 49 ফাইল) + `932b05c` (sidebar order + category + audit)
+- https://wkazisan.github.io/wattwise/ — live, নতুন version serve হচ্ছে
+  (live `assets/js/modules/motor.js`-এ categoryসহ নতুন module পাওয়া গেছে)
+- http://wkazisan.pro.bd/wattwise/ — live, একই নতুন `app.js`
+  (sidebar-এ Calculator তালিকা প্রধান পেজের আগে — live code-এ যাচাই করা)
+- GitHub Actions workflow ফাইল (`.github/workflows/test.yml`) repo-তে আছে local-এ,
+  কিন্তু GitHub App-এর workflow permission না থাকায় push-এ 403 এসেছে —
+  Zisan GitHub web থেকে ফাইলটা যোগ করলে বা App-কে workflows permission দিলে
+  push-এই test চলবে। ততদিন `npm run check` local-এই ভরসা।
 
 ## জানা সীমাবদ্ধতা
 - Cable ampacity table এখনো "যাচাই বাকি" (IEC 60364-5-52 ভিত্তি, catalogue মেলানো বাকি)
