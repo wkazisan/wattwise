@@ -1,0 +1,17 @@
+"use strict";
+/* ============================================================
+   WattWise — site config
+   UI বদলাতে চাইলে শুধু এই ফাইলটা edit করো:
+   নাম, tagline, রঙ, default theme, footer — সব এখান থেকে আসে।
+   ============================================================ */
+window.WW_CONFIG = {
+  name: "WattWise",
+  tagline: "বাংলাদেশের Electrical Calculation",
+  footer: "BNBC 2020 · DESCO · BERC — প্রাথমিক নকশা সহায়ক হিসাব",
+  defaultTheme: "auto",            // "auto" | "light" | "dark"
+  colors: {                        // যেকোনো CSS রঙ বসানো যাবে (#hex)
+    accent: "#f5b301",             // প্রধান highlight (amber)
+    teal:   "#0e7c86",             // দ্বিতীয় রঙ
+    navy:   "#0b1f3a"              // sidebar / result প্যানেলের গাঢ় রঙ
+  }
+};
