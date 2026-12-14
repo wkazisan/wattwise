@@ -8,6 +8,8 @@ window.WW_CONFIG = {
   name: "WattWise",
   tagline: "বাংলাদেশের Electrical Calculation",
   footer: "BNBC 2020 · DESCO · BERC — প্রাথমিক নকশা সহায়ক হিসাব",
+  repo: "https://github.com/wkazisan/wattwise",   // open source repo
+  credit: "Open Source (MIT) · Built with Muse AI",
   defaultTheme: "auto",            // "auto" | "light" | "dark"
   colors: {                        // যেকোনো CSS রঙ বসানো যাবে (#hex)
     accent: "#f5b301",             // প্রধান highlight (amber)

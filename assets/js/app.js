@@ -196,7 +196,9 @@ function renderNav(){
     return '<button class="navitem'+(page===m[0]?' on':'')+'" data-go="'+m[0]+'">'+ic(m[2])+m[1]+
       (m[0]==='library'?'<span class="badge">36</span>':m[0]==='report'&&report.length?'<span class="badge">'+report.length+'</span>':'')+'</button>';
   }).join('');
-  h+='<div class="sidefoot">'+esc((window.WW_CONFIG||{}).footer||'')+'</div>';
+  h+='<div class="sidefoot">'+esc(cfg.footer||'')+
+    '<br>'+esc(cfg.credit||'Open Source (MIT) · Built with Muse AI')+
+    (cfg.repo?'<br><a href="'+esc(cfg.repo)+'" target="_blank" rel="noopener" style="color:var(--amber)">Contribute on GitHub</a>':'')+'</div>';
   $('#sidebar').innerHTML=h;
   $('#bottomnav').innerHTML=MAIN_NAV.map(function(m){
     var on=page===m[0]||(m[0]==='library'&&TOOLS[page]);
@@ -996,7 +998,11 @@ function pgSettings(){
   '<div class="pt">'+ic('layout')+'<div><b>একক</b><small>দৈর্ঘ্য মিটারে, উচ্চতা cm-এ — সব পেজে একই</small></div><span class="h">মিটার · cm</span></div>'+
   '<div class="pt">'+ic('bolt')+'<div><b>Voltage</b><small>বাংলাদেশের সরবরাহ</small></div><span class="h">230 / 400 V</span></div>'+
   '<div class="pt">'+ic('book')+'<div><b>নিয়ম</b><small>BNBC 2020 Part 8 · DESCO ২০২১ · BERC</small></div></div>'+
-  '</div></div>';
+  '</div></div>'+
+  '<div class="card" style="max-width:620px;margin-top:16px"><h2>Open Source</h2>'+
+  '<p class="hint">'+esc((window.WW_CONFIG||{}).credit||'Open Source (MIT) · Built with Muse AI')+
+  ' — যে কেউ contribute করতে পারবে: নতুন calculator, যেকোনো দেশের হিসাব, যেকোনো ভাষা।</p>'+
+  '<a class="btn navy" href="'+esc((window.WW_CONFIG||{}).repo||'https://github.com/wkazisan/wattwise')+'" target="_blank" rel="noopener">'+ic('grid')+'Contribute on GitHub</a></div>';
 }
 
 /* ================= render & events ================= */

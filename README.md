@@ -1,8 +1,27 @@
-# WattWise ⚡
+# WattWise ⚡ — Open Source Electrical Calculator
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tests](https://github.com/wkazisan/wattwise/actions/workflows/test.yml/badge.svg)](https://github.com/wkazisan/wattwise/actions/workflows/test.yml)
 
 **বাংলাদেশের নিয়মে সব electrical হিসাব** — BNBC 2020, DESCO নীতিমালা ও BERC tariff অনুযায়ী।
+An open-source electrical calculation website: load, cable sizing, voltage drop,
+MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
+solar-ready modules — built for Bangladesh first, open to every country and language.
 
-🌐 Live: https://wkazisan.github.io/wattwise/
+🌐 **Live:** https://wkazisan.github.io/wattwise/ · http://wkazisan.pro.bd/wattwise/
+
+> **Open Source (MIT) · Built with Muse AI**
+>
+> যে কেউ contribute করতে পারবে — নতুন calculator, **যেকোনো দেশের হিসাব**
+> (country pack), **যেকোনো ভাষা** (i18n)। শুরু করতে [CONTRIBUTING.md](CONTRIBUTING.md) পড়ুন।
+
+## Contribute / অংশ নিন
+
+- 🧮 **New calculator** — one file in `assets/js/modules/` (template included), page auto-generated
+- 🌍 **New country** — copy `assets/js/data/countries/_template.js` (Bangladesh `bd.js` is the example): your voltage, code clauses, tariff slabs
+- 🗣️ **New language** — copy `assets/js/i18n/_template.js` (Bangla `bn.js` is the example)
+- ✅ Every value needs a **source/clause**; unverified values are marked **"যাচাই বাকি"** (unverified), never claimed as law
+- 🧪 `npm install && npm run check` — TypeScript build + all tests must pass
 
 ## কী আছে
 
@@ -12,6 +31,7 @@
 - দৈর্ঘ্য **মিটারে**, উচ্চতা **cm-এ** (switch 120, socket 30, kitchen 110, AC 200, DB 165, geyser 180)
 - প্রতিটা page-এ **Clear** button — শুধু বসানো তথ্য মুছবে, সূত্র/default নয়
 - **PWA:** ফোনে install করা যায়, offline-এও হিসাব চলে
+- **Data export/import:** Report থেকে JSON / CSV / TXT export, Print/PDF, আর JSON import করে আগের হিসাব ফিরিয়ে আনা
 - Dark/light theme, বাংলা interface
 
 ## যাচাই করা মান
@@ -25,6 +45,8 @@
 
 ## Docs
 
+- [Contributing](CONTRIBUTING.md) — calculator / country pack / language যোগ করার নিয়ম
+- [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog / কাজের রেকর্ড](CHANGELOG.md)
 - [নতুন calculation যোগ করা](docs/ADDING_A_MODULE.md) — এক ফাইলেই নতুন calculator, মূল code ছোঁয়া লাগে না
 - [UI বদলানো](docs/EDITING_UI.md) — নাম/রঙ/theme এক ফাইল থেকে (`assets/js/site.config.js`)
 - [প্রতিটা module-এর calculation system diagram](docs/module-diagrams.html)
@@ -45,3 +67,13 @@ Dynamic architecture, কিন্তু site দেখতে কোনো build
 ```bash
 npm install && npm run check   # TypeScript build + সব test
 ```
+
+## Keywords
+
+electrical-calculator · open-source · bangladesh · bnbc · electrical-engineering ·
+cable-sizing · voltage-drop · solar-pv · power-factor · earthing · typescript ·
+pwa · calculator · energy · i18n · load-calculation · mcb · transformer · desco · berc
+
+## License
+
+[MIT](LICENSE) © 2026 Waiz Kuruni Ahmed Zisan (wkazisan). **Built with Muse AI.**

@@ -7,7 +7,11 @@
 
 ## 14 December 2026
 
-### v2.1 — হিসাবের data export / import
+### v2.1 — হিসাবের data export / import + Open Source ঘোষণা
+- **ঘোষণা:** WattWise এখন **open source (MIT License)** — যে কেউ contribute করতে পারবে: নতুন calculator, যেকোনো দেশের হিসাব (country pack), যেকোনো ভাষা (i18n)
+- **যোগ:** `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, GitHub issue/PR template
+- **যোগ:** Country pack কাঠামো (`assets/js/data/countries/` — template + BD উদাহরণ) আর language pack কাঠামো (`assets/js/i18n/` — template + বাংলা)
+- **যোগ:** Site-এ "Open Source (MIT) · Built with Muse AI · Contribute on GitHub" credit (sidebar footer + Settings)
 - **যোগ:** Report page-এ **JSON export** — সব calculator-এর input (registry moduleসহ), report আর summary এক ফাইলে (`WattWise-export-তারিখ-সময়.json`)
 - **যোগ:** **JSON import** — আগের export ফাইল বেছে নিলে input আর report হুবহু ফিরে আসে; ভুল ফাইলে Bangla error
 - **যোগ:** **CSV export** — Excel/Google Sheet-এ খোলে, Bangla ঠিক দেখায় (UTF-8 BOM)

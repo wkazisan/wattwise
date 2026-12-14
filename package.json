@@ -12,5 +12,37 @@
   "devDependencies": {
     "jsdom": "^31.3.0",
     "typescript": "^5.9.0"
-  }
+  },
+  "license": "MIT",
+  "author": "Waiz Kuruni Ahmed Zisan (wkazisan)",
+  "homepage": "https://wkazisan.github.io/wattwise/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wkazisan/wattwise.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wkazisan/wattwise/issues"
+  },
+  "keywords": [
+    "electrical-calculator",
+    "open-source",
+    "bangladesh",
+    "bnbc",
+    "electrical-engineering",
+    "cable-sizing",
+    "voltage-drop",
+    "solar-pv",
+    "power-factor",
+    "earthing",
+    "typescript",
+    "pwa",
+    "calculator",
+    "energy",
+    "i18n",
+    "load-calculation",
+    "mcb",
+    "transformer",
+    "desco",
+    "berc"
+  ]
 }
