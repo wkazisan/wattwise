@@ -1,0 +1,43 @@
+# WattWise — কাজের রেকর্ড (CHANGELOG)
+
+কবে কী কাজ হলো, তার তালিকা। নতুন কাজ হলে সবার ওপরে নতুন তারিখের entry যোগ হবে।
+ফরম্যাট: তারিখ — কী যোগ/বদল হলো (যোগ / বদল / ঠিক / যাচাই)
+
+---
+
+## 14 December 2026
+
+### v2.0 — Dynamic architecture + Phase 2 calculator
+- **বদল:** এক ফাইলের site ভেঙে dynamic কাঠামো — `index.html` shell + `assets/css/app.css` + `assets/js/app.js`
+- **যোগ:** `assets/js/site.config.js` — নাম, tagline, রঙ, theme, footer এক ফাইল থেকে বদলানো যায়
+- **যোগ:** `assets/js/data.js` — tariff slab, cable table, যন্ত্রের তালিকা এক জায়গায়
+- **যোগ:** Module registry (`assets/js/modules/`) — এক ফাইল = এক calculator, page নিজে তৈরি হয়; Bangla template ফাইলসহ
+- **যোগ:** ৫টা নতুন Phase 2 calculator — Phase Balancing (#10), Lighting (#11), Motor (#12), UPS/IPS ও Battery (#14), PLC Analog Scaling (#34)। মোট সচল calculator ১৫টা
+- **যোগ:** TypeScript calculation engine (`src/engine/`) — Watt/Ampere/Volt আলাদা type, ভুল একক compile-এ ধরা পড়ে
+- **যোগ:** 36টা test (engine 20 + page 9 + site 7) — সব pass
+- **যোগ:** GitHub Actions auto-test — push হলেই test নিজে চলে
+- **বদল:** Sidebar-এ calculator তালিকা আগে, "প্রধান পেজ" অংশ নিচে
+- **যোগ:** SEO (sitemap, robots, share preview), PWA offline cache v2
+- **যোগ:** গাইড — `docs/ADDING_A_MODULE.md`, `docs/EDITING_UI.md`, `TEST_REPORT.md`
+- **যাচাই:** Drive-এর সব ফাইল audit — Sheet Bill tab-এ পুরনো rate আছে (ঠিক করা বাকি), বাকি মিল আছে
+
+### v1.0 — প্রথম প্রকাশ
+- **যোগ:** GitHub repo `wkazisan/wattwise` তৈরি, website push
+- **যোগ:** GitHub Pages চালু — live: wkazisan.github.io/wattwise (wkazisan.pro.bd/wattwise-এও চলে)
+- **যোগ:** ১০টা calculator — Load, Cable+Voltage Drop, Protection, Earthing, বিল, PF/PFI, Transformer, DESCO Load, বাসা Layout ও DB, Basic Tools
+- **যোগ:** Final Plan page, Calculator Library (36 module), Report, Reference, Settings; dark/light theme; ফোনে install (PWA) + offline
+- **যাচাই:** BERC June-2026 tariff, BNBC voltage drop 2.5%, net metering 100%, MCB curve, RCD — সব মান যাচাই করে বসানো
+- **যোগ:** 36 module-এর calculation diagram page (`docs/module-diagrams.html`)
+
+### এর আগের কাজ (Drive-এ)
+- 258 calculation-এর তালিকা, 36 module-এর plan (MVP 9, Phase 2: 14, Phase 3: 13)
+- Google Sheet (13 tab) — formulaসহ হিসাবের খসড়া
+- UI prototype — select-system, final value + suggestion একসঙ্গে, Clear বোতাম
+
+---
+
+## বাকি কাজ (পরের ধাপ)
+- Phase 2-র বাকি ৮টা + Phase 3-র ১৩টা calculator বানানো
+- Sheet Bill tab-এর পুরনো rate ঠিক করা (অনুমতি পেলে)
+- GitHub Pages-এ Enforce HTTPS চালু করা
+- Result share link, print/PDF report
