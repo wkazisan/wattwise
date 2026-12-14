@@ -280,3 +280,14 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
 .brand b{display:block;color:#fff;font-size:18px;line-height:1.15}
 .brand small{display:block;color:#7e97b8;font-size:12px;line-height:1.3}
 .sidefoot{margin:22px 10px 0;padding-top:12px;border-top:1px solid var(--navy2);color:#7e97b8;font-size:12px;line-height:1.5}
+
+/* ---------- print / PDF (শুধু report অংশ) ---------- */
+@media print{
+  .sidebar,.bottomnav,.toast,.no-print,.phead .acts{display:none!important}
+  body{background:#fff}
+  .shell{display:block}
+  main{padding:0;max-width:none}
+  .repitem,.card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  .notice{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}

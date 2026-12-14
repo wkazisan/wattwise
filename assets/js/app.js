@@ -24,6 +24,8 @@ var P={
  arrow:'<path d="M4 12h15M14 6.5 19.5 12 14 17.5"/>',
  back:'<path d="M20 12H5M10 6.5 4.5 12 10 17.5"/>',
  download:'<path d="M12 3.5V15M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/>',
+ upload:'<path d="M12 15V3.5M7 8.5l5-5 5 5"/><path d="M4 19.5h16"/>',
+ print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M7 13.5h10v7H7z"/>',
  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
  warn:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.4h.01"/>',
  bulb:'<path d="M9 18h6M10 21.5h4"/><path d="M12 3a6.5 6.5 0 0 0-3.7 11.8c.7.6 1.2 1.4 1.4 2.2h4.6c.2-.8.7-1.6 1.4-2.2A6.5 6.5 0 0 0 12 3z"/>',
@@ -814,24 +816,104 @@ function pgReport(){
   var h=head('Report','যে calculator থেকে “Report-এ যোগ” চেপেছেন, সব এখানে এক জায়গায়।','report');
   if(!report.length)return h+'<div class="card" style="text-align:center;padding:38px 20px">'+
     '<div style="color:var(--amber-ink)">'+ic('file')+'</div><h2 style="margin:10px 0 6px">এখনো কিছু যোগ হয়নি</h2>'+
-    '<p style="color:var(--muted);margin-bottom:18px">Load থেকে শুরু করুন — ফল এলে “Report-এ যোগ” চাপলেই এখানে জমবে।</p>'+
-    '<button class="btn primary" data-go="load">'+ic('bolt')+'Load Calculator খুলুন</button></div>';
+    '<p style="color:var(--muted);margin-bottom:18px">Load থেকে শুরু করুন — ফল এলে “Report-এ যোগ” চাপলেই এখানে জমবে। আগের export থাকলে নিচে import করুন।</p>'+
+    '<button class="btn primary" data-go="load">'+ic('bolt')+'Load Calculator খুলুন</button></div>'+exportCard();
   h+=report.map(function(r,i){
     return '<div class="repitem"><h3>'+ic(TOOLS[r.pg]?TOOLS[r.pg].i:'bolt')+'<span style="flex:1">'+esc(r.t)+'</span>'+
-      '<button class="btn small" data-go="'+r.pg+'">আবার খুলুন</button>'+
-      '<button class="iconbtn" data-act="delrep" data-i="'+i+'" aria-label="Report থেকে বাদ দিন" style="height:38px">'+ic('x')+'</button></h3>'+
+      '<button class="btn small no-print" data-go="'+r.pg+'">আবার খুলুন</button>'+
+      '<button class="iconbtn no-print" data-act="delrep" data-i="'+i+'" aria-label="Report থেকে বাদ দিন" style="height:38px">'+ic('x')+'</button></h3>'+
       '<ul>'+r.lines.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul></div>';
   }).join('');
-  h+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:6px">'+
-    '<button class="btn primary" data-act="dlreport">'+ic('download')+'Report নামিয়ে নিন</button>'+
-    '<button class="btn" data-act="copyreport">'+ic('copy')+'লেখা copy করুন</button></div>'+
-    '<div style="margin-top:16px">'+noticeBox()+'</div>';
+  h+=exportCard()+'<div style="margin-top:16px">'+noticeBox()+'</div>';
   return h;
 }
 function reportText(){
   return 'WattWise — হিসাবের Report\n'+'='.repeat(30)+'\n\n'+report.map(function(r){
     return r.t+'\n'+r.lines.map(function(l){return '  • '+l;}).join('\n');}).join('\n\n')+
     '\n\nপ্রাথমিক নকশা সহায়ক হিসাব। “যাচাই বাকি” মান অফিসিয়াল সূত্রে মেলানো হয়নি — চূড়ান্ত অনুমোদন লাইসেন্সপ্রাপ্ত প্রকৌশলীর।\n';
+}
+
+
+/* ================= export / import =================
+   হিসাবের data নামানো (JSON/CSV/TXT/Print) আর আগের JSON থেকে ফিরিয়ে আনা।
+   JSON-এ সব calculator-এর input (registry moduleসহ), report আর summary থাকে —
+   import করলে হুবহু আগের অবস্থা ফিরে আসে, data হারায় না। */
+function exportStamp(d){
+  d=d||new Date();
+  function p2(x){return String(x).padStart(2,'0');}
+  return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes());
+}
+function deepCopy(o){return JSON.parse(JSON.stringify(o));}
+function buildExportData(now){
+  var inputs={};
+  Object.keys(S).forEach(function(k){if(k.charAt(0)!=='_')inputs[k]=deepCopy(S[k]);});
+  var sums={};
+  Object.keys(summaries).forEach(function(k){if(summaries[k])sums[k]=deepCopy(summaries[k]);});
+  return {app:'WattWise',kind:'wattwise-export',version:1,
+    exportedAt:(now||new Date()).toISOString(),
+    report:deepCopy(report),inputs:inputs,summaries:sums};
+}
+function exportJSONText(){return JSON.stringify(buildExportData(),null,2);}
+function csvCell(v){
+  v=String(v==null?'':v);
+  return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function exportCSVText(){
+  var rows=[['Calculator','বিবরণ']];
+  report.forEach(function(r){(r.lines||[]).forEach(function(l){rows.push([r.t,l]);});});
+  /* BOM: Excel-এ Bangla ঠিক দেখানোর জন্য */
+  return '\uFEFF'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n')+'\r\n';
+}
+function parseImport(text){
+  var d;
+  try{d=JSON.parse(text);}catch(e){throw new Error('ফাইলটা পড়া যায়নি — WattWise-এর JSON export ফাইল বেছে নিন।');}
+  if(!d||typeof d!=='object'||d.kind!=='wattwise-export'||!d.inputs||typeof d.inputs!=='object'||Array.isArray(d.inputs))
+    throw new Error('এটা WattWise export ফাইল নয় — আগের নামানো JSON ফাইলটা বেছে নিন।');
+  if(!Array.isArray(d.report))d.report=[];
+  d.report=d.report.filter(function(r){return r&&typeof r.t==='string'&&Array.isArray(r.lines);})
+    .map(function(r){return {pg:String(r.pg||''),t:r.t,lines:r.lines.map(String)};});
+  if(!d.summaries||typeof d.summaries!=='object'||Array.isArray(d.summaries))d.summaries={};
+  return d;
+}
+function applyImport(d){
+  var base=defaults(),next={};
+  Object.keys(base).forEach(function(k){
+    next[k]=(d.inputs[k]&&typeof d.inputs[k]==='object'&&!Array.isArray(d.inputs[k]))
+      ?Object.assign({},base[k],deepCopy(d.inputs[k])):base[k];
+  });
+  /* ভবিষ্যতের/অচেনা module-এর input-ও রেখে দেওয়া হয় */
+  Object.keys(d.inputs).forEach(function(k){
+    if(!(k in next)&&k.charAt(0)!=='_'&&d.inputs[k]&&typeof d.inputs[k]==='object')
+      next[k]=deepCopy(d.inputs[k]);
+  });
+  S=next;
+  report=deepCopy(d.report);
+  summaries={};
+  Object.keys(d.summaries).forEach(function(k){
+    var v=d.summaries[k];
+    if(v&&typeof v.t==='string'&&Array.isArray(v.lines))
+      summaries[k]={t:v.t,lines:v.lines.map(String)};
+  });
+  applyTheme();
+}
+function downloadFile(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function exportCard(){
+  return '<div class="card no-print" style="margin-top:16px"><h2>Data export / import</h2>'+
+    '<p class="hint">সব হিসাবের data নামিয়ে রাখুন — JSON ফাইলটা পরে import করলে input আর report হুবহু ফিরে আসবে। CSV Excel/Google Sheet-এ খুলবে।</p>'+
+    '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
+    '<button class="btn primary" data-act="expjson">'+ic('download')+'JSON export</button>'+
+    '<button class="btn" data-act="expcsv">'+ic('download')+'CSV export</button>'+
+    '<button class="btn" data-act="dlreport">'+ic('download')+'TXT report</button>'+
+    '<button class="btn" data-act="printreport">'+ic('print')+'Print / PDF</button>'+
+    '<button class="btn" data-act="copyreport">'+ic('copy')+'লেখা copy করুন</button>'+
+    '<button class="btn navy" data-act="importreport">'+ic('upload')+'JSON import</button>'+
+    '<input type="file" id="importfile" accept=".json,application/json" hidden aria-label="WattWise JSON export ফাইল বেছে নিন">'+
+    '</div></div>';
 }
 
 /* ================= Reference ================= */
@@ -1032,10 +1114,20 @@ document.addEventListener('click',function(e){
     toast('Cable-এর ফল Protection-এ বসানো হয়েছে');
   }
   else if(act==='dlreport'){
-    var blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='WattWise-report.txt';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    downloadFile('WattWise-report-'+exportStamp()+'.txt',reportText(),'text/plain;charset=utf-8');
+    toast('TXT report নামানো হয়েছে');
+  }
+  else if(act==='expjson'){
+    downloadFile('WattWise-export-'+exportStamp()+'.json',exportJSONText(),'application/json;charset=utf-8');
+    toast('JSON export নামানো হয়েছে — পরে import করে ফিরিয়ে আনা যাবে');
+  }
+  else if(act==='expcsv'){
+    downloadFile('WattWise-report-'+exportStamp()+'.csv',exportCSVText(),'text/csv;charset=utf-8');
+    toast('CSV নামানো হয়েছে — Excel/Sheet-এ খুলবে');
+  }
+  else if(act==='printreport'){window.print();}
+  else if(act==='importreport'){
+    var fi=document.getElementById('importfile');if(fi)fi.click();
   }
   else if(act==='copyreport'){
     var txt=reportText();
@@ -1044,6 +1136,24 @@ document.addEventListener('click',function(e){
     else toast('Copy করা যায়নি — নামিয়ে নিন');
   }
 });
+
+document.addEventListener('change',function(e){
+  if(!e.target||e.target.id!=='importfile')return;
+  var file=e.target.files&&e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      applyImport(parseImport(String(reader.result||'')));
+      page='report';render();
+      toast('Import হয়েছে — আগের হিসাব ফিরে এসেছে ('+report.length+'টি report)');
+    }catch(err){toast(err.message||'Import করা যায়নি — ফাইলটা দেখে নিন।');}
+  };
+  reader.onerror=function(){toast('ফাইলটা পড়া যায়নি — আবার চেষ্টা করুন।');};
+  reader.readAsText(file);
+});
+
 /* ================= dynamic modules (registry) =================
    assets/js/modules/*.js-এ WW.register() করা calculatorগুলো
    এখানে নিজে নিজে site-এ যোগ হয় — নতুন module-এ app.js ছোঁয়া লাগে না। */

@@ -7,6 +7,14 @@
 
 ## 14 December 2026
 
+### v2.1 — হিসাবের data export / import
+- **যোগ:** Report page-এ **JSON export** — সব calculator-এর input (registry moduleসহ), report আর summary এক ফাইলে (`WattWise-export-তারিখ-সময়.json`)
+- **যোগ:** **JSON import** — আগের export ফাইল বেছে নিলে input আর report হুবহু ফিরে আসে; ভুল ফাইলে Bangla error
+- **যোগ:** **CSV export** — Excel/Google Sheet-এ খোলে, Bangla ঠিক দেখায় (UTF-8 BOM)
+- **যোগ:** **Print / PDF** — শুধু report অংশ ছাপা হয়, sidebar/nav আসে না
+- **বদল:** TXT report-এর নামে তারিখ-সময় যোগ; service worker cache v3
+- **যোগ:** export/import-এর 6টা test — মোট 42টা test, সব pass
+
 ### v2.0 — Dynamic architecture + Phase 2 calculator
 - **বদল:** এক ফাইলের site ভেঙে dynamic কাঠামো — `index.html` shell + `assets/css/app.css` + `assets/js/app.js`
 - **যোগ:** `assets/js/site.config.js` — নাম, tagline, রঙ, theme, footer এক ফাইল থেকে বদলানো যায়
@@ -40,4 +48,4 @@
 - Phase 2-র বাকি ৮টা + Phase 3-র ১৩টা calculator বানানো
 - Sheet Bill tab-এর পুরনো rate ঠিক করা (অনুমতি পেলে)
 - GitHub Pages-এ Enforce HTTPS চালু করা
-- Result share link, print/PDF report
+- Result share link
