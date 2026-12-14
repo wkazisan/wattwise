@@ -72,3 +72,11 @@ test("Report-এ নতুন module যোগ হয়", () => {
   go("report");
   assert.match(pageText(), /Motor/);
 });
+
+test("Sidebar order: calculator আগে, প্রধান পেজ নিচে", () => {
+  const side = doc.querySelector("#sidebar").innerHTML;
+  assert.ok(side.indexOf("Calculator — এখনই চলছে") < side.indexOf("প্রধান পেজ"));
+  assert.ok(side.indexOf('data-go="motor"') < side.indexOf('data-go="plan"'));
+  // mobile bottom nav-এ প্রধান পেজই থাকে
+  assert.ok(doc.querySelector("#bottomnav").textContent.includes("Library"));
+});

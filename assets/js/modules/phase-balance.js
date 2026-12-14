@@ -2,6 +2,7 @@
 /* Module 10 — Phase Balancing (Phase 2) */
 WW.register({
   id: "phasebal", moduleNo: 10, name: "Phase Balancing", icon: "gauge",
+  category: "বাসা ও ভবন",
   desc: "R/Y/B তিন phase-এর load দিলে imbalance %, neutral current আর কোন phase থেকে load সরাতে হবে।",
   inputs: [
     { k: "r", label: "R phase load", unit: "kW", type: "number", ph: "যেমন 4.5" },

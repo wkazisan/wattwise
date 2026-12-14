@@ -185,12 +185,14 @@ var MAIN_NAV=[['plan','Final Plan','check'],['home','Home','home'],['library','C
 function renderNav(){
   var cfg=window.WW_CONFIG||{};
   var h='<div class="brand"><span class="blogo">'+ic('bolt')+'</span><div><b>'+esc(cfg.name||'WattWise')+'</b><small>'+esc(cfg.tagline||'')+'</small></div></div>';
+  /* sidebar order (Zisan-এর নির্দেশ): আগে calculator তালিকা, নিচে প্রধান পেজ।
+     Mobile-এ bottom nav-এ প্রধান পেজই থাকে — thumb-এর কাছে। */
+  h+='<div class="grp">Calculator — এখনই চলছে</div>'+TOOL_ORDER.map(function(k){
+    return '<button class="navitem'+(page===k?' on':'')+'" data-go="'+k+'">'+ic(TOOLS[k].i)+TOOLS[k].n+'</button>';
+  }).join('');
   h+='<div class="grp">প্রধান পেজ</div>'+MAIN_NAV.map(function(m){
     return '<button class="navitem'+(page===m[0]?' on':'')+'" data-go="'+m[0]+'">'+ic(m[2])+m[1]+
       (m[0]==='library'?'<span class="badge">36</span>':m[0]==='report'&&report.length?'<span class="badge">'+report.length+'</span>':'')+'</button>';
-  }).join('');
-  h+='<div class="grp">Calculator — এখনই চলছে</div>'+TOOL_ORDER.map(function(k){
-    return '<button class="navitem'+(page===k?' on':'')+'" data-go="'+k+'">'+ic(TOOLS[k].i)+TOOLS[k].n+'</button>';
   }).join('');
   h+='<div class="sidefoot">'+esc((window.WW_CONFIG||{}).footer||'')+'</div>';
   $('#sidebar').innerHTML=h;
@@ -1076,7 +1078,7 @@ function calcGeneric(m){
 (function integrateModules(){
   var list=(window.WW&&window.WW.modules)||[];
   list.forEach(function(m){
-    TOOLS[m.id]={n:m.name,i:m.icon||'bolt',d:m.desc||''};
+    TOOLS[m.id]={n:m.name,i:m.icon||'bolt',d:m.desc||'',cat:m.category||'অন্যান্য'};
     if(TOOL_ORDER.indexOf(m.id)<0)TOOL_ORDER.push(m.id);
     S[m.id]=moduleDefaults(m);
     PAGES[m.id]=(function(mm){return function(){return pgGeneric(mm);};})(m);

@@ -2,6 +2,7 @@
 /* Module 12 — Motor Calculator (Phase 2) */
 WW.register({
   id: "motor", moduleNo: 12, name: "Motor Calculator", icon: "gauge",
+  category: "শিল্প ও Automation",
   desc: "HP দিলে full-load current, starting current, starter আর overload relay setting।",
   inputs: [
     { k: "hp", label: "Motor-এর ক্ষমতা", unit: "HP", type: "number", ph: "যেমন 5" },

@@ -2,6 +2,7 @@
 /* Module 11 — Lighting Calculator (Phase 2) — lumen method */
 WW.register({
   id: "lighting", moduleNo: 11, name: "Lighting Calculator", icon: "bulb",
+  category: "বাসা ও ভবন",
   desc: "ঘরের মাপ আর target lux দিলে কয়টা fitting লাগবে, মোট কত watt।",
   inputs: [
     { k: "len", label: "ঘরের দৈর্ঘ্য", unit: "মিটার", type: "number", ph: "যেমন 4" },

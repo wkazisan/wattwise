@@ -14,6 +14,7 @@
 WW.register({
   id: "generator",              // ছোট ইংরেজি নাম, space ছাড়া — page-এর ঠিকানা
   moduleNo: 13,                 // ৩৬ module-এর তালিকার নম্বর (Library-তে মিলবে)
+  category: "Energy ও Solar",  // বাসা ও ভবন / শিল্প ও Automation / Energy ও Solar / Study ও Viva
   name: "Generator Sizing",     // page-এর শিরোনাম
   icon: "bolt",                 // bolt/gauge/bulb/shield/cable/earth/receipt/calc…
   desc: "এক লাইনে এই calculator কী করে।",

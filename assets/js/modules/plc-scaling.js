@@ -2,6 +2,7 @@
 /* Module 34 — Automation/PLC Tools: analog scaling (Phase 2) */
 WW.register({
   id: "plcscale", moduleNo: 34, name: "PLC Analog Scaling", icon: "gauge",
+  category: "শিল্প ও Automation",
   desc: "4–20 mA / 0–10 V signal থেকে engineering মান (bar, °C, level) আর PLC raw count।",
   inputs: [
     { k: "signal", label: "Signal-এর ধরন", unit: "", type: "select", def: "ma",

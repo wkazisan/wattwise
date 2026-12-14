@@ -2,6 +2,7 @@
 /* Module 14 — UPS/IPS ও Battery (Phase 2) */
 WW.register({
   id: "battery", moduleNo: 14, name: "UPS/IPS ও Battery", icon: "bolt",
+  category: "Energy ও Solar",
   desc: "Load আর backup ঘণ্টা দিলে IPS-এর VA, battery-র Ah আর charger current।",
   inputs: [
     { k: "load", label: "মোট load", unit: "W", type: "number", ph: "যেমন 400" },
