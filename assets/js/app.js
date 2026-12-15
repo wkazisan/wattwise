@@ -107,7 +107,7 @@ function defaults(){return {
  settings:{theme:'auto',dec:'2',notice:'yes'}
 };}
 var S=defaults();
-var page='home', report=[], recent=[], summaries={};
+var page=(location.hash.replace('#/','')||'home'), report=[], recent=[], summaries={};
 var EXAMPLES={
  load:function(){S.load.rows=[{item:'0',qty:5,watt:15},{item:'7',qty:2,watt:1800},{item:'2',qty:4,watt:100}];S.load.length=30;},
  cable:function(){S.cable.power=2000;S.cable.length=30;},
@@ -198,7 +198,8 @@ function renderNav(){
   }).join('');
   h+='<div class="sidefoot">'+esc(cfg.footer||'')+
     '<br>'+esc(cfg.credit||'Open Source (MIT) · Built with Muse AI')+
-    (cfg.repo?'<br><a href="'+esc(cfg.repo)+'" target="_blank" rel="noopener" style="color:var(--amber)">Contribute on GitHub</a>':'')+'</div>';
+    (cfg.repo?'<br><a href="'+esc(cfg.repo)+'" target="_blank" rel="noopener" style="color:var(--amber)">Contribute on GitHub</a>':'')+
+    '<br><a href="mailto:wkazisan@gmail.com?subject=WattWise%20Report%20%2F%20Feedback" style="color:var(--amber)">ভুল / মতামত জানান (Email)</a></div>';
   $('#sidebar').innerHTML=h;
   $('#bottomnav').innerHTML=MAIN_NAV.map(function(m){
     var on=page===m[0]||(m[0]==='library'&&TOOLS[page]);
@@ -208,6 +209,7 @@ function renderNav(){
 }
 function go(p){
   page=p;
+  try{history.replaceState(null,'','#/'+p);}catch(e){}
   if(TOOLS[p]){recent=[p].concat(recent.filter(function(x){return x!==p;})).slice(0,4);}
   render();window.scrollTo(0,0);
 }
@@ -1016,6 +1018,9 @@ function applyTheme(){
   else document.documentElement.setAttribute('data-theme',S.settings.theme);
 }
 function render(){
+  if(!PAGES[page])page='home';
+  /* Analytics: কোন calculator বেশি চলে — Vercel-এ pageview হিসেবে গোনা হয় */
+  try{if(window.va)window.va('pageview',{route:'/'+page});}catch(e){}
   renderNav();
   $('#page').innerHTML='<div class="fade">'+PAGES[page]()+'</div>';
   bind();
