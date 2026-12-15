@@ -5,6 +5,13 @@
 
 ---
 
+## 15 December 2026
+
+### নিজের domain + Netlify hosting + SEO
+- **যোগ:** নিজের domain **wattwise.asf.sale** (ready.bd থেকে ফ্রি, মেয়াদ 15 Dec 2027, personal use)
+- **বদল:** মূল hosting এখন **Netlify** (wattwise-bd.netlify.app, GitHub main থেকে auto deploy; publish root, build command নেই) — GitHub Pages-ও চালু আছে
+- **যোগ (SEO):** robots meta (index, follow), canonical wattwise.asf.sale, Open Graph/Twitter card, JSON-LD WebApplication schema, sitemap.xml ও robots.txt নতুন domain-এ
+
 ## 14 December 2026
 
 ### v2.1 — হিসাবের data export / import + Open Source ঘোষণা

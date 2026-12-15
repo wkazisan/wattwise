@@ -8,7 +8,7 @@ An open-source electrical calculation website: load, cable sizing, voltage drop,
 MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
 solar-ready modules — built for Bangladesh first, open to every country and language.
 
-🌐 **Live:** https://wkazisan.github.io/wattwise/ · http://wkazisan.pro.bd/wattwise/
+🌐 **Live:** https://wattwise.asf.sale/ · https://wattwise-bd.netlify.app/ · https://wkazisan.github.io/wattwise/
 
 > **Open Source (MIT) · Built with Muse AI**
 >
