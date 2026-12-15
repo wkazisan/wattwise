@@ -31,7 +31,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","description":"বাংলাদেশের BNBC, DESCO ও BERC নিয়মে load, cable sizing, voltage drop, MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer, motor, UPS/battery ও PLC scaling হিসাবের ফ্রি open-source calculator।","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true}
 </script>
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#073d22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,8 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
   <nav class="sidebar" id="sidebar" aria-label="মূল মেনু"></nav>
   <main id="page"></main>
 </div>
+<footer class="sitefoot"><div class="inner">⚡ <b>WattWise</b> · Open Source (MIT) · Built with Muse AI · ভুল পেলে: <a href="mailto:wkazisan@gmail.com">wkazisan@gmail.com</a><br>
+<span style="color:#9fc7ae;font-size:14px">বিজ্ঞাপন নেই — ফ্রি open-source calculator। সূত্র: BNBC · BERC · DESCO, যাচাই করা মান।</span></div></footer>
 <nav class="bottomnav" id="bottomnav" aria-label="মূল মেনু"></nav>
 <div class="toast" id="toast" role="status"></div>
 <!-- load order: config → data → registry → modules → app
@@ -77,6 +79,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <script src="assets/js/modules/plant-economics.js"></script>
 <script src="assets/js/modules/electronics-study.js"></script>
 <script src="assets/js/modules/communication-study.js"></script>
+<script src="assets/js/rust-engine.js"></script>
 <script src="assets/js/app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>

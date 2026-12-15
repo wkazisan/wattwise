@@ -7,6 +7,12 @@
 
 ## 15 December 2026
 
+### নতুন design (light + সবুজ) + Rust WASM engine
+- **বদল (design):** CalculatorX-ধাঁচের নিজস্ব design — light theme, সবুজ hero, top nav (হোম · সকল Calculator · Electrical ▼ dropdown · search Ctrl K · যোগাযোগ email); Home-এ hero + ▼ বিভাগ dropdown (বাসা ও বিল ১০, Energy ও ব্যাকআপ ৬, শিল্প ও সেফটি ৮, Line ও Power System ৭, Study Tools ৫) + সব ৩৬ calculator-এর card (icon, বর্ণনা, category, 👁 auto view count); calculator পেজে বড় শিরোনাম, trust line, দ্রুত হিসাব preset (বিল), সবুজ result box, হিসাব করুন/রিসেট button, পাশে link copy + সম্পর্কিত calculator + ভুল জানান email; Facebook/WhatsApp share icon বাদ; কোনো হিসাব বাদ যায়নি (৩৬ module, 258 calculation)
+- **যোগ (Rust):** `rust-engine/` crate (cdylib) — core হিসাব (tariff/bill, current, voltage drop, capacitor kVAr, transformer kVA, motor FLC, earth rod, battery Ah, analog scaling, breaker/cable বাছাই) Rust-এ লিখে WebAssembly-তে compile (`assets/wasm/wattwise-engine.wasm`, ~11 KB); `assets/js/rust-engine.js` loader WASM চললে bill/current/voltage-drop Rust দিয়ে হিসাব করে, না চললে JS fallback — ফল হুবহু এক (180 unit = ৳1,481.55, 350 unit = ৳3,297)
+- **যোগ:** benchmark `node rust-engine/bench.mjs` (100k tariff হিসাব: Rust WASM JS-এর চেয়ে ~2.6× দ্রুত, একই ফল); service worker cache v6
+
+
 ### Phase 2 + Phase 3 শেষ — 36/36 module + নতুন design
 - **যোগ:** বাকি ২১টা calculator — Generator, CT/PT ও Metering, Conduit/BOQ, IR Test, Load Schedule ও SLD, Maintenance, ABC Viva, EEE Study, Short-Circuit, Relay Coordination, Earthing Grid, Overhead Line, Line VD ও Loss, Transformer Analysis, Solar PV, Power Quality/SPD, Safety, Audit, Plant Economics, Electronics Study, Communication Study — এখন **৩৬ module-এর সবকটাই চলছে**
 - **বদল (design):** Home-এ search + category chip (বাসা ও ভবন / Energy ও বিল / শিল্প ও Automation / Line ও Safety / Study ও Viva) অনুযায়ী সব calculator button; কোনো হিসাব বাদ যায়নি

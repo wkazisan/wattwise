@@ -77,3 +77,18 @@ pwa · calculator · energy · i18n · load-calculation · mcb · transformer ·
 ## License
 
 [MIT](LICENSE) © 2026 Waiz Kuruni Ahmed Zisan (wkazisan). **Built with Muse AI.**
+
+## Rust engine (WebAssembly)
+
+Core calculations also exist in Rust (`rust-engine/`, cdylib) compiled to
+`assets/wasm/wattwise-engine.wasm` (~11 KB). The loader
+(`assets/js/rust-engine.js`) uses it for bill/current/voltage-drop when
+WebAssembly is available and silently falls back to the JS engine otherwise —
+results are identical. Rebuild:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cd rust-engine && cargo build --release --target wasm32-unknown-unknown
+cp target/wasm32-unknown-unknown/release/wattwise_engine.wasm ../assets/wasm/wattwise-engine.wasm
+node rust-engine/bench.mjs   # JS vs Rust WASM benchmark
+```
