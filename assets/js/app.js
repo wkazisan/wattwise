@@ -222,9 +222,10 @@ function renderNav(){
     '<span class="dd"><button class="tnav" data-act="toggledd" aria-haspopup="true">Electrical ▼</button>'+
     '<span class="ddmenu" id="elecdd" hidden>'+CATS.map(function(c){
       return '<button data-homecat="'+c+'">'+CAT_ICON[c]+' '+c+' <b>'+catCount(c)+'</b></button>';}).join('')+'</span></span>'+
-    MAIN_NAV.filter(function(m){return ['plan','report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
-      return '<button class="tnav'+(page===m[0]?' on':'')+'" data-go="'+m[0]+'">'+m[1]+
-        (m[0]==='report'&&report.length?'<span class="badge">'+report.length+'</span>':'')+'</button>';}).join('')+
+    '<span class="dd"><button class="tnav" data-act="toggledd2" aria-haspopup="true">আরো ▼</button>'+
+    '<span class="ddmenu" id="moredd" hidden>'+MAIN_NAV.filter(function(m){return ['plan','report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
+      return '<button data-go="'+m[0]+'">'+m[1]+
+        (m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+'</span></span>'+
     '</nav>';
   h+='<div class="topsearch">'+ic('search')+'<input type="text" id="navq" placeholder="Calculator খুঁজুন…" aria-label="Calculator খুঁজুন"><kbd>Ctrl K</kbd></div>';
   h+='<a class="contact" href="mailto:wkazisan@gmail.com?subject=WattWise%20যোগাযোগ">✉️ যোগাযোগ</a></div>';
@@ -1177,7 +1178,8 @@ document.addEventListener('click',function(e){
   if(ph){S.library.phase=ph.dataset.phase;render();return;}
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.dataset.act,pg=b.dataset.pg;
-  if(act==='toggledd'){var dd=document.getElementById('elecdd');if(dd)dd.hidden=!dd.hidden;return;}
+  if(act==='toggledd'){var dd=document.getElementById('elecdd');if(dd)dd.hidden=!dd.hidden;var m=document.getElementById('moredd');if(m)m.hidden=true;return;}
+  if(act==='toggledd2'){var dd2=document.getElementById('moredd');if(dd2)dd2.hidden=!dd2.hidden;var e=document.getElementById('elecdd');if(e)e.hidden=true;return;}
   if(act==='togglecat'){var cm=document.getElementById('catmenu');if(cm)cm.hidden=!cm.hidden;return;}
   if(act==='calcnow'){if(CALC[page])CALC[page]();
     var res=document.querySelector('.result');if(res)res.scrollIntoView({behavior:'smooth',block:'center'});return;}
