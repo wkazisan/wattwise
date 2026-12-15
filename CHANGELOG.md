@@ -7,6 +7,14 @@
 
 ## 15 December 2026
 
+### Phase 2 + Phase 3 শেষ — 36/36 module + নতুন design
+- **যোগ:** বাকি ২১টা calculator — Generator, CT/PT ও Metering, Conduit/BOQ, IR Test, Load Schedule ও SLD, Maintenance, ABC Viva, EEE Study, Short-Circuit, Relay Coordination, Earthing Grid, Overhead Line, Line VD ও Loss, Transformer Analysis, Solar PV, Power Quality/SPD, Safety, Audit, Plant Economics, Electronics Study, Communication Study — এখন **৩৬ module-এর সবকটাই চলছে**
+- **বদল (design):** Home-এ search + category chip (বাসা ও ভবন / Energy ও বিল / শিল্প ও Automation / Line ও Safety / Study ও Viva) অনুযায়ী সব calculator button; কোনো হিসাব বাদ যায়নি
+- **বদল:** Bill calculator — এলাকাসহ বিতরণ সংস্থা select (DESCO/DPDC/NESCO/BPDB/BREB/WZPDCL, সব জায়গায় একই BERC রেট), category LT-A/LT-E/LT-C1/LT-D1, প্রিপেইড 0.5% ছাড়, বড় total card, slab ভাগ, সারাংশ copy + WhatsApp share + ভুল জানান (email)
+- **যোগ:** প্রতি calculator পেজে সূত্র + যাচাই তারিখের trust line
+- **ঠিক:** view counter-এর fetch না থাকলেও page render আটকায় না
+- **যোগ:** নতুন module-গুলোর test (tests/modules.test.mjs)
+
 ### নিজের domain + Netlify hosting + SEO
 - **যোগ:** নিজের domain **wattwise.asf.sale** (ready.bd থেকে ফ্রি, মেয়াদ 15 Dec 2027, personal use)
 - **বদল:** মূল hosting এখন **Netlify** (wattwise-bd.netlify.app, GitHub main থেকে auto deploy; publish root, build command নেই) — GitHub Pages-ও চালু আছে
