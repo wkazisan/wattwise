@@ -10,6 +10,7 @@
 ### নিজের domain + Netlify hosting + SEO
 - **যোগ:** নিজের domain **wattwise.asf.sale** (ready.bd থেকে ফ্রি, মেয়াদ 15 Dec 2027, personal use)
 - **বদল:** মূল hosting এখন **Netlify** (wattwise-bd.netlify.app, GitHub main থেকে auto deploy; publish root, build command নেই) — GitHub Pages-ও চালু আছে
+- **যোগ:** প্রতি calculator-এ দর্শক সংখ্যা (👁 বার দেখা)
 - **যোগ:** Vercel Analytics (কোন calculator বেশি চলে), hash link (#/bill ইত্যাদি), footer-এ report/feedback email (wkazisan@gmail.com)
 - **যোগ:** wkazisan.pro.bd/wattwise থেকে https://wattwise.asf.sale/-এ auto redirect
 - **যোগ (SEO):** robots meta (index, follow), canonical wattwise.asf.sale, Open Graph/Twitter card, JSON-LD WebApplication schema, sitemap.xml ও robots.txt নতুন domain-এ

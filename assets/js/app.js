@@ -1022,7 +1022,18 @@ function render(){
   /* Analytics: কোন calculator বেশি চলে — Vercel-এ pageview হিসেবে গোনা হয় */
   try{if(window.va)window.va('pageview',{route:'/'+page});}catch(e){}
   renderNav();
-  $('#page').innerHTML='<div class="fade">'+PAGES[page]()+'</div>';
+  $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px"></div>'+PAGES[page]()+'</div>';
+  /* দর্শক সংখ্যা: প্রতি calculator কতবার দেখা হলো (শুধু count, personal data নয়) */
+  (function(p){
+    var key='ww_seen_'+p,seen=false;
+    try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1');}catch(e){}
+    var url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/wattwise-asf-sale/'+p;
+    fetch(url).then(function(r){return r.json();}).then(function(d){
+      var el=document.getElementById('viewcount');if(!el||page!==p||!d||d.value==null)return;
+      var v=d.value,s=v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'k':(''+v);
+      el.textContent='👁 '+s+' বার দেখা';
+    }).catch(function(){});
+  })(page);
   bind();
   if(CALC[page])CALC[page]();
 }
