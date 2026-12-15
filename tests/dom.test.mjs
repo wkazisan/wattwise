@@ -17,15 +17,26 @@ before(async () => {
   });
   doc = dom.window.document;
 });
-const go = (p) => doc.querySelector(`[data-go="${p}"]`).click();
+const go = (p) => {
+  let el = doc.querySelector(`[data-go="${p}"]`);
+  if (!el) { // calculator link Home/Library card-এ থাকে
+    doc.querySelector('[data-go="library"]').click();
+    el = doc.querySelector(`[data-go="${p}"]`);
+  }
+  el.click();
+};
 const pageText = () => doc.querySelector("#page").textContent;
 
-test("Home render হয়, নতুন calculator sidebar-এ আছে", () => {
-  assert.match(pageText(), /কী হিসাব করতে চান/);
+test("Home render হয়, hero + সব 36 calculator card আছে", () => {
+  assert.match(pageText(), /সব Electrical Calculator/);
+  assert.match(pageText(), /258 calculation/);
   const side = doc.querySelector("#sidebar").textContent;
-  for (const name of ["WattWise", "Motor Calculator", "Phase Balancing",
-    "Lighting Calculator", "UPS/IPS", "PLC Analog Scaling", "Load Calculator"])
+  for (const name of ["WattWise", "হোম", "সকল Calculator", "Electrical", "যোগাযোগ"])
     assert.ok(side.includes(name), name);
+  for (const name of ["Motor Calculator", "Phase Balancing",
+    "Lighting Calculator", "UPS/IPS", "PLC Analog Scaling", "Load Calculator"])
+    assert.ok(pageText().includes(name), name);
+  assert.equal(doc.querySelectorAll("#page .tool").length, 36);
 });
 test("Library-তে 36 module, Phase 2 নতুনগুলো চলছে", () => {
   go("library");
@@ -73,10 +84,43 @@ test("Report-এ নতুন module যোগ হয়", () => {
   assert.match(pageText(), /Motor/);
 });
 
-test("Sidebar order: calculator আগে, প্রধান পেজ নিচে", () => {
+test("Top nav: হোম, সকল Calculator, Electrical dropdown", () => {
   const side = doc.querySelector("#sidebar").innerHTML;
-  assert.ok(side.indexOf("Calculator — এখনই চলছে") < side.indexOf("প্রধান পেজ"));
-  assert.ok(side.indexOf('data-go="motor"') < side.indexOf('data-go="plan"'));
+  assert.ok(side.indexOf("হোম") < side.indexOf("সকল Calculator"));
+  assert.ok(side.includes("Electrical ▼"));
+  assert.ok(side.includes("বাসা ও বিল"));
+  assert.ok(!side.includes("জনপ্রিয় বিভাগ"));
   // mobile bottom nav-এ প্রধান পেজই থাকে
   assert.ok(doc.querySelector("#bottomnav").textContent.includes("Library"));
+});
+
+test("Final Plan বাদ, bottom nav-এ Home প্রথমে", () => {
+  const bn = doc.querySelector("#bottomnav");
+  assert.ok(!bn.textContent.includes("Final Plan"));
+  assert.ok(!doc.querySelector("#sidebar").textContent.includes("Final Plan"));
+  assert.equal(bn.querySelector("button").dataset.go, "home");
+  go("home");
+  assert.ok(!pageText().includes("Final Plan"));
+});
+test("Bill: সব category + late fee 5%", () => {
+  go("bill");
+  const sel = doc.querySelector('[data-k="type"]');
+  const opts = [...sel.options].map(o => o.textContent).join(" ");
+  for (const name of ["LT-A", "LT-B", "LT-C1", "LT-C2", "LT-D1", "LT-D2", "LT-D3", "LT-E", "LT-T"])
+    assert.ok(opts.includes(name), name);
+  // 180 unit, 2 kW, 1-phase ভাড়া — late fee ছাড়া 1,481.55, সহ 1,555.63
+  const set = (k, v) => { const el = doc.querySelector(`[data-k="${k}"]`);
+    el.value = v; el.dispatchEvent(new dom.window.Event(el.tagName === "SELECT" ? "change" : "input", { bubbles: true })); };
+  set("type", "lta"); set("units", "180"); set("kw", "2"); set("meter", "1p");
+  set("prepaid", "no"); set("late", "no");
+  assert.match(pageText(), /1,481\.55/);
+  set("late", "yes");
+  assert.match(pageText(), /Late fee/);
+  assert.match(pageText(), /1,555\.63/);
+  set("late", "no");
+});
+test("Reference: সব category রেট + মিটার ভাড়া", () => {
+  go("reference");
+  for (const name of ["LT-B", "LT-C2", "LT-D2", "LT-D3", "LT-T", "মিটার ভাড়া"])
+    assert.ok(pageText().includes(name), name);
 });

@@ -7,6 +7,14 @@
 
 ## 15 December 2026
 
+### Phone feedback fix + tariff সম্পূর্ণ
+- **ঠিক (mobile):** header compact (logo+নাম এক সারিতে, search ছোট, phone-এ Ctrl K badge বাদ, যোগাযোগ ছোট); floating bottom nav (rounded, shadow, margin) + sticky header; dropdown (বিভাগ/Electrical/আরো) animationসহ ভেসে খোলে, বাইরে চাপ/Escape-এ বন্ধ; dark theme-এ dropdown/header-এর সাদা background-এ ফ্যাকাশে লেখা ঠিক
+- **ঠিক (back button):** calculator পেজ থেকে phone/browser back দিলে site থেকে বেরিয়ে না গিয়ে Home-এ যায়; সরাসরি hash link (#/bill) আগের মতোই চলে
+- **বাদ:** Final Plan পেজ পুরোপুরি সরানো; সব জায়গায় Home সবার প্রথমে (bottom nav-এও)
+- **যোগ (tariff, BERC জুন ২০২৬):** বিলে সব category — LT-B সেচ ৳6.04, LT-C2 নির্মাণ ৳18.09, LT-D2 street light ৳11.46, LT-D3 EV ৳11.36, LT-T অস্থায়ী ৳23.81 (আগের LT-A/E/C1/D1 অপরিবর্তিত); late fee এককালীন 5% option; Reference পেজে সব category-র রেট + demand + মিটার ভাড়া (40/250/নিজের ০) তালিকা
+- **যাচাই:** বিল 180 unit/2 kW = ৳1,481.55, Load fan×4+AC×1 = 1,700W আগের মতোই; service worker cache v7
+
+
 ### নতুন design (light + সবুজ) + Rust WASM engine
 - **বদল (design):** CalculatorX-ধাঁচের নিজস্ব design — light theme, সবুজ hero, top nav (হোম · সকল Calculator · Electrical ▼ dropdown · search Ctrl K · যোগাযোগ email); Home-এ hero + ▼ বিভাগ dropdown (বাসা ও বিল ১০, Energy ও ব্যাকআপ ৬, শিল্প ও সেফটি ৮, Line ও Power System ৭, Study Tools ৫) + সব ৩৬ calculator-এর card (icon, বর্ণনা, category, 👁 auto view count); calculator পেজে বড় শিরোনাম, trust line, দ্রুত হিসাব preset (বিল), সবুজ result box, হিসাব করুন/রিসেট button, পাশে link copy + সম্পর্কিত calculator + ভুল জানান email; Facebook/WhatsApp share icon বাদ; কোনো হিসাব বাদ যায়নি (৩৬ module, 258 calculation)
 - **যোগ (Rust):** `rust-engine/` crate (cdylib) — core হিসাব (tariff/bill, current, voltage drop, capacitor kVAr, transformer kVA, motor FLC, earth rod, battery Ah, analog scaling, breaker/cable বাছাই) Rust-এ লিখে WebAssembly-তে compile (`assets/wasm/wattwise-engine.wasm`, ~11 KB); `assets/js/rust-engine.js` loader WASM চললে bill/current/voltage-drop Rust দিয়ে হিসাব করে, না চললে JS fallback — ফল হুবহু এক (180 unit = ৳1,481.55, 350 unit = ৳3,297)

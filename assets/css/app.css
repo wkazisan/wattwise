@@ -414,3 +414,64 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,
 }
 @media (max-width:560px){.toolgrid{grid-template-columns:1fr}.brand b{font-size:20px}}
 @media print{.sidebar,.sitefoot,.sidepanel{display:none!important}.pagewrap{display:block}}
+
+/* ================= phone feedback fix (15 Dec 2026) ================= */
+/* dark theme: dropdown/header/bottomnav-এর background theme অনুযায়ী —
+   আগে সাদা background-এ হালকা লেখা ফ্যাকাশে দেখাত */
+:root[data-theme="dark"]{
+  --bg:#08161f; --card:#10222e; --card2:#0c1c26; --ink:#e8f2ec; --muted:#9db8a9;
+  --line:#23404f; --navy:#0e8a44; --navy2:#123528; --amber:#3ecf7e; --amber-ink:#7fe3ab;
+  --teal:#2db3bf; --green:#3ecf7e; --green-bg:#0f2e1e; --red:#ff7a6b; --red-bg:#381613;
+  --input-bg:#0c1c26; --select-bg:#0f2a1e; --chip:#123528; --shadow:none;
+  --result-bg:#0d2a1a; --result-card:#123528; --result-ink:#e8f2ec; --result-muted:#9db8a9; --result-line:#1f4d33;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]){
+    --bg:#08161f; --card:#10222e; --card2:#0c1c26; --ink:#e8f2ec; --muted:#9db8a9;
+    --line:#23404f; --navy:#0e8a44; --navy2:#123528; --amber:#3ecf7e; --amber-ink:#7fe3ab;
+    --teal:#2db3bf; --green:#3ecf7e; --green-bg:#0f2e1e; --red:#ff7a6b; --red-bg:#381613;
+    --input-bg:#0c1c26; --select-bg:#0f2a1e; --chip:#123528; --shadow:none;
+    --result-bg:#0d2a1a; --result-card:#123528; --result-ink:#e8f2ec; --result-muted:#9db8a9; --result-line:#1f4d33;
+  }
+}
+.sidebar{background:var(--card);transition:box-shadow .25s ease}
+.topsearch{background:var(--card)}
+.topsearch input{color:var(--ink)}
+.tnav{color:var(--muted)}
+.ddmenu,.catmenu{background:var(--card);color:var(--ink);border-color:var(--line);
+  box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ddmenu button,.catmenu button{color:var(--ink)}
+.ddmenu button:hover,.catmenu button:hover,.catmenu button.on{background:var(--green-bg)}
+.catmenu button.on{color:var(--green)}
+.bottomnav{background:var(--card);border-top:1px solid var(--line)}
+.racts .btn.ghost{background:var(--result-card)}
+/* dropdown dynamic: ভেসে খুলবে */
+@keyframes ddIn{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:none}}
+.ddmenu:not([hidden]),.catmenu:not([hidden]){animation:ddIn .19s ease;transform-origin:top left}
+@media (prefers-reduced-motion: reduce){
+  .ddmenu:not([hidden]),.catmenu:not([hidden]){animation:none}
+  .sidebar,.bottomnav{transition:none}
+}
+@media (max-width:900px){
+  /* compact mobile header: logo+নাম এক সারিতে, search ছোট, Ctrl K নেই */
+  .topbar{flex-wrap:wrap;padding:9px 13px;gap:9px}
+  .brand{gap:8px;flex:none}
+  .brand .blogo{width:34px;height:34px;border-radius:9px}
+  .brand b{font-size:19px;white-space:nowrap}
+  .brand small{display:none}
+  .topsearch{flex:1;min-width:0;padding:4px 10px}
+  .topsearch input{min-width:0;font-size:14.5px}
+  .topsearch kbd{display:none}
+  .contact{padding:8px 11px;font-size:14px;border-radius:10px}
+  .topnav{order:3;width:100%}
+  /* floating bottom nav */
+  .bottomnav{left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1px solid var(--line);border-radius:20px;padding:6px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+  .bottomnav button{border-radius:14px;min-height:50px}
+  .bottomnav button.on{background:var(--green-bg)}
+  .toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ddmenu{min-width:min(280px,calc(100vw - 26px))}
+  .catmenu{min-width:min(300px,calc(100vw - 26px))}
+}
+@media print{.bottomnav{display:none!important}}
