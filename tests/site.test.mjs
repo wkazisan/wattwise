@@ -40,7 +40,7 @@ test("manifest valid JSON + icon আছে", () => {
 
 test("service worker: নতুন asset list + cache version", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v[2-9]/);
+  assert.match(sw, /wattwise-v[0-9]+/);
   for (const a of ["assets/css/app.css", "assets/js/app.js", "assets/js/data.js",
     "assets/js/site.config.js", "assets/js/modules/registry.js",
     "assets/js/modules/motor.js", "assets/js/modules/battery.js"])

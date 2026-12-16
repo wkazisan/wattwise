@@ -126,7 +126,15 @@ function defaults(){return {
 };}
 var S=defaults();
 try{var _tp=localStorage.getItem('ww-theme');if(['auto','light','dark'].indexOf(_tp)>-1)S.settings.theme=_tp;}catch(e){}
-var page=(location.hash.replace('#/','')||'home'), report=[], recent=[], summaries={};
+/* Clean URL routing: / = home, /bill, /load ... ; পুরনো #/bill link-ও চলে (replace হয়ে /bill হয়) */
+function pathFor(p){return p==='home'?'/':'/'+p;}
+function pageFromLocation(){
+  var h=(location.hash||'').replace(/^#\/?/,'');
+  if(h)return h;
+  var p=(location.pathname||'/').replace(/^\/+|\/+$/g,'');
+  return p||'home';
+}
+var page=pageFromLocation(), report=[], recent=[], summaries={};
 var EXAMPLES={
  load:function(){S.load.rows=[{item:'0',qty:5,watt:15},{item:'7',qty:2,watt:1800},{item:'2',qty:4,watt:100}];S.load.length=30;},
  cable:function(){S.cable.power=2000;S.cable.length=30;},
@@ -249,7 +257,7 @@ function renderNav(){
   $('#sidebar').innerHTML=h;
   var nq=document.getElementById('navq');
   if(nq)nq.addEventListener('input',function(){
-    S.home.q=nq.value;if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'','#/home');}catch(e){}}
+    S.home.q=nq.value;if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'',pathFor('home'));}catch(e){}}
     render();var e2=document.getElementById('navq');if(e2){e2.focus();e2.value=S.home.q;
       try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(e){}}});
   var tabs=[['home','হোম','home'],['library','হিসাব (৩৬)','grid'],['bill','বিদ্যুৎ বিল','receipt']];
@@ -267,7 +275,7 @@ function renderNav(){
       return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></div>';
 }
 function pageFromHash(){
-  var p=(location.hash||'').replace(/^#\/?/,'');
+  var p=pageFromLocation();
   return PAGES[p]?p:'home';
 }
 /* History: stack-এ সবসময় [Home, বর্তমান page] — calculator থেকে phone/browser
@@ -281,9 +289,9 @@ function go(p){
   page=p;
   try{
     if(history.state&&history.state.ww==='home'&&p!=='home')
-      history.pushState({ww:p},'','#/'+p);
+      history.pushState({ww:p},'',pathFor(p));
     else
-      history.replaceState({ww:p},'','#/'+p);
+      history.replaceState({ww:p},'',pathFor(p));
   }catch(e){}
   if(TOOLS[p]){recent=[p].concat(recent.filter(function(x){return x!==p;})).slice(0,4);}
   render();window.scrollTo(0,0);
@@ -291,10 +299,10 @@ function go(p){
 function seedHistory(){
   if(!PAGES[page])page='home';
   try{
-    if(page==='home')history.replaceState({ww:'home'},'','#/home');
+    if(page==='home')history.replaceState({ww:'home'},'',pathFor('home'));
     else{
-      history.replaceState({ww:'home'},'','#/home');
-      history.pushState({ww:page},'','#/'+page);
+      history.replaceState({ww:'home'},'',pathFor('home'));
+      history.pushState({ww:page},'',pathFor(page));
     }
   }catch(e){}
 }
@@ -305,13 +313,14 @@ window.addEventListener('popstate',function(){
 });
 window.addEventListener('hashchange',function(){
   var p=pageFromHash();
+  try{history.replaceState({ww:p},'',pathFor(p));}catch(e){}
   if(p!==page){page=p;render();window.scrollTo(0,0);}
 });
 function toolCard(k){
   var t=TOOLS[k],col=CAT_COLOR[catOf(k)]||'#0B6E4F';
-  return '<button class="tool" data-go="'+k+'"><span class="ti" style="background:'+col+'22;color:'+col+'">'+ic(t.i)+'</span><b>'+t.n+'</b><p>'+t.d+'</p>'+
+  return '<a class="tool" href="'+pathFor(k)+'" data-go="'+k+'"><span class="ti" style="background:'+col+'22;color:'+col+'">'+ic(t.i)+'</span><b>'+t.n+'</b><p>'+t.d+'</p>'+
     '<span class="cfoot"><span class="src">'+esc(TOOL_SRC[k]||catOf(k))+'</span>'+
-    '<span class="views" data-views="'+k+'">👁 … বার দেখা</span></span></button>';
+    '<span class="views" data-views="'+k+'">👁 … বার দেখা</span></span></a>';
 }
 function fillCardViews(){
   if(typeof fetch!=='function')return;
@@ -332,7 +341,7 @@ function pgHome(){
   var h='<section class="hero"><div class="eyebrow">BANGLADESH ELECTRICAL ENGINEERING SUITE · BNBC · DESCO/DPDC · BERC জুন ২০২৬</div>'+
     '<h1>ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে</h1>'+
     '<p>'+TOOL_ORDER.length+'টা calculator, 258 calculation — electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source।</p>'+
-    '<button class="btn primary herocta" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</button></section>';
+    '<a class="btn primary herocta" href="/bill" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</a></section>';
   h+='<div class="searchbar bigsearch">'+ic('search')+'<input type="text" id="hq" placeholder="যেকোনো calculator খুঁজুন… যেমন: Load, Cable, MCB, Earthing, Bill, Motor, Solar" value="'+esc(S.home.q)+'" aria-label="Calculator খুঁজুন"></div>';
   h+='<div class="chips catchips" role="group" aria-label="বিভাগ">'+
     '<button class="chip'+(S.home.cat==='সব'?' on':'')+'" data-homecat="সব">সব ('+TOOL_ORDER.length+')</button>'+
@@ -356,7 +365,9 @@ function pgHome(){
       '<div class="s"><div class="n">36</div><div class="l">module — Phase 1, 2, 3 সব চলছে</div></div>'+
       '<div class="s"><div class="n">258</div><div class="l">calculation-এর তালিকা</div></div>'+
       '<div class="s"><div class="n">2.5%</div><div class="l">BNBC voltage drop-এর সীমা</div></div></div>'+
-      '<div style="margin-top:14px"><button class="btn navy" data-go="library">'+ic('grid')+'সব 36 module দেখুন</button></div>';
+      '<div style="margin-top:14px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব 36 module দেখুন</a></div>';
+    h+='<h2 class="sect">সাধারণ প্রশ্ন</h2><div class="card">'+FAQ_HOME.map(function(q){
+      return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('')+'</div>';
   }
   return h;
 }
@@ -364,8 +375,8 @@ function pgHome(){
 /* ================= ২. Library ================= */
 function modCard(m){
   var pill=m[6]?'<span class="pill">এখনই চলছে</span>':m[2]==='Phase 2'?'<span class="pill p2">Phase 2</span>':'<span class="pill p3">Phase 3</span>';
-  return '<button class="tool" '+(m[6]?'data-go="'+m[6]+'"':'data-mod="'+m[0]+'"')+'>'+
-    '<span class="ti">'+ic(m[6]?TOOLS[m[6]].i:'bolt')+'</span><b>'+m[0]+'. '+esc(m[1])+'</b><p>'+esc(m[3])+'</p>'+pill+'</button>';
+  return (m[6]?'<a class="tool" href="'+pathFor(m[6])+'" data-go="'+m[6]+'">':'<button class="tool" data-mod="'+m[0]+'">')+
+    '<span class="ti">'+ic(m[6]?TOOLS[m[6]].i:'bolt')+'</span><b>'+m[0]+'. '+esc(m[1])+'</b><p>'+esc(m[3])+'</p>'+pill+(m[6]?'</a>':'</button>');
 }
 function pgLibrary(){
   var st=S.library,q=st.q.trim().toLowerCase();
@@ -1138,10 +1149,60 @@ if(window.matchMedia){
   if(_mq.addEventListener)_mq.addEventListener('change',_onMq);
   else if(_mq.addListener)_mq.addListener(_onMq);
 }
+
+/* ================= SEO: per-page title/meta/canonical/OG/JSON-LD ================= */
+var SITE='https://wattwise.asf.sale';
+var PAGE_META={
+ home:{t:'WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব',
+       d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ৩৬ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
+ library:{t:'সব Calculator — WattWise | ৩৬ Electrical Calculator',
+       d:'WattWise-এর সব ৩৬ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
+ report:{t:'Report — WattWise',d:'আপনার করা electrical হিসাবগুলো এক জায়গায় — JSON, CSV, TXT export ও print।'},
+ reference:{t:'Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান',
+       d:'BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।'},
+ settings:{t:'Settings — WattWise',d:'WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।'}
+};
+var FAQ_HOME=[
+ ['বিদ্যুৎ বিল হিসাব কোন রেটে হয়?','BERC-এর জুন ২০২৬ আদেশের জাতীয় রেটে — DESCO, DPDC, NESCO, BPDB, পল্লী বিদ্যুৎ ও WZPDCL সব সংস্থায় unit-এর রেট একই। Slab, demand charge, মিটার ভাড়া ও VATসহ পুরো বিল আসে।'],
+ ['WattWise কি ফ্রি?','হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT)। কোনো রেজিস্ট্রেশন লাগে না, বিজ্ঞাপনও নেই।'],
+ ['অফলাইনে চলবে?','হ্যাঁ, একবার খুললে PWA হিসেবে অফলাইনেও সব calculator চলে।'],
+ ['হিসাবগুলো কোন নিয়মে করা?','BNBC, BERC ও DESCO-র যাচাই করা মান অনুযায়ী; যেখানে মান যাচাই বাকি, সেখানে পেজেই লেখা থাকে।']
+];
+function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val);}
+function updateMeta(){
+  var m=PAGE_META[page];
+  if(!m&&TOOLS[page])m={t:TOOLS[page].n+' Calculator — WattWise | বাংলায় হিসাব',
+    d:TOOLS[page].d+' সূত্র: '+(TOOL_SRC[page]||'BNBC/BERC')+'। ফ্রি, রেজিস্ট্রেশন ছাড়াই।'};
+  if(!m)m=PAGE_META.home;
+  var url=SITE+pathFor(page);
+  document.title=m.t;
+  setMeta('meta[name="description"]','content',m.d);
+  setMeta('link[rel="canonical"]','href',url);
+  setMeta('meta[property="og:title"]','content',m.t);
+  setMeta('meta[property="og:description"]','content',m.d);
+  setMeta('meta[property="og:url"]','content',url);
+  setMeta('meta[name="twitter:title"]','content',m.t);
+  setMeta('meta[name="twitter:description"]','content',m.d);
+  var ld=document.getElementById('ww-jsonld');
+  if(ld){
+    var graph=[{'@type':'WebApplication','@id':SITE+'/#app',name:'WattWise',url:SITE+'/',
+      applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:'bn',
+      description:PAGE_META.home.d,offers:{'@type':'Offer',price:'0',priceCurrency:'BDT'},
+      author:{'@type':'Person',name:'Waiz Kuruni Ahmed Zisan'},
+      license:'https://opensource.org/licenses/MIT',isAccessibleForFree:true}];
+    if(page!=='home')graph.push({'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'হোম',item:SITE+'/'},
+      {'@type':'ListItem',position:2,name:(TOOLS[page]?TOOLS[page].n:page),item:url}]});
+    if(page==='home')graph.push({'@type':'FAQPage',mainEntity:FAQ_HOME.map(function(q){
+      return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});
+    ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});
+  }
+}
 function render(){
+  updateMeta();
   if(!PAGES[page])page='home';
   /* Analytics: কোন calculator বেশি চলে — Vercel-এ pageview হিসেবে গোনা হয় */
-  try{if(window.va)window.va('pageview',{route:'/'+page});}catch(e){}
+  try{if(window.va)window.va('pageview',{route:pathFor(page)});}catch(e){}
   renderNav();
   var side='';
   if(TOOLS[page]){
@@ -1149,10 +1210,10 @@ function render(){
     side='<aside class="sidepanel">'+
       '<div class="card"><h2>✉️ ভুল / মতামত জানান</h2><p class="hint">wkazisan@gmail.com</p>'+
       '<a class="btn" href="mailto:wkazisan@gmail.com?subject=WattWise%20'+encodeURIComponent(TOOLS[page].n)+'">Email পাঠান</a></div>'+
-      '<div class="card"><h2>🔗 এই calculator-এর link</h2><p class="hint mono">wattwise.asf.sale/#/'+page+'</p>'+
+      '<div class="card"><h2>🔗 এই calculator-এর link</h2><p class="hint mono">wattwise.asf.sale'+pathFor(page)+'</p>'+
       '<button class="btn" data-act="copylink">'+ic('copy')+'Link copy করুন</button></div>'+
       '<div class="card"><h2>সম্পর্কিত Calculator</h2>'+rel.map(function(k){
-        return '<button class="rellink" data-go="'+k+'"><span>'+TOOLS[k].n+'</span><span>›</span></button>';}).join('')+'</div></aside>';
+        return '<a class="rellink" href="'+pathFor(k)+'" data-go="'+k+'"><span>'+TOOLS[k].n+'</span><span>›</span></a>';}).join('')+'</div></aside>';
   }
   $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px"></div>'+
     (side?'<div class="pagewrap"><div class="pagemain">'+PAGES[page]()+'</div>'+side+'</div>':PAGES[page]())+'</div>';
@@ -1227,7 +1288,7 @@ document.addEventListener('click',function(e){
   var tc=e.target.closest('[data-theme-choice]');
   if(tc){S.settings.theme=tc.dataset.themeChoice;applyTheme();render();toast('Theme: '+tc.textContent);return;}
   var g=e.target.closest('[data-go]');
-  if(g){go(g.dataset.go);return;}
+  if(g){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(g.dataset.go);return;}
   var md=e.target.closest('[data-mod]');
   if(md){S.library.open=+md.dataset.mod;if(page!=='library')go('library');else{render();window.scrollTo(0,0);}return;}
   var hc=e.target.closest('[data-homecat]');
@@ -1252,7 +1313,7 @@ document.addEventListener('click',function(e){
   if(act==='calcnow'){if(CALC[page])CALC[page]();
     var res=document.querySelector('.result');if(res)res.scrollIntoView({behavior:'smooth',block:'center'});return;}
   if(act==='copylink'){
-    var url='https://wattwise.asf.sale/#/'+page;
+    var url='https://wattwise.asf.sale'+pathFor(page);
     if(navigator.clipboard&&navigator.clipboard.writeText)
       navigator.clipboard.writeText(url).then(function(){toast('Link copy হয়েছে');},function(){toast(url);});
     else toast(url);return;}
@@ -1315,7 +1376,7 @@ document.addEventListener('click',function(e){
   }
   else if(act==='copybill'){
     var s2=summaries.bill;if(!s2){toast('আগে বিলের হিসাব করুন');return;}
-    var txt2='WattWise বিল হিসাব\n'+s2.lines.join('\n')+'\nwattwise.asf.sale/#/bill';
+    var txt2='WattWise বিল হিসাব\n'+s2.lines.join('\n')+'\nwattwise.asf.sale/bill';
     if(navigator.clipboard&&navigator.clipboard.writeText)
       navigator.clipboard.writeText(txt2).then(function(){toast('বিলের সারাংশ copy হয়েছে');},function(){toast('Copy করা যায়নি');});
     else toast('Copy করা যায়নি');
@@ -1397,7 +1458,7 @@ function calcGeneric(m){
 /* ================= site config প্রয়োগ ================= */
 (function applyConfig(){
   var cfg=window.WW_CONFIG;if(!cfg)return;
-  if(cfg.name)document.title=cfg.name+(cfg.tagline?' — '+cfg.tagline:'');
+  if(cfg.name&&page==='home')document.title=cfg.name+(cfg.tagline?' — '+cfg.tagline:'');
   var c=cfg.colors||{},root=document.documentElement;
   if(c.accent)root.style.setProperty('--amber',c.accent);
   if(c.teal)root.style.setProperty('--teal',c.teal);

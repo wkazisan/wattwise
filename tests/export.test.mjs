@@ -8,7 +8,8 @@ const root = new URL("..", import.meta.url).pathname;
 let dom, doc, W;
 before(async () => {
   const html = readFileSync(join(root, "index.html"), "utf8")
-    .replace(/<link[^>]*fonts[^>]*>/g, "");
+    .replace(/<link[^>]*fonts[^>]*>/g, "")
+    .replace(/(src|href)="\//g, "$1=\"");
   dom = new JSDOM(html, { url: "file://" + root + "index.html",
     runScripts: "dangerously", resources: "usable", pretendToBeVisual: true });
   await new Promise((res, rej) => {

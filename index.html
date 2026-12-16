@@ -12,7 +12,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>WattWise — বাংলাদেশের Electrical Calculation</title>
+<title>WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব</title>
 <meta name="description" content="WattWise: BNBC, DESCO ও BERC নিয়মে load, cable, MCB/MCCB/RCBO, voltage drop, earthing, bill, solarসহ ৩৬ module-এর electrical হিসাব।">
 <meta property="og:title" content="WattWise — বাংলাদেশের Electrical Calculation">
 <meta property="og:description" content="BNBC, DESCO ও BERC নিয়মে load, cable, MCB, voltage drop, earthing, বিলসহ ৩৬ module-এর electrical হিসাব।">
@@ -20,6 +20,8 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow">
 <link rel="canonical" href="https://wattwise.asf.sale/">
+<link rel="alternate" hreflang="bn" href="https://wattwise.asf.sale/">
+<link rel="alternate" hreflang="x-default" href="https://wattwise.asf.sale/">
 <meta name="author" content="Waiz Kuruni Ahmed Zisan">
 <meta name="keywords" content="electrical calculator Bangladesh, load calculator, cable sizing, voltage drop, MCB calculator, earthing calculator, electricity bill calculator, BERC tariff, BNBC, DESCO, power factor correction, transformer sizing, solar PV calculator, PLC scaling">
 <meta property="og:url" content="https://wattwise.asf.sale/">
@@ -28,12 +30,12 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="WattWise — বাংলাদেশের Electrical Calculation">
 <meta name="twitter:description" content="BNBC, DESCO ও BERC নিয়মে load, cable, MCB, voltage drop, earthing, বিলসহ electrical হিসাব — ফ্রি ও open source।">
-<script type="application/ld+json">
+<script type="application/ld+json" id="ww-jsonld">
 {"@context":"https://schema.org","@type":"WebApplication","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","description":"বাংলাদেশের BNBC, DESCO ও BERC নিয়মে load, cable sizing, voltage drop, MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer, motor, UPS/battery ও PLC scaling হিসাবের ফ্রি open-source calculator।","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true}
 </script>
 <meta name="theme-color" content="#0B6E4F">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -45,7 +47,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
  document.documentElement.setAttribute('data-theme-pref',pref);})();
 </script>
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/app.css">
 </head>
 <body>
 <div class="shell">
@@ -58,39 +60,43 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <div class="toast" id="toast" role="status"></div>
 <!-- load order: config → data → registry → modules → app
      নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
-<script src="assets/js/site.config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/modules/registry.js"></script>
-<script src="assets/js/modules/phase-balance.js"></script>
-<script src="assets/js/modules/lighting.js"></script>
-<script src="assets/js/modules/motor.js"></script>
-<script src="assets/js/modules/battery.js"></script>
-<script src="assets/js/modules/plc-scaling.js"></script>
-<script src="assets/js/modules/generator.js"></script>
-<script src="assets/js/modules/solar-pv.js"></script>
-<script src="assets/js/modules/ct-pt.js"></script>
-<script src="assets/js/modules/conduit-boq.js"></script>
-<script src="assets/js/modules/ir-test.js"></script>
-<script src="assets/js/modules/load-schedule.js"></script>
-<script src="assets/js/modules/maintenance.js"></script>
-<script src="assets/js/modules/abc-viva.js"></script>
-<script src="assets/js/modules/eee-study.js"></script>
-<script src="assets/js/modules/short-circuit.js"></script>
-<script src="assets/js/modules/relay-coordination.js"></script>
-<script src="assets/js/modules/earthing-grid.js"></script>
-<script src="assets/js/modules/overhead-line.js"></script>
-<script src="assets/js/modules/line-vd-loss.js"></script>
-<script src="assets/js/modules/xfmr-analysis.js"></script>
-<script src="assets/js/modules/power-quality.js"></script>
-<script src="assets/js/modules/safety.js"></script>
-<script src="assets/js/modules/audit-checklist.js"></script>
-<script src="assets/js/modules/plant-economics.js"></script>
-<script src="assets/js/modules/electronics-study.js"></script>
-<script src="assets/js/modules/communication-study.js"></script>
-<script src="assets/js/rust-engine.js"></script>
-<script src="assets/js/app.js"></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script src="/assets/js/site.config.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/modules/registry.js"></script>
+<script src="/assets/js/modules/phase-balance.js"></script>
+<script src="/assets/js/modules/lighting.js"></script>
+<script src="/assets/js/modules/motor.js"></script>
+<script src="/assets/js/modules/battery.js"></script>
+<script src="/assets/js/modules/plc-scaling.js"></script>
+<script src="/assets/js/modules/generator.js"></script>
+<script src="/assets/js/modules/solar-pv.js"></script>
+<script src="/assets/js/modules/ct-pt.js"></script>
+<script src="/assets/js/modules/conduit-boq.js"></script>
+<script src="/assets/js/modules/ir-test.js"></script>
+<script src="/assets/js/modules/load-schedule.js"></script>
+<script src="/assets/js/modules/maintenance.js"></script>
+<script src="/assets/js/modules/abc-viva.js"></script>
+<script src="/assets/js/modules/eee-study.js"></script>
+<script src="/assets/js/modules/short-circuit.js"></script>
+<script src="/assets/js/modules/relay-coordination.js"></script>
+<script src="/assets/js/modules/earthing-grid.js"></script>
+<script src="/assets/js/modules/overhead-line.js"></script>
+<script src="/assets/js/modules/line-vd-loss.js"></script>
+<script src="/assets/js/modules/xfmr-analysis.js"></script>
+<script src="/assets/js/modules/power-quality.js"></script>
+<script src="/assets/js/modules/safety.js"></script>
+<script src="/assets/js/modules/audit-checklist.js"></script>
+<script src="/assets/js/modules/plant-economics.js"></script>
+<script src="/assets/js/modules/electronics-study.js"></script>
+<script src="/assets/js/modules/communication-study.js"></script>
+<script src="/assets/js/rust-engine.js"></script>
+<script src="/assets/js/app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<noscript><nav aria-label="সব calculator"><h2>WattWise — সব Calculator</h2><ul>
+<li><a href="/">হোম</a></li><li><a href="/library">সব Calculator</a></li><li><a href="/bill">বিদ্যুৎ বিল Calculator</a></li>
+<li><a href="/load">Load Calculator</a></li><li><a href="/cable">Cable ও Voltage Drop</a></li><li><a href="/reference">Reference ও রেট তালিকা</a></li>
+</ul><p>হিসাব চালাতে JavaScript লাগবে।</p></nav></noscript>
 </body>
 </html>

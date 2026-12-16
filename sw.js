@@ -1,4 +1,4 @@
-const CACHE = "wattwise-v9";
+const CACHE = "wattwise-v10";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
   "./assets/css/app.css", "./assets/js/site.config.js", "./assets/js/data.js",
   "./assets/js/modules/registry.js", "./assets/js/modules/phase-balance.js",
@@ -37,6 +37,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request).then((res) => {
+      if (e.request.mode === "navigate" && !res.ok) return caches.match("./index.html");
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;

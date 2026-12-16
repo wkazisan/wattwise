@@ -7,6 +7,12 @@
 
 ## 16 December 2026
 
+### SEO: clean URL (hash বাদ) + robots/sitemap/meta
+- **বদল (URL):** `/#/home`, `/#/bill` ধরনের hash ঠিকানা বাদ — এখন home শুধু `https://wattwise.asf.sale/`, calculator `https://wattwise.asf.sale/bill` ধরনের clean URL (History API routing); পুরনো hash link খুললে নিজে clean URL-এ বদলে যায়, share করা link ভাঙে না; back দিলে আগের মতোই Home
+- **যোগ (server):** `vercel.json` rewrite (সব route → index.html, deep link/refresh চলবে) + Netlify backup-এর জন্য `_redirects`
+- **যোগ (SEO):** `robots.txt` (সব allow + sitemap link), `sitemap.xml`-এ সব ৪১ page (home + ৩৬ calculator + library/reference/report/settings), প্রতি page-এ আলাদা title/meta description/canonical/OG/Twitter, JSON-LD WebApplication + BreadcrumbList + visible FAQসহ FAQPage (ভুয়া rating নেই), hreflang bn, crawlable `<a href>` card/nav link, noscript link তালিকা
+- **অক্ষত:** ৩৬ calculator / 258 calculation, Rust WASM, theme Auto/Light/Dark + sun/moon, view counter key, analytics route এখন clean path, export/import, PWA (service worker cache v10, navigation fallback); বিল 180 unit = ৳1,481.55, Load = 1,700W
+
 ### Theme button header-এর ডানদিকে (sun/moon)
 - **বদল (theme):** header-এর সবার ডানে সবসময় দেখা যায় এমন sun/moon icon button — Dark-এ থাকলে ☀️ (sun), Light-এ থাকলে 🌙 (moon); click করলেই Light ↔ Dark বদলায়, পছন্দ localStorage-এ (`ww-theme`) থাকে; desktop ও mobile দুটোতেই
 - **অক্ষত:** নতুন user-এর জন্য Auto (device অনুযায়ী) default; Auto option আরো menu ও Settings-এ রয়ে গেছে; service worker cache v9
