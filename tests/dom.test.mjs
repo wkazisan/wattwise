@@ -10,7 +10,14 @@ before(async () => {
   const html = readFileSync(join(root, "index.html"), "utf8")
     .replace(/<link[^>]*fonts[^>]*>/g, "");
   dom = new JSDOM(html, { url: "file://" + root + "index.html",
-    runScripts: "dangerously", resources: "usable", pretendToBeVisual: true });
+    runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
+    beforeParse(window) { // file:// opaque origin-এ jsdom localStorage দেয় না — mock
+      const store = {};
+      Object.defineProperty(window, "localStorage", { value: {
+        getItem: (k) => (k in store ? store[k] : null),
+        setItem: (k, v) => { store[k] = String(v); },
+        removeItem: (k) => { delete store[k]; } } });
+    } });
   await new Promise((res, rej) => {
     dom.window.addEventListener("load", res);
     setTimeout(() => rej(new Error("load timeout")), 15000);
@@ -28,10 +35,10 @@ const go = (p) => {
 const pageText = () => doc.querySelector("#page").textContent;
 
 test("Home render হয়, hero + সব 36 calculator card আছে", () => {
-  assert.match(pageText(), /সব Electrical Calculator/);
+  assert.match(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
   assert.match(pageText(), /258 calculation/);
   const side = doc.querySelector("#sidebar").textContent;
-  for (const name of ["WattWise", "হোম", "সকল Calculator", "Electrical", "যোগাযোগ"])
+  for (const name of ["WattWise", "হোম", "সব Calculator", "বিভাগ", "আরো", "যোগাযোগ"])
     assert.ok(side.includes(name), name);
   for (const name of ["Motor Calculator", "Phase Balancing",
     "Lighting Calculator", "UPS/IPS", "PLC Analog Scaling", "Load Calculator"])
@@ -84,14 +91,17 @@ test("Report-এ নতুন module যোগ হয়", () => {
   assert.match(pageText(), /Motor/);
 });
 
-test("Top nav: হোম, সকল Calculator, Electrical dropdown", () => {
+test("Top nav: হোম, সব Calculator, বিভাগ dropdown, theme option", () => {
   const side = doc.querySelector("#sidebar").innerHTML;
-  assert.ok(side.indexOf("হোম") < side.indexOf("সকল Calculator"));
-  assert.ok(side.includes("Electrical ▼"));
+  assert.ok(side.indexOf("হোম") < side.indexOf("সব Calculator"));
+  assert.ok(side.includes("বিভাগ ▼"));
   assert.ok(side.includes("বাসা ও বিল"));
   assert.ok(!side.includes("জনপ্রিয় বিভাগ"));
   // mobile bottom nav-এ প্রধান পেজই থাকে
-  assert.ok(doc.querySelector("#bottomnav").textContent.includes("Library"));
+  const bnText = doc.querySelector("#bottomnav").textContent;
+  for (const t of ["হোম", "হিসাব (৩৬)", "বিদ্যুৎ বিল", "আরো"]) assert.ok(bnText.includes(t), t);
+  assert.equal(doc.querySelectorAll("#bottomnav > button").length, 4);
+  for (const t of ["Auto", "Light", "Dark"]) assert.ok(side.includes(t), t);
 });
 
 test("Final Plan বাদ, bottom nav-এ Home প্রথমে", () => {
@@ -123,4 +133,24 @@ test("Reference: সব category রেট + মিটার ভাড়া", (
   go("reference");
   for (const name of ["LT-B", "LT-C2", "LT-D2", "LT-D3", "LT-T", "মিটার ভাড়া"])
     assert.ok(pageText().includes(name), name);
+});
+
+test("Theme: manual Dark/Light/Auto localStorage-এ থাকে, data-theme বদলায়", () => {
+  const clickTheme = (v) => doc.querySelector(`#sidebar [data-theme-choice="${v}"]`).click();
+  clickTheme("dark");
+  assert.equal(doc.documentElement.getAttribute("data-theme"), "dark");
+  assert.equal(doc.documentElement.getAttribute("data-theme-pref"), "dark");
+  assert.equal(dom.window.localStorage.getItem("ww-theme"), "dark");
+  clickTheme("light");
+  assert.equal(doc.documentElement.getAttribute("data-theme"), "light");
+  assert.equal(dom.window.localStorage.getItem("ww-theme"), "light");
+  clickTheme("auto");
+  assert.equal(dom.window.localStorage.getItem("ww-theme"), "auto");
+  assert.ok(["light", "dark"].includes(doc.documentElement.getAttribute("data-theme")));
+});
+test("Home chips: আসল category সংখ্যা 10/6/8/7/5", () => {
+  go("home");
+  const chips = [...doc.querySelectorAll(".catchips .chip")].map(c => c.textContent);
+  assert.deepEqual(chips, ["সব (36)", "বাসা ও বিল (10)", "Energy ও ব্যাকআপ (6)",
+    "শিল্প ও সেফটি (8)", "Line ও Power System (7)", "Study Tools (5)"]);
 });

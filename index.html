@@ -31,12 +31,20 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","description":"বাংলাদেশের BNBC, DESCO ও BERC নিয়মে load, cable sizing, voltage drop, MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer, motor, UPS/battery ও PLC scaling হিসাবের ফ্রি open-source calculator।","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true}
 </script>
-<meta name="theme-color" content="#073d22">
+<meta name="theme-color" content="#0B6E4F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* Theme: Auto = device অনুযায়ী, manual Light/Dark localStorage-এ থাকে; paint-এর আগেই বসে */
+(function(){var pref='auto';try{pref=localStorage.getItem('ww-theme')||'auto';}catch(e){}
+ if(['auto','light','dark'].indexOf(pref)<0)pref='auto';
+ var dark=pref==='dark'||(pref==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+ document.documentElement.setAttribute('data-theme-pref',pref);})();
+</script>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>

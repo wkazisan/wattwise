@@ -52,6 +52,8 @@ var TOOL_ORDER=['load','cable','protection','earthing','bill','pf','xfmr','desco
 /* অনুমোদিত design-এর ৫ বিভাগ (10+6+8+7+5=36) */
 var CATS=['বাসা ও বিল','Energy ও ব্যাকআপ','শিল্প ও সেফটি','Line ও Power System','Study Tools'];
 var CAT_ICON={'বাসা ও বিল':'🏠','Energy ও ব্যাকআপ':'⚡','শিল্প ও সেফটি':'🏭','Line ও Power System':'🔌','Study Tools':'📚'};
+var CAT_COLOR={'বাসা ও বিল':'#0B6E4F','Energy ও ব্যাকআপ':'#B77900','শিল্প ও সেফটি':'#5B5BD6','Line ও Power System':'#C73E54','Study Tools':'#147A5C'};
+var TOOL_SRC={load:'BNBC Table 8.1.16',cable:'IEC 60364',protection:'IEC 60898',earthing:'BNBC',bill:'BERC জুন ২০২৬',desco:'DESCO',layout:'BNBC',lighting:'Lux method',conduit:'Fill %',loadschedule:'Demand',pf:'kVAr',xfmr:'kVA',battery:'Ah',generator:'ATS',solarpv:'Net metering',plantecon:'৳/unit',phasebal:'Neutral',motor:'FLC',ctpt:'MF',irtest:'MΩ',maintenance:'Due',plcscale:'mA',safety:'Arc flash/LPS',audit:'CAP',shortcircuit:'Fault kA',relay:'TMS',earthgrid:'Step/touch',overhead:'Sag',linevd:'I²R',xfmrana:'Efficiency',powerquality:'THD/SPD',basic:'Ohm',abcviva:'Licence',eeestudy:'Thevenin',electronics:'Op-amp',communication:'Shannon'};
 var CAT_OF={load:'বাসা ও বিল',cable:'বাসা ও বিল',protection:'বাসা ও বিল',earthing:'বাসা ও বিল',bill:'বাসা ও বিল',
  desco:'বাসা ও বিল',layout:'বাসা ও বিল',lighting:'বাসা ও বিল',conduit:'বাসা ও বিল',loadschedule:'বাসা ও বিল',
  pf:'Energy ও ব্যাকআপ',xfmr:'Energy ও ব্যাকআপ',battery:'Energy ও ব্যাকআপ',generator:'Energy ও ব্যাকআপ',
@@ -121,6 +123,7 @@ function defaults(){return {
  settings:{theme:'auto',dec:'2',notice:'yes'}
 };}
 var S=defaults();
+try{var _tp=localStorage.getItem('ww-theme');if(['auto','light','dark'].indexOf(_tp)>-1)S.settings.theme=_tp;}catch(e){}
 var page=(location.hash.replace('#/','')||'home'), report=[], recent=[], summaries={};
 var EXAMPLES={
  load:function(){S.load.rows=[{item:'0',qty:5,watt:15},{item:'7',qty:2,watt:1800},{item:'2',qty:4,watt:100}];S.load.length=30;},
@@ -218,14 +221,17 @@ function renderNav(){
   var h='<div class="topbar"><button class="brand" data-go="home"><span class="blogo">'+ic('bolt')+'</span><span><b>'+esc(cfg.name||'WattWise')+'</b><small>বাংলাদেশের Electrical Calculator</small></span></button>';
   h+='<nav class="topnav" aria-label="প্রধান মেনু">'+
     '<button class="tnav'+(page==='home'?' on':'')+'" data-go="home">হোম</button>'+
-    '<button class="tnav'+(page==='library'?' on':'')+'" data-go="library">সকল Calculator</button>'+
-    '<span class="dd"><button class="tnav" data-act="toggledd" aria-haspopup="true">Electrical ▼</button>'+
+    '<button class="tnav'+(page==='library'?' on':'')+'" data-go="library">সব Calculator</button>'+
+    '<span class="dd"><button class="tnav" data-act="toggledd" aria-haspopup="true">বিভাগ ▼</button>'+
     '<span class="ddmenu" id="elecdd" hidden>'+CATS.map(function(c){
       return '<button data-homecat="'+c+'">'+CAT_ICON[c]+' '+c+' <b>'+catCount(c)+'</b></button>';}).join('')+'</span></span>'+
     '<span class="dd"><button class="tnav" data-act="toggledd2" aria-haspopup="true">আরো ▼</button>'+
     '<span class="ddmenu" id="moredd" hidden>'+MAIN_NAV.filter(function(m){return ['report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
       return '<button data-go="'+m[0]+'">'+m[1]+
-        (m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+'</span></span>'+
+        (m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+
+      '<div class="themerow" role="group" aria-label="Theme"><span>Theme</span>'+
+      [['auto','Auto'],['light','Light'],['dark','Dark']].map(function(t){
+        return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></span></span>'+
     '</nav>';
   h+='<div class="topsearch">'+ic('search')+'<input type="text" id="navq" placeholder="Calculator খুঁজুন…" aria-label="Calculator খুঁজুন"><kbd>Ctrl K</kbd></div>';
   h+='<a class="contact" href="mailto:wkazisan@gmail.com?subject=WattWise%20যোগাযোগ">✉️ যোগাযোগ</a></div>';
@@ -235,11 +241,19 @@ function renderNav(){
     S.home.q=nq.value;if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'','#/home');}catch(e){}}
     render();var e2=document.getElementById('navq');if(e2){e2.focus();e2.value=S.home.q;
       try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(e){}}});
-  $('#bottomnav').innerHTML=MAIN_NAV.map(function(m){
-    var on=page===m[0]||(m[0]==='library'&&TOOLS[page]);
-    return '<button class="'+(on?'on':'')+'" data-go="'+m[0]+'">'+ic(m[2])+
-      (m[0]==='library'?'Library':m[1])+(m[0]==='report'&&report.length?'<span class="dotn">'+report.length+'</span>':'')+'</button>';
-  }).join('');
+  var tabs=[['home','হোম','home'],['library','হিসাব (৩৬)','grid'],['bill','বিদ্যুৎ বিল','receipt']];
+  $('#bottomnav').innerHTML=tabs.map(function(m){
+    var on=page===m[0]||(m[0]==='library'&&TOOLS[page]&&page!=='bill');
+    return '<button class="'+(on?'on':'')+'" data-go="'+m[0]+'">'+ic(m[2])+m[1]+'</button>';
+  }).join('')+
+  '<button class="'+(['report','reference','settings'].indexOf(page)>-1?'on':'')+'" data-act="togglemore" aria-haspopup="true">'+ic('gear')+'আরো'+
+    (report.length?'<span class="dotn">'+report.length+'</span>':'')+'</button>'+
+  '<div class="moresheet" id="moresheet" hidden>'+
+    MAIN_NAV.filter(function(m){return ['report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
+      return '<button data-go="'+m[0]+'">'+ic(m[2])+m[1]+(m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+
+    '<div class="themerow" role="group" aria-label="Theme"><span>Theme</span>'+
+    [['auto','Auto'],['light','Light'],['dark','Dark']].map(function(t){
+      return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></div>';
 }
 function pageFromHash(){
   var p=(location.hash||'').replace(/^#\/?/,'');
@@ -283,9 +297,9 @@ window.addEventListener('hashchange',function(){
   if(p!==page){page=p;render();window.scrollTo(0,0);}
 });
 function toolCard(k){
-  var t=TOOLS[k];
-  return '<button class="tool" data-go="'+k+'"><span class="ti">'+ic(t.i)+'</span><b>'+t.n+'</b><p>'+t.d+'</p>'+
-    '<span class="cfoot"><span class="pill">'+catOf(k)+'</span>'+
+  var t=TOOLS[k],col=CAT_COLOR[catOf(k)]||'#0B6E4F';
+  return '<button class="tool" data-go="'+k+'"><span class="ti" style="background:'+col+'22;color:'+col+'">'+ic(t.i)+'</span><b>'+t.n+'</b><p>'+t.d+'</p>'+
+    '<span class="cfoot"><span class="src">'+esc(TOOL_SRC[k]||catOf(k))+'</span>'+
     '<span class="views" data-views="'+k+'">👁 … বার দেখা</span></span></button>';
 }
 function fillCardViews(){
@@ -304,16 +318,14 @@ function fillCardViews(){
 function pgHome(){
   var q=S.home.q.trim().toLowerCase();
   var found=TOOL_ORDER.filter(function(k){return !q||(TOOLS[k].n+' '+TOOLS[k].d+' '+catOf(k)).toLowerCase().indexOf(q)>-1;});
-  var h='<section class="hero"><div class="crumb">হোম › সব Calculator</div>'+
-    '<h1>সব Electrical Calculator</h1>'+
-    '<p><b>'+TOOL_ORDER.length+'টা calculator · 258 calculation</b> — কোনো রেজিস্ট্রেশন ছাড়াই বাংলায়। BNBC · BERC · DESCO যাচাই করা মান।</p>'+
-    '<div class="herosearch">'+ic('search')+'<input type="text" id="hq" placeholder="Calculator খুঁজুন… বিল, cable, MCB, solar" value="'+esc(S.home.q)+'" aria-label="Calculator খুঁজুন"></div></section>';
-  h+='<div class="catdd"><button class="btn primary catbtn" data-act="togglecat">▼ বিভাগ বাছুন — '+
-    (S.home.cat==='সব'?'সব ('+TOOL_ORDER.length+')':S.home.cat+' ('+catCount(S.home.cat)+')')+'</button>'+
-    '<div class="catmenu" id="catmenu" hidden>'+
-    '<button data-homecat="সব" class="'+(S.home.cat==='সব'?'on':'')+'"><span>সব Calculator</span><b>'+TOOL_ORDER.length+'</b></button>'+
-    CATS.map(function(c){return '<button data-homecat="'+c+'" class="'+(S.home.cat===c?'on':'')+'"><span>'+CAT_ICON[c]+' '+c+'</span><b>'+catCount(c)+'</b></button>';}).join('')+
-    '</div></div>';
+  var h='<section class="hero"><div class="eyebrow">BANGLADESH ELECTRICAL ENGINEERING SUITE · BNBC · DESCO/DPDC · BERC জুন ২০২৬</div>'+
+    '<h1>ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে</h1>'+
+    '<p>'+TOOL_ORDER.length+'টা calculator, 258 calculation — electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source।</p>'+
+    '<button class="btn primary herocta" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</button></section>';
+  h+='<div class="searchbar bigsearch">'+ic('search')+'<input type="text" id="hq" placeholder="যেকোনো calculator খুঁজুন… যেমন: Load, Cable, MCB, Earthing, Bill, Motor, Solar" value="'+esc(S.home.q)+'" aria-label="Calculator খুঁজুন"></div>';
+  h+='<div class="chips catchips" role="group" aria-label="বিভাগ">'+
+    '<button class="chip'+(S.home.cat==='সব'?' on':'')+'" data-homecat="সব">সব ('+TOOL_ORDER.length+')</button>'+
+    CATS.map(function(c){return '<button class="chip'+(S.home.cat===c?' on':'')+'" data-homecat="'+c+'">'+c+' ('+catCount(c)+')</button>';}).join('')+'</div>';
   h+='<p class="countline"><b>'+found.length+'টা</b> ফ্রি calculator — 👁 সংখ্যা মানুষ ঢুকলেই auto count</p>';
   if(q&&!found.length)h+='<div class="card"><p style="color:var(--muted)">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে দেখুন।</p></div>';
   CATS.forEach(function(c){
@@ -1079,7 +1091,7 @@ function pgSettings(){
   var st=S.settings;
   return head('Settings','চেহারা আর সংখ্যার ধরন — বদলালেই সঙ্গে সঙ্গে সব পেজে কাজ করবে।','settings')+
   '<div class="card" style="max-width:620px"><h2>পছন্দ</h2><p class="hint">মুছুন চাপলে সব আগের অবস্থায় ফিরবে।</p>'+
-  field('Theme','',sel('theme',st.theme,[['auto','ফোন/কম্পিউটার অনুযায়ী'],['light','হালকা (light)'],['dark','গাঢ় (dark)']]))+
+  field('Theme','',sel('theme',st.theme,[['auto','Auto — device অনুযায়ী'],['light','Light — হালকা'],['dark','Dark — গাঢ়']]))+
   field('দশমিকের পর কয় ঘর','',sel('dec',st.dec,[['1','1 ঘর — 15.8 A'],['2','2 ঘর — 15.75 A'],['3','3 ঘর — 15.750 A']]))+
   field('সতর্কতা ও যাচাইয়ের নোট','',sel('notice',st.notice,[['yes','দেখাবেন'],['no','লুকিয়ে রাখুন']]))+
   '<div class="pts" style="margin-top:6px">'+
@@ -1100,8 +1112,20 @@ var PAGES={home:pgHome,library:pgLibrary,load:pgLoad,cable:pgCable,protection:pg
 var CALC={load:calcLoad,cable:calcCable,protection:calcProtection,earthing:calcEarthing,bill:calcBill,
   pf:calcPf,xfmr:calcXfmr,desco:calcDesco,layout:calcLayout,basic:calcBasic};
 function applyTheme(){
-  if(S.settings.theme==='auto')document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme',S.settings.theme);
+  var pref=['auto','light','dark'].indexOf(S.settings.theme)>-1?S.settings.theme:'auto';
+  S.settings.theme=pref;
+  try{localStorage.setItem('ww-theme',pref);}catch(e){}
+  var dark=pref==='dark'||(pref==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.documentElement.setAttribute('data-theme-pref',pref);
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',dark?'#0E1411':'#0B6E4F');
+}
+if(window.matchMedia){
+  var _mq=matchMedia('(prefers-color-scheme: dark)');
+  var _onMq=function(){if(S.settings.theme==='auto')applyTheme();};
+  if(_mq.addEventListener)_mq.addEventListener('change',_onMq);
+  else if(_mq.addListener)_mq.addListener(_onMq);
 }
 function render(){
   if(!PAGES[page])page='home';
@@ -1185,10 +1209,12 @@ function bind(){
   });
 }
 document.addEventListener('click',function(e){
-  if(!e.target.closest('.dd,.catdd')){
-    ['elecdd','moredd','catmenu'].forEach(function(id){
+  if(!e.target.closest('.dd,.catdd,#bottomnav')){
+    ['elecdd','moredd','catmenu','moresheet'].forEach(function(id){
       var el=document.getElementById(id);if(el)el.hidden=true;});
   }
+  var tc=e.target.closest('[data-theme-choice]');
+  if(tc){S.settings.theme=tc.dataset.themeChoice;applyTheme();render();toast('Theme: '+tc.textContent);return;}
   var g=e.target.closest('[data-go]');
   if(g){go(g.dataset.go);return;}
   var md=e.target.closest('[data-mod]');
@@ -1201,9 +1227,11 @@ document.addEventListener('click',function(e){
   if(ph){S.library.phase=ph.dataset.phase;render();return;}
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.dataset.act,pg=b.dataset.pg;
+  if(act==='togglemore'){var ms=document.getElementById('moresheet');if(ms)ms.hidden=!ms.hidden;
+    b.setAttribute('aria-expanded',String(ms&&!ms.hidden));return;}
   if(act==='toggledd'||act==='toggledd2'||act==='togglecat'){
     var targetId=act==='toggledd'?'elecdd':act==='toggledd2'?'moredd':'catmenu';
-    ['elecdd','moredd','catmenu'].forEach(function(id){
+    ['elecdd','moredd','catmenu','moresheet'].forEach(function(id){
       var el=document.getElementById(id);if(!el)return;
       el.hidden=(id===targetId)?!el.hidden:true;
     });
@@ -1219,9 +1247,8 @@ document.addEventListener('click',function(e){
   if(act==='clear'){
     /* শুধু user-এর বসানো তথ্য মুছবে — সূত্র আর default গড় মান আগের মতোই থাকবে */
     if(pg==='report')report=[];
-    else if(S[pg])S[pg]=defaults()[pg];
+    else if(S[pg]){var _th=S.settings.theme;S[pg]=defaults()[pg];if(pg==='settings')S.settings.theme=_th;}
     summaries[pg]=null;
-    if(pg==='settings')applyTheme();
     render();
     toast(pg==='report'?'Report খালি করা হয়েছে':'মুছে ফেলা হয়েছে — সূত্র আর গড় মান আগের মতোই আছে');
   }
@@ -1365,12 +1392,12 @@ function calcGeneric(m){
   if(c.navy){root.style.setProperty('--navy',c.navy);
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute('content',c.navy);}
-  if(cfg.defaultTheme&&cfg.defaultTheme!=='auto')S.settings.theme=cfg.defaultTheme;
+  try{if(!localStorage.getItem('ww-theme')&&cfg.defaultTheme)S.settings.theme=cfg.defaultTheme;}catch(e){}
 })();
 
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
-    ['elecdd','moredd','catmenu'].forEach(function(id){
+    ['elecdd','moredd','catmenu','moresheet'].forEach(function(id){
       var el=document.getElementById(id);if(el)el.hidden=true;});
     return;}
   if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){

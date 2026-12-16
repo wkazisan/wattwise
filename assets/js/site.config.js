@@ -12,8 +12,8 @@ window.WW_CONFIG = {
   credit: "Open Source (MIT) · Built with Muse AI",
   defaultTheme: "auto",            // "auto" | "light" | "dark"
   colors: {                        // যেকোনো CSS রঙ বসানো যাবে (#hex)
-    accent: "#f5b301",             // প্রধান highlight (amber)
-    teal:   "#0e7c86",             // দ্বিতীয় রঙ
-    navy:   "#0b1f3a"              // sidebar / result প্যানেলের গাঢ় রঙ
+    accent: "#F2A900",             // প্রধান highlight (amber)
+    teal:   "#0B6E4F",             // দ্বিতীয় রঙ
+    navy:   "#0B6E4F"              // sidebar / result প্যানেলের গাঢ় রঙ
   }
 };

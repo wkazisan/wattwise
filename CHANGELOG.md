@@ -5,6 +5,15 @@
 
 ---
 
+## 16 December 2026
+
+### New UI v2 + theme (Auto / Light / Dark)
+- **বদল (design):** অনুমোদিত mockup অনুযায়ী — সবুজ #0B6E4F + amber, Hind Siliguri, sticky blur header (হোম · সব Calculator · বিভাগ ▼ · আরো ▼ · যোগাযোগ · desktop search Ctrl K), সাদা hero panel (BNBC · DESCO/DPDC · BERC জুন ২০২৬, “ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে”, বিল CTA), বড় search, category chip আসল সংখ্যাসহ (10/6/8/7/5), সব ৩৬ calculator-এর card (বিভাগ অনুযায়ী রঙিন icon, Bangla বর্ণনা, source, 👁 auto count), mobile-এ ৪-tab floating bottom nav (হোম · হিসাব ৩৬ · বিদ্যুৎ বিল · আরো)
+- **যোগ (theme):** Auto device অনুযায়ী (device dark হলে dark, light হলে light) + manual Auto/Light/Dark option (আরো menu ও Settings-এ), পছন্দ localStorage-এ থাকে, paint-এর আগেই বসে বলে flash হয় না; দুই theme-এই পড়ার মতো contrast
+- **অক্ষত:** ৩৬ calculator / 258 calculation, Rust WASM + JS fallback, view counter, analytics, hash link, back দিলে Home, export/import, PWA, tariff সব category + late fee; বিল 180 unit = ৳1,481.55, Load = 1,700W; service worker cache v8
+
+---
+
 ## 15 December 2026
 
 ### Phone feedback fix + tariff সম্পূর্ণ
