@@ -338,9 +338,10 @@ function viewsCacheSave(patch){
     localStorage.setItem('ww_views',JSON.stringify(c));
   }catch(e){}
 }
+function abacusKey(p){return p.length<3?p+'-page':p;} /* 'pf' 2 অক্ষর — abacus 400 দিত */
 function abacusCount(p,hit){
-  return fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/wattwise-asf-sale/'+p,{keepalive:true})
-    .then(function(r){return r.json();})
+  return fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/wattwise-asf-sale/'+abacusKey(p),{keepalive:true})
+    .then(function(r){return r.ok?r.json():null;})
     .then(function(d){return d&&d.value!=null?d.value:null;});
 }
 function fillCardViews(){
@@ -365,21 +366,16 @@ function fillCardViews(){
       }
       throw new Error('api unconfigured');
     }).catch(function(){
-      /* Fallback: আগের abacus counter (count হারায় না) */
-      $$('[data-views]').forEach(function(el){
-        var k=el.dataset.views;
-        abacusCount(k,false).then(function(v){
-          el.textContent=fmtViews(v==null?0:v);
-          if(v!=null)viewsCacheSave((function(o){o[k]=v;return o;})({}));
-        }).catch(function(){if(cache[k]==null)el.textContent='';});
-      });
+      /* /api unconfigured: card প্রতি abacus call নয় (37টা call + 404, PageSpeed) —
+         cache-এর সংখ্যা থাকলে সেটাই, না থাকলে '…' থাকে। Page-এর নিজের
+         countPageView-ই একমাত্র fallback hit, তাই count হারায় না। */
     });
   });
 }
 function countPageView(p){
   var el=document.getElementById('viewcount');
   var cache=viewsCache();
-  if(el&&cache[p]!=null)el.textContent=fmtViews(cache[p]);
+  if(el)el.textContent=cache[p]!=null?fmtViews(cache[p]):'👁 … বার দেখা';
   if(typeof fetch!=='function')return;
   var key='ww_seen_'+p,seen=false;
   try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1');}catch(e){}
@@ -1286,7 +1282,7 @@ function render(){
       '<div class="card"><h2>সম্পর্কিত Calculator</h2>'+rel.map(function(k){
         return '<a class="rellink" href="'+pathFor(k)+'" data-go="'+k+'"><span>'+TOOLS[k].n+'</span><span>›</span></a>';}).join('')+'</div></aside>';
   }
-  $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px"></div>'+
+  $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px;min-height:18px">👁 … বার দেখা</div>'+
     (side?'<div class="pagewrap"><div class="pagemain">'+PAGES[page]()+'</div>'+side+'</div>':PAGES[page]())+'</div>';
   fillCardViews();
   /* দর্শক সংখ্যা: প্রতি page কতবার দেখা হলো (শুধু count, personal data নয়);

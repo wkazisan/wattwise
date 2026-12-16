@@ -1,6 +1,6 @@
-const CACHE = "wattwise-v13";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./assets/og-image.svg",
-  "./assets/css/app.css", "./assets/js/site.config.js", "./assets/js/data.js",
+const CACHE = "wattwise-v14";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./llms.txt", "./icon.svg", "./assets/og-image.svg",
+  "./assets/css/app.css?v=14", "./assets/js/site.config.js", "./assets/js/data.js",
   "./assets/js/modules/registry.js", "./assets/js/modules/phase-balance.js",
   "./assets/js/modules/lighting.js", "./assets/js/modules/motor.js",
   "./assets/js/modules/battery.js", "./assets/js/modules/plc-scaling.js",
@@ -26,7 +26,7 @@ const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", ".
   "./assets/js/modules/electronics-study.js",
   "./assets/js/modules/communication-study.js",
   "./assets/js/rust-engine.js",
-  "./assets/js/app.js", "./docs/module-diagrams.html"];
+  "./assets/js/app.js?v=14", "./docs/module-diagrams.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

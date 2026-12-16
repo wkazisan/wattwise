@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import viewHandler from "../api/view.js";
 import viewsHandler from "../api/views.js";
+import cronHandler from "../api/cron-weekly-views.js";
 import { PAGES, isPage, redisEnv } from "../api/_lib.js";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -98,12 +99,100 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
   assert.match(a, /abacus\.jasoncameron\.dev/);
   assert.match(a, /ww_seen_/);
   assert.match(a, /ww_views/);
-  // card প্রতি আলাদা abacus get শুধু fallback-এ; মূল পথ একটাই batched call
+  // card প্রতি abacus get নেই — unconfigured হলে cache/'…' শুধু (PageSpeed: 37 call + 404)
+  const fill = a.slice(a.indexOf("function fillCardViews"), a.indexOf("function countPageView"));
+  assert.doesNotMatch(fill, /abacusCount/);
+  // 'pf' 2-অক্ষর key abacus 400 দিত — pf-page হয়ে যায়
+  assert.match(a, /function abacusKey\(p\)\{return p\.length<3\?p\+'-page':p;\}/);
+  // billসহ সব page-এ counter placeholder সঙ্গে সঙ্গে + একই countPageView(page)
+  assert.match(a, /id="viewcount"[^>]*>👁 … বার দেখা<\/div>/);
+  assert.match(a, /countPageView\(page\)/);
   assert.equal((a.match(/\/api\/views/g) || []).length, 1);
 });
 
-test("sw.js: cache v13, /api কখনো cache নয়", () => {
+test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v13/);
+  assert.match(sw, /wattwise-v14/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
+});
+
+test("cron weekly: env না থাকলে graceful configured:false, crash নয়", async () => {
+  const res = mockRes();
+  await cronHandler({ method: "GET", url: "/api/cron-weekly-views", headers: {} }, res,
+    { env: {}, fetchImpl: async () => { throw new Error("should not fetch"); } });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().ok, false);
+  assert.equal(res.json().configured, false);
+});
+
+test("cron weekly: CRON_SECRET থাকলে ভুল/ছাড়া Authorization-এ 401", async () => {
+  const env = { CRON_SECRET: "s3cret" };
+  let res = mockRes();
+  await cronHandler({ method: "GET", headers: {} }, res, { env });
+  assert.equal(res.statusCode, 401);
+  res = mockRes();
+  await cronHandler({ method: "GET", headers: { authorization: "Bearer wrong" } }, res, { env });
+  assert.equal(res.statusCode, 401);
+  res = mockRes();
+  await cronHandler({ method: "POST", headers: { authorization: "Bearer s3cret" } }, res, { env });
+  assert.equal(res.statusCode, 405);
+});
+
+test("cron weekly: Upstash থেকে count নিয়ে Sheet webhook-এ POST (mock)", async () => {
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url, opts });
+    if (String(url).includes("upstash.example")) {
+      // MGET result: home=10, load=3, bill(index 6)=5, বাকি null
+      const vals = PAGES.map((p) => (p === "home" ? "10" : p === "load" ? "3" : p === "bill" ? "5" : null));
+      return { ok: true, status: 200, json: async () => ({ result: vals }) };
+    }
+    return { ok: true, status: 200, text: async () => JSON.stringify({ ok: true, row: 2 }) };
+  };
+  const env = {
+    KV_REST_API_URL: "https://upstash.example",
+    KV_REST_API_TOKEN: "tok",
+    SHEET_WEBHOOK_URL: "https://script.google.com/macros/s/XYZ/exec",
+    SHEET_WEBHOOK_SECRET: "sheet-secret",
+    CRON_SECRET: "cron-secret",
+  };
+  const res = mockRes();
+  await cronHandler(
+    { method: "GET", headers: { authorization: "Bearer cron-secret" } }, res,
+    { env, fetchImpl, now: () => new Date("2026-12-18T03:00:00Z") });
+  assert.equal(res.statusCode, 200);
+  const body = res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.total, 18);
+  assert.equal(body.date, "2026-12-18"); // 03:00 UTC = 09:00 Asia/Dhaka, একই তারিখ
+  const hook = calls.find((c) => String(c.url).includes("script.google.com"));
+  assert.ok(hook, "webhook call হয়েছে");
+  const sent = JSON.parse(hook.opts.body);
+  assert.equal(sent.secret, "sheet-secret");
+  assert.equal(sent.total, 18);
+  assert.equal(sent.views.home, 10);
+  assert.equal(sent.views.bill, 5);
+  assert.equal(Object.keys(sent.views).length, 41);
+});
+
+test("cron weekly: SHEET_WEBHOOK_URL না থাকলে count ফেরত, ok:false (graceful)", async () => {
+  const fetchImpl = async () => ({
+    ok: true, status: 200,
+    json: async () => ({ result: PAGES.map(() => "1") }),
+  });
+  const res = mockRes();
+  await cronHandler({ method: "GET", headers: {} }, res,
+    { env: { KV_REST_API_URL: "https://upstash.example", KV_REST_API_TOKEN: "t" }, fetchImpl });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().ok, false);
+  assert.equal(res.json().sheetConfigured, false);
+  assert.equal(res.json().total, 41);
+});
+
+test("vercel.json crons: শুক্র 03:00 UTC (09:00 Dhaka) weekly views", () => {
+  const v = JSON.parse(read("vercel.json"));
+  assert.deepEqual(v.crons, [{ path: "/api/cron-weekly-views", schedule: "0 3 * * 5" }]);
+  const gs = read("docs/google-sheet-views.gs");
+  assert.match(gs, /Weekly Views/);
+  assert.match(gs, /data\.secret !== SECRET/);
 });

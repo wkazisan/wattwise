@@ -14,7 +14,7 @@ if (!cfg) {
 for (const p of PAGES) {
   let v = 0;
   try {
-    const r = await fetch("https://abacus.jasoncameron.dev/get/wattwise-asf-sale/" + p);
+    const r = await fetch("https://abacus.jasoncameron.dev/get/wattwise-asf-sale/" + (p.length < 3 ? p + "-page" : p));
     const d = await r.json();
     v = d && d.value != null ? d.value : 0;
   } catch {}

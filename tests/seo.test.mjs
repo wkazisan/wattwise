@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=14"/); // cache-bust
   assert.match(h, /href="\/bill"/); // noscript crawlable link
 });
 
@@ -72,6 +72,33 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /36 calculator · 258 calculation/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v13/);
+  assert.match(sw, /wattwise-v14/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
+});
+
+test("underline কোথাও নয় + asset cache-bust ?v=14", () => {
+  const css = read("assets/css/app.css");
+  assert.match(css, /\.tool,\.tool \*/);
+  assert.match(css, /\.rellink,\.rellink \*/);
+  assert.match(css, /text-decoration:none!important/);
+  const h = read("index.html");
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=14"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=14"/);
+  assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
+  assert.match(h, /display=swap/);
+  const sw = read("sw.js");
+  assert.match(sw, /app\.css\?v=14/);
+  assert.match(sw, /app\.js\?v=14/);
+});
+
+test("llms.txt: summary + 36 calculator clean link", () => {
+  const l = read("llms.txt");
+  assert.match(l, /^# WattWise/);
+  assert.match(l, /> .*36 calculator, 258 calculation/);
+  const links = [...l.matchAll(/\]\(https:\/\/wattwise\.asf\.sale\/([a-z]+)\)/g)].map((m) => m[1]);
+  for (const p of ["bill", "load", "pf", "solarpv", "plcscale", "library", "reference"])
+    assert.ok(links.includes(p), p);
+  assert.ok(!l.includes("#/"), "hash URL নয়");
+  const calc = links.filter((p) => !["library", "reference", "report"].includes(p));
+  assert.equal(new Set(calc).size, 36);
 });

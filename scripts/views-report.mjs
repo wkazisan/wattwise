@@ -30,7 +30,7 @@ async function getViews() {
   const views = {};
   for (const p of PAGES) {
     try {
-      const r = await fetch("https://abacus.jasoncameron.dev/get/wattwise-asf-sale/" + p);
+      const r = await fetch("https://abacus.jasoncameron.dev/get/wattwise-asf-sale/" + (p.length < 3 ? p + "-page" : p));
       const d = await r.json();
       views[p] = d && d.value != null ? d.value : 0;
     } catch {

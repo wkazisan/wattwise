@@ -577,3 +577,12 @@ main{max-width:1120px;padding:26px 16px 70px}
   .themebtn{width:38px;height:38px}
 }
 @media print{.themebtn{display:none!important}}
+
+/* underline কোথাও নয় — card/related/nav/footer সব link (16 Dec 2026, cache সমস্যায় live-এ থেকে গিয়েছিল) */
+a,a:hover,a:focus,a:active,a:visited,
+.tool,.tool *,.tool:hover,.tool:focus,
+.rellink,.rellink *,.rellink:hover,
+.sidebar a,.bottomnav a,.sitefoot a,.btn,a.btn,.herocta,.step{
+  text-decoration:none!important}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#viewcount{min-height:18px}
