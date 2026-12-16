@@ -7,6 +7,9 @@
 
 ## 16 December 2026
 
+### Link underline বাদ
+- **ঠিক (design):** card/nav/footer/relatedসহ সব জায়গায় link-এর underline বাদ (`a{text-decoration:none}`, hover-এও নেই); keyboard focus-এ outline আগের মতোই থাকে; service worker cache v12
+
 ### SEO title ঠিক + share image (og:image)
 - **ঠিক (title):** calculator-এর নামে আগে থেকেই “Calculator” থাকলে title-এ আর দ্বিতীয়বার যোগ হয় না — যেমন “Load Calculator Calculator” বদলে এখন “Load Calculator — WattWise”; সব ৩৬ calculator-এর title যাচাই করা, “বিদ্যুৎ বিল Calculator — WattWise” আগের মতোই
 - **যোগ (share image):** `assets/og-image.svg` (1200×630, সবুজ #0B6E4F পটভূমি, amber bolt, Bangla headline, “36 calculator · 258 calculation”, wattwise.asf.sale); `og:image` + width/height/alt ও `twitter:image` meta, Twitter card এখন `summary_large_image` — Facebook/WhatsApp/X-এ link share করলে ছবিসহ preview আসার ব্যবস্থা
