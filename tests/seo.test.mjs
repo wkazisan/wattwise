@@ -54,3 +54,24 @@ test("app.js: hash routing নেই, clean path + per-page meta", () => {
   assert.doesNotMatch(a, /aggregateRating/i);
   assert.match(a, /href=\\?"'\+pathFor\(k\)/); // crawlable card link
 });
+
+test("og:image + twitter large card + SVG share image", () => {
+  const h = read("index.html");
+  assert.match(h, /property="og:image" content="https:\/\/wattwise\.asf\.sale\/assets\/og-image\.svg"/);
+  assert.match(h, /property="og:image:width" content="1200"/);
+  assert.match(h, /property="og:image:height" content="630"/);
+  assert.match(h, /property="og:image:alt" content="[^"]*WattWise[^"]*"/);
+  assert.match(h, /name="twitter:card" content="summary_large_image"/);
+  assert.match(h, /name="twitter:image" content="https:\/\/wattwise\.asf\.sale\/assets\/og-image\.svg"/);
+  const svg = read("assets/og-image.svg");
+  assert.match(svg, /width="1200" height="630"/);
+  assert.match(svg, /#0B6E4F/);
+  assert.match(svg, /#F2A900/);
+  assert.match(svg, /WattWise/);
+  assert.match(svg, /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
+  assert.match(svg, /36 calculator · 258 calculation/);
+  assert.match(svg, /wattwise\.asf\.sale/);
+  const sw = read("sw.js");
+  assert.match(sw, /wattwise-v11/);
+  assert.match(sw, /\.\/assets\/og-image\.svg/);
+});

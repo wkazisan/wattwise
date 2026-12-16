@@ -1,5 +1,5 @@
-const CACHE = "wattwise-v10";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
+const CACHE = "wattwise-v11";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./assets/og-image.svg",
   "./assets/css/app.css", "./assets/js/site.config.js", "./assets/js/data.js",
   "./assets/js/modules/registry.js", "./assets/js/modules/phase-balance.js",
   "./assets/js/modules/lighting.js", "./assets/js/modules/motor.js",

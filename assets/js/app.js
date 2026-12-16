@@ -1169,9 +1169,13 @@ var FAQ_HOME=[
  ['হিসাবগুলো কোন নিয়মে করা?','BNBC, BERC ও DESCO-র যাচাই করা মান অনুযায়ী; যেখানে মান যাচাই বাকি, সেখানে পেজেই লেখা থাকে।']
 ];
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val);}
+function toolTitle(name){
+  var n=String(name||'').trim().replace(/(\bCalculator\b)(\s+\1\b)+/gi,'$1');
+  return /\bCalculator\b/i.test(n)?n:n+' Calculator';
+}
 function updateMeta(){
   var m=PAGE_META[page];
-  if(!m&&TOOLS[page])m={t:TOOLS[page].n+' Calculator — WattWise | বাংলায় হিসাব',
+  if(!m&&TOOLS[page])m={t:toolTitle(TOOLS[page].n)+' — WattWise | বাংলায় হিসাব',
     d:TOOLS[page].d+' সূত্র: '+(TOOL_SRC[page]||'BNBC/BERC')+'। ফ্রি, রেজিস্ট্রেশন ছাড়াই।'};
   if(!m)m=PAGE_META.home;
   var url=SITE+pathFor(page);

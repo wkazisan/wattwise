@@ -173,3 +173,19 @@ test("Home chips: আসল category সংখ্যা 10/6/8/7/5", () => {
   assert.deepEqual(chips, ["সব (36)", "বাসা ও বিল (10)", "Energy ও ব্যাকআপ (6)",
     "শিল্প ও সেফটি (8)", "Line ও Power System (7)", "Study Tools (5)"]);
 });
+test("সব 36 calculator title-এ Calculator শব্দ duplicate নয়", () => {
+  go("home");
+  const ids = [...new Set([...doc.querySelectorAll("#page .tool")].map((el) => el.dataset.go))];
+  assert.equal(ids.length, 36);
+  const titles = {};
+  for (const id of ids) {
+    go(id);
+    titles[id] = doc.title;
+    assert.doesNotMatch(doc.title, /Calculator\s+Calculator/i, id + ": " + doc.title);
+    assert.match(doc.title, /Calculator — WattWise \| বাংলায় হিসাব$/, id + ": " + doc.title);
+  }
+  assert.equal(titles.load, "Load Calculator — WattWise | বাংলায় হিসাব");
+  assert.equal(titles.lighting, "Lighting Calculator — WattWise | বাংলায় হিসাব");
+  assert.equal(titles.motor, "Motor Calculator — WattWise | বাংলায় হিসাব");
+  assert.equal(titles.bill, "বিদ্যুৎ বিল Calculator — WattWise | বাংলায় হিসাব");
+});
