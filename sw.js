@@ -1,4 +1,4 @@
-const CACHE = "wattwise-v8";
+const CACHE = "wattwise-v9";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
   "./assets/css/app.css", "./assets/js/site.config.js", "./assets/js/data.js",
   "./assets/js/modules/registry.js", "./assets/js/modules/phase-balance.js",

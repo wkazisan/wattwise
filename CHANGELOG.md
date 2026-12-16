@@ -7,6 +7,10 @@
 
 ## 16 December 2026
 
+### Theme button header-এর ডানদিকে (sun/moon)
+- **বদল (theme):** header-এর সবার ডানে সবসময় দেখা যায় এমন sun/moon icon button — Dark-এ থাকলে ☀️ (sun), Light-এ থাকলে 🌙 (moon); click করলেই Light ↔ Dark বদলায়, পছন্দ localStorage-এ (`ww-theme`) থাকে; desktop ও mobile দুটোতেই
+- **অক্ষত:** নতুন user-এর জন্য Auto (device অনুযায়ী) default; Auto option আরো menu ও Settings-এ রয়ে গেছে; service worker cache v9
+
 ### New UI v2 + theme (Auto / Light / Dark)
 - **বদল (design):** অনুমোদিত mockup অনুযায়ী — সবুজ #0B6E4F + amber, Hind Siliguri, sticky blur header (হোম · সব Calculator · বিভাগ ▼ · আরো ▼ · যোগাযোগ · desktop search Ctrl K), সাদা hero panel (BNBC · DESCO/DPDC · BERC জুন ২০২৬, “ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে”, বিল CTA), বড় search, category chip আসল সংখ্যাসহ (10/6/8/7/5), সব ৩৬ calculator-এর card (বিভাগ অনুযায়ী রঙিন icon, Bangla বর্ণনা, source, 👁 auto count), mobile-এ ৪-tab floating bottom nav (হোম · হিসাব ৩৬ · বিদ্যুৎ বিল · আরো)
 - **যোগ (theme):** Auto device অনুযায়ী (device dark হলে dark, light হলে light) + manual Auto/Light/Dark option (আরো menu ও Settings-এ), পছন্দ localStorage-এ থাকে, paint-এর আগেই বসে বলে flash হয় না; দুই theme-এই পড়ার মতো contrast

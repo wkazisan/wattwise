@@ -556,3 +556,21 @@ main{max-width:1120px;padding:26px 16px 70px}
 }
 @media (prefers-reduced-motion: reduce){.tool{transition:none}.tool:hover{transform:none}}
 @media print{.bottomnav,.moresheet{display:none!important}}
+
+/* theme toggle: header-এর সবার ডানে sun/moon button (16 Dec 2026) */
+.themebtn{flex:none;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--amber-ink,#B77900);display:grid;place-items:center;cursor:pointer;padding:0}
+.themebtn svg.ic{width:21px;height:21px}
+.themebtn:hover{border-color:var(--green);background:var(--green-bg)}
+.themebtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+:root[data-theme="dark"] .themebtn{color:var(--amber)}
+@media (max-width:900px){
+  .themebtn{width:40px;height:40px}
+  .contact{margin-left:auto}
+}
+@media (max-width:420px){
+  .topbar{gap:7px;padding:9px 11px}
+  .contact{padding:8px 9px;font-size:13.5px}
+  .themebtn{width:38px;height:38px}
+}
+@media print{.themebtn{display:none!important}}

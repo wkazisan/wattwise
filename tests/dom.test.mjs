@@ -148,6 +148,24 @@ test("Theme: manual Dark/Light/Auto localStorage-এ থাকে, data-theme �
   assert.equal(dom.window.localStorage.getItem("ww-theme"), "auto");
   assert.ok(["light", "dark"].includes(doc.documentElement.getAttribute("data-theme")));
 });
+test("Header ডানদিকে sun/moon theme button: click-এ Light/Dark বদলায়", () => {
+  const btn = () => doc.querySelector("#sidebar .themebtn");
+  assert.ok(btn(), "themebtn আছে");
+  // header-এর শেষ element (সবার ডানে)
+  const bar = doc.querySelector(".topbar");
+  assert.equal(bar.lastElementChild, btn());
+  assert.ok(btn().getAttribute("aria-label").includes("theme"));
+  btn().click();
+  const first = doc.documentElement.getAttribute("data-theme");
+  assert.ok(["light", "dark"].includes(first));
+  assert.equal(dom.window.localStorage.getItem("ww-theme"), first);
+  btn().click();
+  const second = doc.documentElement.getAttribute("data-theme");
+  assert.notEqual(second, first);
+  assert.equal(dom.window.localStorage.getItem("ww-theme"), second);
+  // Auto option আরো menu/Settings-এর জন্য রয়ে গেছে
+  assert.ok(doc.querySelector('#sidebar [data-theme-choice="auto"]'));
+});
 test("Home chips: আসল category সংখ্যা 10/6/8/7/5", () => {
   go("home");
   const chips = [...doc.querySelectorAll(".catchips .chip")].map(c => c.textContent);

@@ -30,7 +30,9 @@ var P={
  warn:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.4h.01"/>',
  bulb:'<path d="M9 18h6M10 21.5h4"/><path d="M12 3a6.5 6.5 0 0 0-3.7 11.8c.7.6 1.2 1.4 1.4 2.2h4.6c.2-.8.7-1.6 1.4-2.2A6.5 6.5 0 0 0 12 3z"/>',
  play:'<path d="M7 4.5v15l12-7.5z"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/>'
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
 };
 function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||P.bolt)+'</svg>';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -216,6 +218,13 @@ function legend(){
 
 /* ================= navigation ================= */
 var MAIN_NAV=[['home','Home','home'],['library','Calculator Library','grid'],['report','Report','file'],['reference','Reference','book'],['settings','Settings','gear']];
+function isDarkNow(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(t==='dark')return true; if(t==='light')return false;
+  var pref=S.settings.theme;
+  if(pref==='dark')return true; if(pref==='light')return false;
+  return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+}
 function renderNav(){
   var cfg=window.WW_CONFIG||{};
   var h='<div class="topbar"><button class="brand" data-go="home"><span class="blogo">'+ic('bolt')+'</span><span><b>'+esc(cfg.name||'WattWise')+'</b><small>বাংলাদেশের Electrical Calculator</small></span></button>';
@@ -234,7 +243,9 @@ function renderNav(){
         return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></span></span>'+
     '</nav>';
   h+='<div class="topsearch">'+ic('search')+'<input type="text" id="navq" placeholder="Calculator খুঁজুন…" aria-label="Calculator খুঁজুন"><kbd>Ctrl K</kbd></div>';
-  h+='<a class="contact" href="mailto:wkazisan@gmail.com?subject=WattWise%20যোগাযোগ">✉️ যোগাযোগ</a></div>';
+  h+='<a class="contact" href="mailto:wkazisan@gmail.com?subject=WattWise%20যোগাযোগ">✉️ যোগাযোগ</a>';
+  var _dark=isDarkNow();
+  h+='<button class="themebtn" data-act="themetoggle" aria-label="'+(_dark?'হালকা (Light) theme চালু করুন':'গাঢ় (Dark) theme চালু করুন')+'" title="'+(_dark?'Light theme':'Dark theme')+'">'+ic(_dark?'sun':'moon')+'</button></div>';
   $('#sidebar').innerHTML=h;
   var nq=document.getElementById('navq');
   if(nq)nq.addEventListener('input',function(){
@@ -1227,6 +1238,7 @@ document.addEventListener('click',function(e){
   if(ph){S.library.phase=ph.dataset.phase;render();return;}
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.dataset.act,pg=b.dataset.pg;
+  if(act==='themetoggle'){S.settings.theme=isDarkNow()?'light':'dark';applyTheme();render();toast('Theme: '+(S.settings.theme==='dark'?'Dark':'Light'));return;}
   if(act==='togglemore'){var ms=document.getElementById('moresheet');if(ms)ms.hidden=!ms.hidden;
     b.setAttribute('aria-expanded',String(ms&&!ms.hidden));return;}
   if(act==='toggledd'||act==='toggledd2'||act==='togglecat'){
