@@ -8,7 +8,7 @@ const read = (f) => readFileSync(join(root, f), "utf8");
 
 test("Clean URL: vercel.json rewrite + Netlify _redirects", () => {
   const v = JSON.parse(read("vercel.json"));
-  assert.deepEqual(v.rewrites, [{ source: "/(.*)", destination: "/index.html" }]);
+  assert.deepEqual(v.rewrites, [{ source: "/((?!api/).*)", destination: "/index.html" }]);
   assert.equal(v.trailingSlash, false);
   assert.match(read("_redirects"), /\/\*.*\/index\.html.*200/);
 });
@@ -72,6 +72,6 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /36 calculator · 258 calculation/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v11/);
+  assert.match(sw, /wattwise-v13/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });

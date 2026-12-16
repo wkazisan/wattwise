@@ -322,15 +322,82 @@ function toolCard(k){
     '<span class="cfoot"><span class="src">'+esc(TOOL_SRC[k]||catOf(k))+'</span>'+
     '<span class="views" data-views="'+k+'">👁 … বার দেখা</span></span></a>';
 }
+/* ---- View count: Vercel /api (Upstash), fallback abacus. সবসময় idle-এ,
+   render কখনো আটকায় না; শেষ জানা সংখ্যা cache থেকে সঙ্গে সঙ্গে দেখায় ---- */
+function fmtViews(v){return '👁 '+(v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'k':v)+' বার দেখা';}
+function idleRun(fn){
+  if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});
+  else setTimeout(fn,350);
+}
+function viewsCache(){
+  try{return JSON.parse(localStorage.getItem('ww_views')||'{}');}catch(e){return {};}
+}
+function viewsCacheSave(patch){
+  try{
+    var c=viewsCache();for(var k in patch)c[k]=patch[k];
+    localStorage.setItem('ww_views',JSON.stringify(c));
+  }catch(e){}
+}
+function abacusCount(p,hit){
+  return fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/wattwise-asf-sale/'+p,{keepalive:true})
+    .then(function(r){return r.json();})
+    .then(function(d){return d&&d.value!=null?d.value:null;});
+}
 function fillCardViews(){
-  if(typeof fetch!=='function')return;
-  $$('[data-views]').forEach(function(el){
+  var els=$$('[data-views]');
+  if(!els.length)return;
+  var cache=viewsCache();
+  els.forEach(function(el){
     var k=el.dataset.views;
-    fetch('https://abacus.jasoncameron.dev/get/wattwise-asf-sale/'+k)
-      .then(function(r){return r.json();}).then(function(d){
-        if(!d||d.value==null){el.textContent='👁 0 বার দেখা';return;}
-        var v=d.value;el.textContent='👁 '+(v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'k':v)+' বার দেখা';
-      }).catch(function(){el.textContent='';});
+    if(cache[k]!=null)el.textContent=fmtViews(cache[k]);
+  });
+  if(typeof fetch!=='function')return;
+  idleRun(function(){
+    /* একটাই batched call — ৩৬টা আলাদা fetch নয় */
+    fetch('/api/views',{keepalive:true}).then(function(r){return r.json();}).then(function(d){
+      if(d&&d.configured&&d.views){
+        viewsCacheSave(d.views);
+        $$('[data-views]').forEach(function(el){
+          var v=d.views[el.dataset.views];
+          if(v!=null)el.textContent=fmtViews(v);
+        });
+        return;
+      }
+      throw new Error('api unconfigured');
+    }).catch(function(){
+      /* Fallback: আগের abacus counter (count হারায় না) */
+      $$('[data-views]').forEach(function(el){
+        var k=el.dataset.views;
+        abacusCount(k,false).then(function(v){
+          el.textContent=fmtViews(v==null?0:v);
+          if(v!=null)viewsCacheSave((function(o){o[k]=v;return o;})({}));
+        }).catch(function(){if(cache[k]==null)el.textContent='';});
+      });
+    });
+  });
+}
+function countPageView(p){
+  var el=document.getElementById('viewcount');
+  var cache=viewsCache();
+  if(el&&cache[p]!=null)el.textContent=fmtViews(cache[p]);
+  if(typeof fetch!=='function')return;
+  var key='ww_seen_'+p,seen=false;
+  try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1');}catch(e){}
+  idleRun(function(){
+    var req=seen
+      ?fetch('/api/view?page='+encodeURIComponent(p),{keepalive:true})
+      :fetch('/api/view',{method:'POST',keepalive:true,
+          headers:{'Content-Type':'application/json'},body:JSON.stringify({page:p})});
+    req.then(function(r){return r.json();}).then(function(d){
+      if(d&&d.configured&&d.count!=null)return d.count;
+      throw new Error('api unconfigured');
+    }).catch(function(){return abacusCount(p,!seen);})
+    .then(function(v){
+      if(v==null)return;
+      viewsCacheSave((function(o){o[p]=v;return o;})({}));
+      var e2=document.getElementById('viewcount');
+      if(e2&&page===p)e2.textContent=fmtViews(v);
+    }).catch(function(){});
   });
 }
 
@@ -1222,18 +1289,9 @@ function render(){
   $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px"></div>'+
     (side?'<div class="pagewrap"><div class="pagemain">'+PAGES[page]()+'</div>'+side+'</div>':PAGES[page]())+'</div>';
   fillCardViews();
-  /* দর্শক সংখ্যা: প্রতি calculator কতবার দেখা হলো (শুধু count, personal data নয়) */
-  (function(p){
-    var key='ww_seen_'+p,seen=false;
-    try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1');}catch(e){}
-    var url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/wattwise-asf-sale/'+p;
-    if(typeof fetch!=='function')return;
-    fetch(url).then(function(r){return r.json();}).then(function(d){
-      var el=document.getElementById('viewcount');if(!el||page!==p||!d||d.value==null)return;
-      var v=d.value,s=v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'k':(''+v);
-      el.textContent='👁 '+s+' বার দেখা';
-    }).catch(function(){});
-  })(page);
+  /* দর্শক সংখ্যা: প্রতি page কতবার দেখা হলো (শুধু count, personal data নয়);
+     idle-এ চলে, render/load time-এ প্রভাব নেই */
+  countPageView(page);
   bind();
   if(CALC[page])CALC[page]();
 }

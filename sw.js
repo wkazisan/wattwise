@@ -1,4 +1,4 @@
-const CACHE = "wattwise-v12";
+const CACHE = "wattwise-v13";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./assets/og-image.svg",
   "./assets/css/app.css", "./assets/js/site.config.js", "./assets/js/data.js",
   "./assets/js/modules/registry.js", "./assets/js/modules/phase-balance.js",
@@ -35,6 +35,10 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  // View-count API কখনো cache নয় — সংখ্যা সবসময় live
+  const u = new URL(e.request.url);
+  if (u.origin === self.location.origin && u.pathname.startsWith("/api/")) return;
+  if (u.hostname === "abacus.jasoncameron.dev") return;
   e.respondWith(
     fetch(e.request).then((res) => {
       if (e.request.mode === "navigate" && !res.ok) return caches.match("./index.html");

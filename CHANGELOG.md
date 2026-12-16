@@ -7,6 +7,13 @@
 
 ## 16 December 2026
 
+### View count Vercel server-এ (load time-এ প্রভাব ছাড়া)
+- **যোগ (server):** Vercel serverless function `api/view.js` (POST-এ count বাড়ে, GET-এ শুধু পড়ে) ও `api/views.js` (সব ৪১ page-এর count এক call-এ); storage Upstash Redis (Vercel Marketplace), env `KV_REST_API_URL/TOKEN` বা `UPSTASH_REDIS_REST_URL/TOKEN`; শুধু page-প্রতি সংখ্যা জমে, personal data নয়; অজানা page বাতিল, `/api`-তে no-store
+- **অক্ষত (fallback):** storage চালু না থাকলে API `configured:false` দেয়, client আগের abacus counter-এই count করে — কোনো view হারায় না; চালুর সময় `scripts/views-seed.mjs` দিয়ে পুরনো abacus সংখ্যা seed করা যাবে (সংখ্যা কমে দেখাবে না)
+- **বদল (গতি):** count-এর সব কাজ page render-এর পর browser idle-এ (`requestIdleCallback`, fetch keepalive) — load/render কখনো আটকায় না; শেষ জানা সংখ্যা cache থেকে সঙ্গে সঙ্গে দেখায়; home card-এর ৩৬টা আলাদা call বদলে একটাই batched `/api/views`; session-এ প্রতি page একবারই count
+- **যোগ (report):** `scripts/views-report.mjs` — তারিখসহ CSV (Excel-এ খোলে) + Markdown + JSON snapshot, আগের report থেকে deltaসহ; রোজ বা চাইলেই চালানো যাবে
+- **অক্ষত:** clean URL (rewrite এখন `/api` গেলে না), service worker cache v13 (`/api` কখনো cache নয়), ৩৬ calculator / 258 calculation
+
 ### Link underline বাদ
 - **ঠিক (design):** card/nav/footer/relatedসহ সব জায়গায় link-এর underline বাদ (`a{text-decoration:none}`, hover-এও নেই); keyboard focus-এ outline আগের মতোই থাকে; service worker cache v12
 
