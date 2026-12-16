@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "crons": [
+    {
+      "path": "/api/cron-weekly-views",
+      "schedule": "0 3 * * 5"
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

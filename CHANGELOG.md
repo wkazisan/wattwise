@@ -7,6 +7,19 @@
 
 ## 16 December 2026
 
+### Weekly view report auto Google Sheet-এ (Vercel Cron, Muse ছাড়া)
+- **যোগ (server):** `api/cron-weekly-views.js` — Vercel Cron প্রতি শুক্রবার 03:00 UTC (সকাল ৯টা Asia/Dhaka, `vercel.json` crons `0 3 * * 5`) Upstash থেকে সব ৪১ page-এর count নিয়ে Google Apps Script webhook-এ (`SHEET_WEBHOOK_URL` + `SHEET_WEBHOOK_SECRET`) পাঠায়; `CRON_SECRET` বসালে বাইরের ডাকে 401; storage/webhook না থাকলে graceful `ok:false`, crash নয়
+- **যোগ (Sheet):** `docs/google-sheet-views.gs` — secret যাচাই করে `Weekly Views` sheet-এ তারিখ, মোট, Δ মোট, প্রতি page-এর count ও আগের সপ্তাহ থেকে Δ row যোগ করে (header প্রথমবার নিজে তৈরি)
+- **যোগ (guide):** `docs/VIEWS_SHEET_SETUP.md` — Bangla ধাপে ধাপে একবারের setup (Sheet → Apps Script → Web app deploy → Vercel env → redeploy → যাচাই); Hobby plan-এ সপ্তাহে একবার cron চলবে
+- **অক্ষত:** site-এর load/render-এ কোনো প্রভাব নেই (cron server-side), ৩৬ calculator / 258 calculation
+
+### PageSpeed fix: underline, bill counter, কম network call, llms.txt
+- **ঠিক (design):** home card ও related link-এ live-এ থেকে যাওয়া underline স্পষ্টভাবে বাদ (`.tool`/`.rellink`সহ সব link-এ `text-decoration:none!important`); asset cache-bust (`app.css?v=14`, `app.js?v=14`) + service worker cache v14, যাতে পুরনো CSS cache থেকে না আসে
+- **ঠিক (counter):** বিদ্যুৎ বিল pageসহ সব page-এ 👁 counter এখন render-এর সঙ্গে সঙ্গেই দেখায় (`👁 … বার দেখা` placeholder, তারপর আসল সংখ্যা); session-এ প্রতি page একবার count (`ww_seen_bill`সহ)
+- **বদল (গতি):** `/api/views` unconfigured থাকলে home-এ card প্রতি ৩৬টা abacus call (404সহ) আর হয় না — cache-এর সংখ্যা বা `…` দেখায়, page-এর নিজের একটাই fallback hit থাকে; `pf` page-এর abacus key `pf-page` (2-অক্ষর key-তে abacus 400 দিত); font preconnect + `display=swap` আগের মতোই
+- **যোগ (SEO/AI):** `llms.txt` — site summary + সব ৩৬ calculator-এর clean URL তালিকা
+- **অক্ষত:** ৩৬ calculator / 258 calculation, clean URL, theme, Rust WASM; PageSpeed live: Mobile Performance 92, Desktop 99, SEO 100
+
 ### View count Vercel server-এ (load time-এ প্রভাব ছাড়া)
 - **যোগ (server):** Vercel serverless function `api/view.js` (POST-এ count বাড়ে, GET-এ শুধু পড়ে) ও `api/views.js` (সব ৪১ page-এর count এক call-এ); storage Upstash Redis (Vercel Marketplace), env `KV_REST_API_URL/TOKEN` বা `UPSTASH_REDIS_REST_URL/TOKEN`; শুধু page-প্রতি সংখ্যা জমে, personal data নয়; অজানা page বাতিল, `/api`-তে no-store
 - **অক্ষত (fallback):** storage চালু না থাকলে API `configured:false` দেয়, client আগের abacus counter-এই count করে — কোনো view হারায় না; চালুর সময় `scripts/views-seed.mjs` দিয়ে পুরনো abacus সংখ্যা seed করা যাবে (সংখ্যা কমে দেখাবে না)
