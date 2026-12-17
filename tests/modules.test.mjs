@@ -22,10 +22,10 @@ const h = { n: Number, has: v => v !== "" && v != null && isFinite(parseFloat(v)
 const run = (m, vals) => m.calculate({ ...Object.fromEntries(m.inputs.map(i => [i.k, i.def ?? ""])), ...vals }, h);
 const byId = Object.fromEntries(mods.map(m => [m.id, m]));
 
-test("registry: মোট 26 module (আগের 5 + নতুন 21), moduleNo ঠিক", () => {
-  assert.equal(mods.length, 26);
+test("registry: মোট 29 module (আগের 26 + LPS/Busbar/Wiring), moduleNo ঠিক", () => {
+  assert.equal(mods.length, 29);
   assert.deepEqual([...mods.map(m => m.moduleNo)].sort((a,b)=>a-b),
-    [10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]);
+    [10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]);
 });
 
 test("সব module: example-এ ফল আসে, খালি input-এ ফাঁকা", () => {
@@ -54,4 +54,30 @@ test("CT/PT: 180A → CT 250/5, MF 50", () => {
 test("Short-circuit: 500kVA %Z5 → 14.4 kA", () => {
   const r = run(byId.shortcircuit, byId.shortcircuit.example);
   assert.match(r.stats[0][1], /14\.4 kA/);
+});
+
+test("LPS: 25×15m Class III → 6 down conductor, radius 16.2m, earth ≤10Ω", () => {
+  const r = run(byId.lps, byId.lps.example);
+  assert.match(r.stats[0][1], /6 টি/);
+  assert.match(JSON.stringify(r.stats), /16\.2 মিটার/);
+  assert.match(JSON.stringify(r.stats), /≤ 10 Ω/);
+});
+test("Busbar: 630A +25% তামা → 80×8mm", () => {
+  const r = run(byId.busbar, byId.busbar.example);
+  assert.match(r.stats[0][1], /80 × 8 mm/);
+});
+test("Motor contactor: note-এর standard list থেকে বাছে", () => {
+  const r = run(byId.motor, byId.motor.example);
+  assert.match(JSON.stringify(r.stats), /Magnetic Contactor/);
+  assert.match(JSON.stringify(r.stats), /9 A/);
+});
+test("Transformer parallel + all-day efficiency", () => {
+  const r = run(byId.xfmrana, byId.xfmrana.example);
+  assert.match(JSON.stringify(r.stats), /All-day efficiency/);
+  assert.match(JSON.stringify(r.stats), /Parallel: প্রথমটা/);
+});
+test("IR 50/point + PLC timer preset + PBS VDF", () => {
+  assert.match(JSON.stringify(run(byId.irtest, byId.irtest.example).stats), /50\/point/);
+  assert.match(JSON.stringify(run(byId.plcscale, byId.plcscale.example).stats), /Timer preset/);
+  assert.match(JSON.stringify(run(byId.linevd, byId.linevd.example).stats), /200 kW-km/);
 });

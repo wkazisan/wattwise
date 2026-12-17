@@ -7,13 +7,13 @@
 
 export const PAGES = [
   "home",
-  // 36 calculators
+  // 39 calculators
   "load", "cable", "protection", "earthing", "bill", "pf", "xfmr", "desco",
   "layout", "basic", "abcviva", "audit", "battery", "communication", "conduit",
   "ctpt", "earthgrid", "eeestudy", "electronics", "generator", "irtest",
   "lighting", "linevd", "loadschedule", "maintenance", "motor", "overhead",
   "phasebal", "plantecon", "plcscale", "powerquality", "relay", "safety",
-  "shortcircuit", "solarpv", "xfmrana",
+  "shortcircuit", "solarpv", "xfmrana", "lps", "busbar", "wiringref",
   // main pages
   "library", "reference", "report", "settings",
 ];

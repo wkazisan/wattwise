@@ -25,21 +25,26 @@ WW.register({
     var factors = { dol: [6, 7.5], sd: [2, 2.5], soft: [2, 4], vfd: [1, 1.5] };
     var f = factors[v.starter] || factors.dol;
     var names = { dol: "DOL", sd: "Star-Delta", soft: "Soft starter", vfd: "VFD" };
-    var contactor = h.pickBreaker(flc);
+    /* Contactor standard rating — Zisan-এর note (17 Dec 2026):
+       FLC বের করে এক সাইজ বড় Magnetic Contactor বাছতে হয়।
+       Manufacturer অনুযায়ী rating বদলায় — catalogue-ই চূড়ান্ত। */
+    var CONTACTORS = [9,12,18,22,25,32,38,40,45,50,65,70,80,95,115,150,185,200,225,265,300,330,400,450,500,580,630,780,800,1215,2250];
+    var contactor = CONTACTORS.filter(function (r) { return r >= flc; })[0] || 2250;
     return {
       stats: [
         ["Shaft power", h.f(kw) + " kW"],
         ["Full-load current (FLC)", h.f(flc, 1) + " A", true],
         ["Starting current (" + names[v.starter] + ")", h.f(flc * f[0], 0) + "–" + h.f(flc * f[1], 0) + " A", true],
         ["Overload relay setting", h.f(flc, 1) + " A (FLC অনুযায়ী)"],
-        ["Contactor / MPCB rating", contactor + " A বা তার উপরে"]
+        ["Magnetic Contactor (note-এর standard list)", contactor + " A — FLC-র পরের সাইজ", true],
+        ["MPCB / breaker rating", h.pickBreaker(flc) + " A বা তার উপরে"]
       ],
       checks: [[v.starter === "dol" && hp >= 10 ? "warn" : "ok",
         v.starter === "dol" && hp >= 10
           ? "10 HP বা বড় motor-এ DOL-এ starting ঝাঁকি বেশি — Star-Delta / soft starter / VFD ভাবো"
           : names[v.starter] + " starter এই motor-এর জন্য চলবে",
         "Starting current FLC-র " + f[0] + "–" + f[1] + " গুণ ধরা হয়েছে (আনুমানিক)"]],
-      note: "FLC = kW×1000 ÷ (√3×400×PF×η)। Starting গুণক আনুমানিক thumb rule — আসল মান motor-এর nameplate/datasheet-এ। চূড়ান্ত বাছাই nameplate current দিয়েই করতে হয়।",
+      note: "FLC = kW×1000 ÷ (√3×400×PF×η)। Single phase: I = P/(V cosθ), three phase: IL = P/(√3 VL cosθ)। Contactor list Zisan-এর note থেকে (9–2250 A standard rating) — manufacturer অনুযায়ী বদলায়, catalogue-ই চূড়ান্ত। Starting গুণক আনুমানিক thumb rule — আসল মান nameplate/datasheet-এ।",
       summary: { t: "Motor",
         lines: [hp + " HP, " + v.phase + "-phase, " + names[v.starter],
           "FLC " + h.f(flc, 1) + " A, starting " + h.f(flc * f[0], 0) + "–" + h.f(flc * f[1], 0) + " A"] }

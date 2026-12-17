@@ -2,15 +2,18 @@
 /* Module 18 — IR Test Evaluator ও Report */
 WW.register({
   id:"irtest", moduleNo:18, name:"IR Test Evaluator", icon:"shield", category:"Line ও Safety",
-  desc:"Insulation resistance (MΩ) reading থেকে pass/fail, DAR আর report-এর সারাংশ।",
+  desc:"Insulation resistance (MΩ) reading থেকে pass/fail, DAR, 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।",
   inputs:[
     {k:"ir",label:"IR reading",unit:"MΩ",type:"number",ph:"যেমন 85"},
     {k:"volt",label:"Circuit voltage",unit:"",type:"select",def:"400",options:[["230","230 V"],["400","400 V"],["11000","11 kV"]]},
     {k:"ir1",label:"1 মিনিটের reading",unit:"MΩ",type:"number",ph:"DAR-এর জন্য"},
     {k:"ir10",label:"10 মিনিটের reading",unit:"MΩ",type:"number",ph:"DAR-এর জন্য"},
-    {k:"cont",label:"Earth continuity",unit:"Ω",type:"number",ph:"যেমন 0.4",step:"0.1"}
+    {k:"cont",label:"Earth continuity",unit:"Ω",type:"number",ph:"যেমন 0.4",step:"0.1"},
+    {k:"points",label:"বাসা wiring হলে point সংখ্যা",unit:"",type:"number",ph:"যেমন 40"},
+    {k:"equip",label:"কীসের IR মাপছ",unit:"",type:"select",def:"wiring",
+      options:[["wiring","বাসা / building wiring"],["motor","Motor"],["xfmr","Transformer"],["cable","Cable"]]}
   ],
-  example:{ir:85,volt:"400",ir1:60,ir10:95,cont:0.4},
+  example:{ir:85,volt:"400",ir1:60,ir10:95,cont:0.4,points:40,equip:"wiring"},
   calculate:function(v,h){
     if(!h.has(v.ir))return null;
     var ir=h.n(v.ir),volt=h.n(v.volt);
@@ -28,12 +31,30 @@ WW.register({
       stats.push(["DAR (10min/1min)",h.f(dar,2),true]);
       checks.push([dar<1.25?"warn":"ok",dar<1.25?"DAR কম — আর্দ্রতা থাকতে পারে":"DAR ঠিক আছে","DAR 1.25-এর কম হলে সতর্ক (নির্দেশিকা)"]);
     }
+    /* 50/point নিয়ম (অ্যাডভান্স ইলেকট্রিক্যাল বই): ন্যূনতম IR = 50 ÷ point সংখ্যা MΩ।
+       বইভেদে flat 1 MΩ-ও আছে — দুটোই দেখানো হয়, যাচাই বাকি। */
+    if(h.has(v.points)&&h.n(v.points)>0){
+      var pts=Math.round(h.n(v.points)),rule=50/pts;
+      stats.push(["50/point নিয়মে ন্যূনতম",h.f(rule,2)+" MΩ ("+pts+" point)"]);
+      checks.push([ir>=rule?"ok":"bad",
+        ir>=rule?"50/point নিয়মে pass":"50/point নিয়মে fail — insulation দুর্বল",
+        "বইয়ের নিয়ম 50÷point; অন্য বইয়ে flat 1 MΩ — অমিল আছে, যাচাই বাকি"]);
+    }
+    if(v.equip==="xfmr"){
+      stats.push(["Transformer IR নির্দেশিকা","200 MΩ বা বেশি ভালো (বইয়ের মান, যাচাই বাকি)"]);
+      checks.push([ir>=200?"ok":"warn",
+        ir>=200?"Transformer IR ভালো":"Transformer IR কম — আর্দ্রতা/তেলের অবস্থা যাচাই, PI test ভাবো",
+        "তাপমাত্রা অনুযায়ী IR বদলায়; manufacturer-এর মানই চূড়ান্ত, যাচাই বাকি"]);
+    }
+    if(v.equip==="motor"){
+      stats.push(["Motor IR নির্দেশিকা","1 MΩ প্রতি kV + 1 (প্রচলিত নিয়ম, যাচাই বাকি)"]);
+    }
     if(h.has(v.cont)){
       var c=h.n(v.cont);
       stats.push(["Earth continuity",c+" Ω"]);
       checks.push([c<=1?"ok":"bad",c<=1?"Continuity ঠিক আছে":"Continuity বেশি — joint যাচাই করো","1 Ω-এর মধ্যে রাখা নির্দেশিকা, যাচাই বাকি"]);
     }
     return{stats:stats,checks:checks,
-      note:"Megger দিয়ে মাপার আগে circuit সম্পূর্ণ বিচ্ছিন্ন ও discharge করতে হয়। সীমাগুলো সাধারণ নির্দেশিকা, যাচাই বাকি — BNBC/প্রস্তুতকারকের মান মিলিয়ে নাও।",
+      note:"Megger দিয়ে মাপার আগে circuit সম্পূর্ণ বিচ্ছিন্ন ও discharge করতে হয়। 50/point নিয়ম ও transformer 200 MΩ বই থেকে (অ্যাডভান্স ইলেকট্রিক্যাল, 17 Dec 2026 পড়া) — বইভেদে অমিল আছে, যাচাই বাকি। BNBC/প্রস্তুতকারকের মান মিলিয়ে নাও।",
       summary:{t:"IR Test",lines:[volt+" V circuit, IR "+ir+" MΩ → "+verdict]}};
   }});

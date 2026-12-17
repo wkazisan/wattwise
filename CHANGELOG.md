@@ -5,6 +5,26 @@
 
 ---
 
+## 17 December 2026
+
+### Practical addition (বই + note থেকে, theory বাদ) — 36 → 39 calculator
+- **যোগ (নতুন calculator):** Lightning/LPS (`/lps`) — down conductor সংখ্যা, air terminal protection radius, BNBC Gazette earth লক্ষ্য (10 তলা পর্যন্ত ≤10 Ω, high-rise ≤2 Ω); class/mesh/spacing IEC 62305-3 প্রচলিত মান, যাচাই বাকি labelসহ
+- **যোগ (নতুন calculator):** Busbar Sizing (`/busbar`) — current থেকে mm×mm বাছাই, তামা 1.5 / অ্যালুমিনিয়াম 1 A/mm² thumb rule, আনুমানিক ও যাচাই বাকি labelসহ
+- **যোগ (নতুন page):** Wiring Quick Reference (`/wiringref`) — subcircuit limit, service cable, সুইচ-সকেটের উচ্চতা, fan capacitor, pole burial; BNBC-নিশ্চিত আর যাচাই বাকি মান আলাদা করে লেখা
+- **যোগ (Motor):** Magnetic Contactor বাছাই Zisan-এর note-এর standard rating list (9–2250 A) দিয়ে — FLC-র পরের সাইজ; manufacturer catalogue-ই চূড়ান্ত বলে লেখা
+- **যোগ (Transformer Analysis):** parallel load sharing (kVA/%Z অনুপাতে ভাগ, overload সতর্কতা) আর all-day efficiency (দিনের load ধরন অনুযায়ী)
+- **যোগ (DESCO):** demand charge দেখানো (BERC LT-A ৳42/kW/মাস, VATসহ) আর supply threshold (1-phase ≤7.5 kW, 3-phase LT 8–80 kW, MT 11 kV >80 kW)
+- **যোগ (IR Test):** 50/point নিয়ম, transformer IR নির্দেশিকা (200 MΩ, বইয়ের মান যাচাই বাকি), motor IR নিয়ম
+- **যোগ (Line VD):** PBS VDF পদ্ধতি (VD% = kW × km × VDF, kW-km) আর system loss %
+- **যোগ (PLC):** timer preset (delay ÷ resolution, Siemens TON TIMEসহ) আর counter preset
+- **যোগ (Reference):** Zisan-এর note-এর cable table হুবহু, source ও অমিলসহ — হিসাবের IEC মান বদলানো হয়নি
+- **ঠিক (Protection/Cable):** 16A breaker-এ অযথা 6 mm² তার আসত — এখন BNBC floor অনুযায়ী 4 mm² (ampacity check আগের মতোই)
+- **ঠিক (Google Sheet):** Bill tab-এর পুরনো placeholder rate বদলে June 2026 BERC LT-A (lifeline 4.63, slab 5.26/8.50/9.10/9.62/15.01/17.35); 350 unit/6 kW = ৳3,297, 180 unit/2 kW = ৳1,481.55 যাচাই করা
+- **বদল (সংখ্যা):** 39 calculator, sitemap 44 URL, llms.txt/API view-count whitelist/SW cache v15 হালনাগাদ; আগের 36 calculator-এর একটাও বাদ/লুকানো হয়নি
+- **যাচাই:** tests 83/83; bill 180 unit = ৳1,481.55 অপরিবর্তিত
+
+---
+
 ## 16 December 2026
 
 ### Weekly view report auto Google Sheet-এ (Vercel Cron, Muse ছাড়া)

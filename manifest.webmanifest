@@ -1,7 +1,7 @@
 {
   "name": "WattWise — Bangladesh Electrical Calculation",
   "short_name": "WattWise",
-  "description": "BNBC, DESCO ও BERC নিয়মে electrical হিসাব — 36 modules",
+  "description": "BNBC, DESCO ও BERC নিয়মে electrical হিসাব — 39 modules",
   "lang": "bn",
   "start_url": "/",
   "scope": "/",
