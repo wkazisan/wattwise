@@ -17,17 +17,17 @@ WW.register({
       var ka=h.n(v.fault);
       var ppe=ka<5?"সাধারণ সতর্কতা":ka<15?"Arc-rated পোশাক ভাবো":ka<30?"Arc flash suit লাগতে পারে":"বিশেষজ্ঞ study ছাড়া কাজ নয়";
       stats.push(["Arc-flash ঝুঁকি (ধারণা)",ppe,true],["Fault level",ka+" kA, "+v.volt+" V"]);
-      checks.push(["bad","Live কাজ যতটা সম্ভব এড়াও — বন্ধ করে কাজ করাই নিয়ম","PPE বাছাই arc-flash study দিয়ে, যাচাই বাকি"]);
+      checks.push(["bad","Live কাজ যতটা সম্ভব এড়াও — বন্ধ করে কাজ করাই নিয়ম","PPE বাছাই arc-flash study দিয়ে, যাচাই করে নিবেন"]);
     }
     if(h.has(v.height)){
       var ht=h.n(v.height);
       stats.push(["বজ্র সুরক্ষা (LPS)",ht>=15?"LPS নকশা ভাবা উচিত":"ঝুঁকি তুলনামূলক কম"]);
-      checks.push(["warn","LPS লাগবে কিনা ঝুঁকি হিসাব (risk assessment) দিয়ে ঠিক হয়","উচ্চতা একা যথেষ্ট নয় — যাচাই বাকি"]);
+      checks.push(["warn","LPS লাগবে কিনা ঝুঁকি হিসাব (risk assessment) দিয়ে ঠিক হয়","উচ্চতা একা যথেষ্ট নয় — যাচাই করে নিবেন"]);
     }
     if(h.has(v.area)){
       stats.push(["Fire extinguisher (ধারণা)",Math.max(1,Math.ceil(h.n(v.area)/200))+" টি (আনুমানিক)"]);
     }
     return{stats:stats,checks:checks,
-      note:"এগুলো প্রাথমিক ধারণা মাত্র — arc-flash/LPS/fire-এর চূড়ান্ত নকশা বিশেষজ্ঞ ও অফিসিয়াল নিয়ম দিয়ে, যাচাই বাকি।",
+      note:"এগুলো প্রাথমিক ধারণা মাত্র — arc-flash/LPS/fire-এর চূড়ান্ত নকশা বিশেষজ্ঞ ও অফিসিয়াল নিয়ম দিয়ে, যাচাই করে নিবেন।",
       summary:{t:"Safety",lines:["Fault "+(v.fault||"—")+" kA, ভবন "+(v.height||"—")+" মিটার"]}};
   }});

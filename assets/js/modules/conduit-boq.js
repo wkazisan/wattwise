@@ -27,7 +27,7 @@ WW.register({
     if(pts>0)stats.push(["Switch/socket plate",pts+" টি"],["Junction box",Math.ceil(pts*0.6)+" টি (আনুমানিক)"]);
     if(rooms>0)stats.push(["Ceiling rose / holder",rooms*2+" টি (আনুমানিক)"]);
     return{stats:stats,checks:[["warn","BOQ আনুমানিক — জায়গায় মেপে নিতে হবে","Bend বেশি হলে বড় conduit নাও"]],
-      note:"সূত্র: conduit-এর ভেতরের ক্ষেত্রফলের 40%-এর বেশি তার ভরা যাবে না (আনুমানিক নিয়ম, যাচাই বাকি)। তারের বাইরের ব্যাস প্রস্তুতকারক অনুযায়ী বদলায়।",
+      note:"সূত্র: conduit-এর ভেতরের ক্ষেত্রফলের 40%-এর বেশি তার ভরা যাবে না (আনুমানিক নিয়ম, যাচাই করে নিবেন)। তারের বাইরের ব্যাস প্রস্তুতকারক অনুযায়ী বদলায়।",
       summary:{t:"Conduit ও BOQ",lines:[wires+" তার × "+size+" mm² → conduit "+conduit+" mm",
         len?("দৈর্ঘ্য "+len+" মিটার, point "+pts+"টি"):""]}};
   }});

@@ -3,11 +3,11 @@
    Earth resistance: BNBC 2020 Gazette (Drive-এর বই থেকে পড়া) — LPS earth
    ≤10 Ω (10 তলা পর্যন্ত), high-rise-এ ≤2 Ω।
    Rolling sphere / mesh / down-conductor spacing: IEC 62305-3-এর প্রচলিত
-   মান — বইয়ে পুরোপুরি পাওয়া যায়নি, তাই "যাচাই বাকি" label সহ। */
+   মান — বইয়ে পুরোপুরি পাওয়া যায়নি, তাই "যাচাই করে নিবেন" label সহ। */
 WW.register({
   id: "lps", moduleNo: 37, name: "Lightning / LPS", icon: "bolt",
   category: "Line ও Safety",
-  desc: "ভবনের মাপ থেকে down conductor সংখ্যা, air terminal-এর protection radius আর BNBC অনুযায়ী earth resistance-এর লক্ষ্য।",
+  desc: "Risk assessment, rolling sphere, mesh, down conductor, SPD coordination আর BNBC earth লক্ষ্য।",
   inputs: [
     { k: "len", label: "ভবনের দৈর্ঘ্য", unit: "মিটার", type: "number", ph: "যেমন 25" },
     { k: "wid", label: "ভবনের প্রস্থ", unit: "মিটার", type: "number", ph: "যেমন 15" },
@@ -24,7 +24,7 @@ WW.register({
     if (!(len > 0) || !(wid > 0)) return { error: "দৈর্ঘ্য আর প্রস্থ শূন্যের বেশি হতে হবে।" };
     var floors = h.has(v.floors) ? Math.round(h.n(v.floors)) : 0;
     var cls = v.cls || "3";
-    /* IEC 62305-3 প্রচলিত মান — যাচাই বাকি */
+    /* IEC 62305-3 প্রচলিত মান — যাচাই করে নিবেন */
     var sphere = { "1": 20, "2": 30, "3": 45, "4": 60 }[cls];
     var mesh = { "1": 5, "2": 10, "3": 15, "4": 20 }[cls];
     var spacing = { "1": 10, "2": 10, "3": 15, "4": 20 }[cls];
@@ -41,11 +41,13 @@ WW.register({
       ["Down conductor ব্যবধান (সর্বোচ্চ)", spacing + " মিটার · Class " + ["", "I", "II", "III", "IV"][+cls]],
       ["ছাদের mesh size", mesh + " × " + mesh + " মিটার"],
       ["একটা rod-এর protection radius", h.f(radius, 1) + " মিটার", true],
-      ["Earth resistance-এর লক্ষ্য (BNBC)", "≤ " + earthTarget + " Ω" + (highRise ? " (high-rise)" : " (10 তলা পর্যন্ত)"), true]
+      ["Earth resistance-এর লক্ষ্য (BNBC)", "≤ " + earthTarget + " Ω" + (highRise ? " (high-rise)" : " (10 তলা পর্যন্ত)"), true],
+      ["SPD coordination", "Main DB-তে Type 1/2, sub DB-তে Type 2 — LPS-এর সঙ্গে bond, lead যত ছোট তত ভালো"],
+      ["Earth termination", "প্রতিটা down conductor-এর নিচে pit, সব একসঙ্গে bond"],
     ];
     var checks = [
       ["warn", "LPS class উচ্চতা দিয়ে নয়, risk assessment দিয়ে ঠিক হয়",
-        "Rolling sphere " + sphere + " মিটার, mesh আর spacing IEC 62305-3-এর প্রচলিত মান — যাচাই বাকি"],
+        "Rolling sphere " + sphere + " মিটার, mesh আর spacing IEC 62305-3-এর প্রচলিত মান — যাচাই করে নিবেন"],
       ["ok", "Earth লক্ষ্য BNBC 2020 Gazette থেকে: 10 তলা পর্যন্ত ≤10 Ω, high-rise ≤2 Ω",
         "প্রতিটা down conductor-এর নিচে earth pit, সব pit একসঙ্গে bond করতে হয়"]
     ];
@@ -58,7 +60,7 @@ WW.register({
     }
     return {
       stats: stats, checks: checks,
-      note: "সূত্র: down conductor = ceil(পরিধি ÷ spacing), কমপক্ষে 2টি। Rod radius r = √(h×(2R−h)), R = rolling sphere radius। Earth লক্ষ্য BNBC 2020 Gazette (বই থেকে যাচাই, 16 Dec 2026); class/mesh/spacing IEC 62305-3 প্রচলিত মান, যাচাই বাকি। ESE rod-এর radius vendor-ভেদে বদলায় — এখানে conventional rod ধরা। চূড়ান্ত নকশা risk assessment ও লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে।",
+      note: "সূত্র: down conductor = ceil(পরিধি ÷ spacing), কমপক্ষে 2টি। Rod radius r = √(h×(2R−h)), R = rolling sphere radius। Earth লক্ষ্য BNBC 2020 Gazette (বই থেকে যাচাই, 16 Dec 2026); class/mesh/spacing IEC 62305-3 প্রচলিত মান, যাচাই করে নিবেন। ESE rod-এর radius vendor-ভেদে বদলায় — এখানে conventional rod ধরা। চূড়ান্ত নকশা risk assessment ও লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে।",
       summary: { t: "Lightning / LPS",
         lines: ["ভবন " + len + "×" + wid + " মিটার, " + floors + " তলা, Class " + ["", "I", "II", "III", "IV"][+cls],
           "Down conductor " + down + "টি, rod radius " + h.f(radius, 1) + " মিটার, earth লক্ষ্য ≤" + earthTarget + " Ω (BNBC)"] }

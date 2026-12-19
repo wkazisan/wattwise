@@ -32,5 +32,202 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/load",
+      "destination": "/load-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/cable",
+      "destination": "/cable-voltage-drop-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/protection",
+      "destination": "/protection-device-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/earthing",
+      "destination": "/earthing-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/bill",
+      "destination": "/electricity-bill-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/pf",
+      "destination": "/pf-pfi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/xfmr",
+      "destination": "/transformer-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/basic",
+      "destination": "/basic-tools-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/phasebal",
+      "destination": "/phase-balancing-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/lighting",
+      "destination": "/lighting-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/motor",
+      "destination": "/motor-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/battery",
+      "destination": "/ups-ips-battery-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/generator",
+      "destination": "/generator-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/solarpv",
+      "destination": "/solar-pv-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/conduit",
+      "destination": "/conduit-boq-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/irtest",
+      "destination": "/ir-test-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/loadschedule",
+      "destination": "/load-schedule-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance",
+      "destination": "/maintenance-checklist-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/shortcircuit",
+      "destination": "/short-circuit-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/relay",
+      "destination": "/protection-coordination-relay-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/safety",
+      "destination": "/safety-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/electronics",
+      "destination": "/electronics-study-tools-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/lps",
+      "destination": "/lightning-lps-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/busbar",
+      "destination": "/busbar-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/wiringref",
+      "destination": "/wiring-quick-reference-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/desco",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/layout",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/plantecon",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/ctpt",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/audit",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/earthgrid",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/overhead",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/linevd",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/xfmrana",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/powerquality",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/abcviva",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/eeestudy",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/communication",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/plcscale",
+      "destination": "/library",
+      "permanent": false
+    }
   ]
 }

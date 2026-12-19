@@ -28,6 +28,6 @@ WW.register({
       checks:[[total>17.35?"warn":"ok",
         total>17.35?"Grid-এর সর্বোচ্চ slab (৳17.35) থেকেও বেশি — generator শুধু backup-এর জন্য":"Grid-এর সঙ্গে তুলনা করে দেখো",
         "মূলধন/depreciation ধরা হয়নি"]],
-      note:"সূত্র: জ্বালানি ৳/unit = (দাম × লিটার/ঘণ্টা) ÷ kW। Depreciation ও সুদ ধরা হয়নি — যাচাই বাকি।",
+      note:"সূত্র: জ্বালানি ৳/unit = (দাম × লিটার/ঘণ্টা) ÷ kW। Depreciation ও সুদ ধরা হয়নি — যাচাই করে নিবেন।",
       summary:{t:"Plant Economics",lines:[kw+" kW, জ্বালানি "+cons+" L/h → ৳"+h.f(total,2)+"/unit"]}};
   }});

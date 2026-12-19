@@ -586,3 +586,13 @@ a,a:hover,a:focus,a:active,a:visited,
   text-decoration:none!important}
 a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 #viewcount{min-height:18px}
+
+/* v0.27 */
+.calcacts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.mathsbar{margin:22px 0;text-align:center}
+.mathslist li{margin:10px 0;font-size:16px}
+.policy p{line-height:1.7;margin:12px 0}
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin:20px 0;flex-wrap:wrap}
+.approw{display:grid;grid-template-columns:minmax(0,2fr) minmax(70px,1fr) minmax(60px,.7fr) auto auto;gap:8px;align-items:end}
+.approw select,.approw input{min-width:0;width:100%}
+@media(max-width:640px){.approw{grid-template-columns:1fr 1fr}.approw .apitem{grid-column:1/-1}}

@@ -1,60 +1,34 @@
 # WattWise
 
-> WattWise — বাংলাদেশের electrical calculator: BNBC, BERC (জুন ২০২৬ tariff) ও DESCO নিয়মে 39 calculator, 258+ calculation। সম্পূর্ণ ফ্রি, open source (MIT), বিজ্ঞাপন নেই, অফলাইনেও (PWA) চলে। Bangla UI, technical term English-এ।
+> Bangladesh electrical calculator, beta v0.27, open source MIT, built with Muse AI. 25 calculators. Calculations are not final; verify with a licensed engineer.
 
-বিদ্যুৎ বিল, load, cable sizing, voltage drop, MCB/MCCB/RCBO protection, earthing, solar PV, generator, motor, transformer, PLC scalingসহ বাসা, শিল্প ও study-র হিসাব। যাচাই করা মান ব্যবহার হয়; যেখানে মান যাচাই বাকি, page-এই লেখা থাকে।
-
-## Calculators
-
-- [Load Calculator](https://wattwise.asf.sale/load): যন্ত্র select করলেই গড় watt আসবে — মোট load, তার, MCB, voltage drop সব একসঙ্গে।
-- [Cable ও Voltage Drop](https://wattwise.asf.sale/cable): Load আর দৈর্ঘ্য দিলে কত mm² তার, drop কত %, সর্বোচ্চ কত মিটার।
-- [MCB / MCCB / RCBO](https://wattwise.asf.sale/protection): Load-এর ধরন অনুযায়ী breaker rating, B/C/D curve আর Ib ≤ In ≤ Iz যাচাই।
-- [Earthing](https://wattwise.asf.sale/earthing): মাটির ধরন select করলে resistivity আসবে — কয়টা rod-এ কত ohm।
-- [বিদ্যুৎ বিল](https://wattwise.asf.sale/bill): Unit দিলে slab ভাগ, demand charge, VAT সহ পুরো বিল।
-- [PF / PFI](https://wattwise.asf.sale/pf): Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।
-- [Transformer](https://wattwise.asf.sale/xfmr): Load থেকে kVA, HT/LT current, loading আর substation লাগবে কিনা।
-- [DESCO Sanctioned Load](https://wattwise.asf.sale/desco): Flat-এর sq ft দিলে ন্যূনতম sanctioned load, common load, LT/MT শ্রেণি।
-- [বাসা Layout ও DB](https://wattwise.asf.sale/layout): সুইচ-সকেট কত cm উপরে, DB কত way, main breaker কত amp।
-- [Basic Tools](https://wattwise.asf.sale/basic): kW → Ampere, HP → kW, Ohm-এর সূত্র, kWh — রোজকার ছোট হিসাব।
-- [ABC Viva ও Equipment Library](https://wattwise.asf.sale/abcviva): লাইসেন্স viva-র প্রশ্নোত্তর আর যন্ত্রের কাজ — স্তর select করে পড়ো।
-- [Audit Checklist](https://wattwise.asf.sale/audit): Panel/wiring-এর অবস্থা select করে audit score আর CAP (সংশোধন) তালিকা।
-- [UPS/IPS ও Battery](https://wattwise.asf.sale/battery): Load আর backup ঘণ্টা দিলে IPS-এর VA, battery-র Ah আর charger current।
-- [Communication Study Tools](https://wattwise.asf.sale/communication): AM/FM, Shannon capacity, PCM bit rate আর optical fiber-এর হিসাব।
-- [Conduit/Trunking ও BOQ](https://wattwise.asf.sale/conduit): কয়টা তার, কত mm² — conduit size আর মালামালের (BOQ) পরিমাণ।
-- [CT/PT ও Metering](https://wattwise.asf.sale/ctpt): Load current থেকে CT ratio, burden, multiplying factor আর PT ratio।
-- [Earthing Grid ও Step/Touch](https://wattwise.asf.sale/earthgrid): Grid-এর আকার আর মাটির resistivity থেকে grid resistance-এর ধারণা।
-- [EEE Study Tools](https://wattwise.asf.sale/eeestudy): KCL/KVL, Thevenin, number system আর Boolean — পড়ার হিসাব।
-- [Electronics Study Tools](https://wattwise.asf.sale/electronics): Diode, BJT bias, op-amp gain আর resistor colour code।
-- [Generator Sizing](https://wattwise.asf.sale/generator): এক লাইনে এই calculator কী করে।
-- [IR Test Evaluator](https://wattwise.asf.sale/irtest): Insulation resistance (MΩ) reading থেকে pass/fail, DAR আর report-এর সারাংশ।
-- [Lighting Calculator](https://wattwise.asf.sale/lighting): ঘরের মাপ আর target lux দিলে কয়টা fitting লাগবে, মোট কত watt।
-- [Distribution Line VD ও Loss](https://wattwise.asf.sale/linevd): Line-এর দৈর্ঘ্য আর load থেকে voltage drop আর বার্ষিক I²R loss।
-- [Load Schedule ও SLD](https://wattwise.asf.sale/loadschedule): Feeder অনুযায়ী load যোগ করে মোট demand, main breaker আর SLD-র ছক।
-- [Maintenance Checklist](https://wattwise.asf.sale/maintenance): Generator/substation-এর running hour থেকে কোন কাজ due, তার তালিকা।
-- [Motor Calculator](https://wattwise.asf.sale/motor): HP দিলে full-load current, starting current, starter আর overload relay setting।
-- [Overhead Line Sag/Clearance](https://wattwise.asf.sale/overhead): Span, conductor-এর ওজন আর tension থেকে sag, আর মাটি থেকে clearance।
-- [Phase Balancing](https://wattwise.asf.sale/phasebal): R/Y/B তিন phase-এর load দিলে imbalance %, neutral current আর কোন phase থেকে load সরাতে হবে।
-- [Generation ও Plant Economics](https://wattwise.asf.sale/plantecon): জ্বালানি খরচ থেকে প্রতি unit উৎপাদন খরচ আর দক্ষতা।
-- [PLC Analog Scaling](https://wattwise.asf.sale/plcscale): 4–20 mA / 0–10 V signal থেকে engineering মান (bar, °C, level) আর PLC raw count।
-- [Power Quality ও SPD](https://wattwise.asf.sale/powerquality): THD-র ধারণা, neutral overload-এর ঝুঁকি আর SPD type বাছাই।
-- [Protection Coordination ও Relay](https://wattwise.asf.sale/relay): Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।
-- [Safety — Arc Flash / LPS / Fire](https://wattwise.asf.sale/safety): Fault level থেকে arc-flash ঝুঁকির ধারণা, বজ্র সুরক্ষা আর আগুনের প্রাথমিক যাচাই।
-- [Short-Circuit / Fault Level](https://wattwise.asf.sale/shortcircuit): Transformer kVA আর %Z থেকে fault kA, breaker breaking capacity আর তারের adiabatic size।
-- [Solar PV Sizing](https://wattwise.asf.sale/solarpv): দৈনিক unit থেকে panel kWp, panel সংখ্যা, battery, net metering আর payback-এর ধারণা।
-- [Transformer Analysis](https://wattwise.asf.sale/xfmrana): Efficiency, voltage regulation, %Z আর parallel চালানোর যাচাই।
-
-- [Lightning / LPS](https://wattwise.asf.sale/lps): ভবনের মাপ থেকে down conductor সংখ্যা, air terminal radius আর BNBC earth লক্ষ্য (≤10 Ω / high-rise ≤2 Ω)।
-- [Busbar Sizing](https://wattwise.asf.sale/busbar): Current থেকে panel busbar-এর mm×mm বাছাই, তামা/অ্যালুমিনিয়াম।
-- [Wiring Quick Reference](https://wattwise.asf.sale/wiringref): Subcircuit limit, service cable, সুইচ-সকেটের উচ্চতা — বাসা wiring-এর quick মান।
-
-## Main pages
-
-- [হোম](https://wattwise.asf.sale/): সব calculator এক জায়গায়, search ও বিভাগসহ
-- [সব Calculator](https://wattwise.asf.sale/library): 39 calculator-এর তালিকা
-- [Reference ও রেট তালিকা](https://wattwise.asf.sale/reference): BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC মান ও সূত্র
-- [Report](https://wattwise.asf.sale/report): করা হিসাব JSON/CSV/TXT export ও print
-
-## Optional
-
-- [Sitemap](https://wattwise.asf.sale/sitemap.xml): সব page-এর তালিকা
-- [GitHub](https://github.com/wkazisan/wattwise): open-source code (MIT)
+- [load-calculator](https://wattwise.asf.sale/load-calculator)
+- [cable-voltage-drop-calculator](https://wattwise.asf.sale/cable-voltage-drop-calculator)
+- [protection-device-calculator](https://wattwise.asf.sale/protection-device-calculator)
+- [earthing-calculator](https://wattwise.asf.sale/earthing-calculator)
+- [electricity-bill-calculator](https://wattwise.asf.sale/electricity-bill-calculator)
+- [pf-pfi-calculator](https://wattwise.asf.sale/pf-pfi-calculator)
+- [transformer-calculator](https://wattwise.asf.sale/transformer-calculator)
+- [basic-tools-calculator](https://wattwise.asf.sale/basic-tools-calculator)
+- [phase-balancing-calculator](https://wattwise.asf.sale/phase-balancing-calculator)
+- [lighting-calculator](https://wattwise.asf.sale/lighting-calculator)
+- [motor-calculator](https://wattwise.asf.sale/motor-calculator)
+- [ups-ips-battery-calculator](https://wattwise.asf.sale/ups-ips-battery-calculator)
+- [generator-calculator](https://wattwise.asf.sale/generator-calculator)
+- [solar-pv-calculator](https://wattwise.asf.sale/solar-pv-calculator)
+- [conduit-boq-calculator](https://wattwise.asf.sale/conduit-boq-calculator)
+- [ir-test-calculator](https://wattwise.asf.sale/ir-test-calculator)
+- [load-schedule-calculator](https://wattwise.asf.sale/load-schedule-calculator)
+- [maintenance-checklist-calculator](https://wattwise.asf.sale/maintenance-checklist-calculator)
+- [short-circuit-calculator](https://wattwise.asf.sale/short-circuit-calculator)
+- [protection-coordination-relay-calculator](https://wattwise.asf.sale/protection-coordination-relay-calculator)
+- [safety-calculator](https://wattwise.asf.sale/safety-calculator)
+- [electronics-study-tools-calculator](https://wattwise.asf.sale/electronics-study-tools-calculator)
+- [lightning-lps-calculator](https://wattwise.asf.sale/lightning-lps-calculator)
+- [busbar-calculator](https://wattwise.asf.sale/busbar-calculator)
+- [wiring-quick-reference-calculator](https://wattwise.asf.sale/wiring-quick-reference-calculator)
+- [library](https://wattwise.asf.sale/library)
+- [reference](https://wattwise.asf.sale/reference)
+- [privacy-policy](https://wattwise.asf.sale/privacy-policy)
+- [use-policy](https://wattwise.asf.sale/use-policy)
+- [about-me](https://wattwise.asf.sale/about-me)

@@ -28,6 +28,6 @@ WW.register({
     var stats=[["প্রশ্ন",list.length+" টি",true]];
     list.forEach(function(q,i){stats.push(["প্রশ্ন "+(i+1),q[2]+" → "+q[3]]);});
     return{stats:stats,checks:[["ok","উত্তর মুখস্থ না করে বুঝে বলো","Viva-তে practical উদাহরণ দিলে ভালো"]],
-      note:"প্রশ্নগুলো সাধারণ viva ধাঁচের — আসল পরীক্ষার প্রশ্ন আলাদা হতে পারে, যাচাই বাকি।",
+      note:"প্রশ্নগুলো সাধারণ viva ধাঁচের — আসল পরীক্ষার প্রশ্ন আলাদা হতে পারে, যাচাই করে নিবেন।",
       summary:{t:"ABC Viva",lines:[v.level.toUpperCase()+" স্তর, "+list.length+"টি প্রশ্ন পড়া হলো"]}};
   }});

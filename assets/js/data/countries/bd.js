@@ -1,7 +1,7 @@
 "use strict";
 /* Bangladesh country pack — WattWise-এর মূল data (assets/js/data.js) থেকে সাজানো।
    মান যাচাই করা 14 Dec 2026: BERC June-2026 tariff, BNBC 2020 clauses।
-   "যাচাই বাকি" মান আইন নয়। */
+   "যাচাই করে নিবেন" মান আইন নয়। */
 window.WW_COUNTRIES = window.WW_COUNTRIES || {};
 window.WW_COUNTRIES.bd = {
   code: "bd",
@@ -25,7 +25,7 @@ window.WW_COUNTRIES.bd = {
   appliances: [                  // [নাম, গড় Watt, উৎস] — পুরো তালিকা assets/js/data.js-এ
     ["সিলিং ফ্যান", 100, "BNBC Table 8.1.16"],
     ["AC 1 ton (split)", 1300, "BNBC Table 8.1.16"],
-    ["আয়রন", 1500, "গড় মান · যাচাই বাকি"]
+    ["আয়রন", 1500, "গড় মান · যাচাই করে নিবেন"]
   ],
   soils: [["জলাভূমি / ভেজা মাটি", 30], ["দোআঁশ মাটি", 100], ["এঁটেল মাটি", 150],
           ["শুকনো মাটি", 300], ["বালি", 1000], ["নুড়ি / পাথুরে", 1500]],

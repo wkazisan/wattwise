@@ -2,9 +2,9 @@
 /* ============================================================
    Country pack template — নতুন দেশের হিসাব যোগ করতে এই ফাইল copy করে
    assets/js/data/countries/<country-code>.js নামে রাখো (যেমন in.js, pk.js, np.js)।
-   প্রতিটা মানের পাশে source লিখতে হবে — source ছাড়া মান "যাচাই বাকি"।
+   প্রতিটা মানের পাশে source লিখতে হবে — source ছাড়া মান "যাচাই করে নিবেন"।
    Copy this file to add your country. Every value needs a source;
-   without a source it must be marked "unverified" (যাচাই বাকি).
+   without a source it must be marked "unverified" (যাচাই করে নিবেন).
    ============================================================ */
 window.WW_COUNTRIES = window.WW_COUNTRIES || {};
 window.WW_COUNTRIES.xx = {

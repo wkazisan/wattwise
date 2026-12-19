@@ -1,47 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wattwise.asf.sale/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
-  <url><loc>https://wattwise.asf.sale/load</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wattwise.asf.sale/cable</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wattwise.asf.sale/protection</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/earthing</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/bill</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wattwise.asf.sale/pf</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/xfmr</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/desco</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/layout</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/basic</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/abcviva</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/audit</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/battery</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/communication</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/conduit</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/ctpt</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/earthgrid</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/eeestudy</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/electronics</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/generator</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/irtest</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/lighting</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/linevd</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/loadschedule</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/maintenance</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/motor</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/overhead</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/phasebal</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/plantecon</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/plcscale</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/powerquality</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/relay</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/safety</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/shortcircuit</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/solarpv</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/xfmrana</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/lps</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/busbar</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/wiringref</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wattwise.asf.sale/library</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wattwise.asf.sale/reference</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wattwise.asf.sale/report</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
-  <url><loc>https://wattwise.asf.sale/settings</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
+<url><loc>https://wattwise.asf.sale/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/library</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/load-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/cable-voltage-drop-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/protection-device-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/earthing-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/electricity-bill-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/pf-pfi-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/transformer-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/basic-tools-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/phase-balancing-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/lighting-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/motor-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/ups-ips-battery-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/generator-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/solar-pv-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/conduit-boq-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/ir-test-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/load-schedule-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/maintenance-checklist-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/short-circuit-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/protection-coordination-relay-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/safety-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/electronics-study-tools-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/lightning-lps-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/busbar-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/wiring-quick-reference-calculator</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/load-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/cable-voltage-drop-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/protection-device-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/earthing-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/electricity-bill-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/pf-pfi-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/transformer-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/basic-tools-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/phase-balancing-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/lighting-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/motor-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/ups-ips-battery-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/generator-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/solar-pv-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/conduit-boq-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/ir-test-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/load-schedule-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/maintenance-checklist-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/short-circuit-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/protection-coordination-relay-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/safety-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/electronics-study-tools-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/lightning-lps-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/busbar-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/wiring-quick-reference-calculator/maths</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/reference</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/report</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/settings</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/privacy-policy</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/use-policy</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://wattwise.asf.sale/about-me</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

@@ -25,7 +25,7 @@ WW.register({
     return{stats:[["Pickup current",h.f(pickupA,1)+" A"],["PSM",h.f(psm,2),true],
       ["Trip time",h.f(time,2)+" সেকেন্ড",true],["Curve",v.curve.toUpperCase()+", TMS "+tms]],
       checks:[[time<0.1?"warn":"ok",time<0.1?"Trip খুব দ্রুত — নিচের relay-র সঙ্গে selectivity যাচাই করো":"Trip time ঠিক আছে",
-        "উপরের relay-র সঙ্গে অন্তত 0.3–0.4 সেকেন্ড ব্যবধান রাখা নির্দেশিকা (যাচাই বাকি)"]],
+        "উপরের relay-র সঙ্গে অন্তত 0.3–0.4 সেকেন্ড ব্যবধান রাখা নির্দেশিকা (যাচাই করে নিবেন)"]],
       note:"সূত্র: t = TMS × k ÷ (PSM^α − 1) (IEC inverse curve)। আসল setting protection study দিয়ে করতে হয়।",
       summary:{t:"Relay Coordination",lines:["CT "+ct+"A, pickup "+h.f(pickupA,0)+"A, fault "+fault+"A → trip "+h.f(time,2)+"s"]}};
   }});

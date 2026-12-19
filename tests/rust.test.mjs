@@ -27,7 +27,7 @@ test("নতুন design: top nav, hero, dropdown, share icon নেই", () =>
   const app = readFileSync(join(root, "assets/js/app.js"), "utf8");
   const html = readFileSync(join(root, "index.html"), "utf8");
   for (const t of ["সব Calculator", "বিভাগ ▼", "Ctrl K", "ইলেকট্রিক্যাল হিসাব এখন সহজ",
-    "258+ calculation", "সম্পর্কিত Calculator", "Link copy", "data-theme-choice", "prefers-color-scheme"])
+    "beta v0.27", "সম্পর্কিত Calculator", "গণিত / Formula", "data-theme-choice", "prefers-color-scheme"])
     assert.ok(app.includes(t), t);
   for (const bad of ["wa.me", "WhatsApp", "জনপ্রিয় বিভাগ", "বিভাগসমূহ"])
     assert.ok(!app.includes(bad), "বাদ: " + bad);

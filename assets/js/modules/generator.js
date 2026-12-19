@@ -12,9 +12,12 @@ WW.register({
       options: [["dol","DOL (সরাসরি)"],["sd","Star-Delta"],["soft","Soft starter"],["vfd","VFD"]] },
     { k: "phase", label: "Phase", unit: "", type: "select", def: "3",
       options: [["3","3-phase (400 V)"],["1","1-phase (230 V)"]] },
+    { k: "alt", label: "উচ্চতা (altitude)", unit: "মিটার", type: "number", def: 0 },
+    { k: "temp", label: "তাপমাত্রা", unit: "°C", type: "number", def: 35 },
+    { k: "hours", label: "রোজ চলবে", unit: "ঘণ্টা", type: "number", ph: "fuel হিসাবের জন্য" },
     { k: "margin", label: "ভবিষ্যৎ margin", unit: "%", type: "number", def: 20 }
   ],
-  example: { kw: 40, pf: 0.8, motorhp: 15, starter: "sd", phase: "3", margin: 20 },
+  example: { kw: 40, pf: 0.8, motorhp: 15, starter: "sd", phase: "3", margin: 20, alt: 0, temp: 35, hours: 8 },
   calculate: function (v, h) {
     if (!h.has(v.kw)) return null;
     var kw=h.n(v.kw), pf=h.has(v.pf)?h.n(v.pf):0.8, margin=h.has(v.margin)?h.n(v.margin):20;
@@ -42,6 +45,10 @@ WW.register({
         ["সবচেয়ে বড় motor starting", mhp>0?h.f(startKva,1)+" kVA ("+names[v.starter]+")":"motor নেই"],
         ["Output current", h.f(amps,1)+" A"],
         ["ATS / changeover", ats+" A বা তার উপরে", true]
+      ["Fuel (আনুমানিক)", h.f(kva*0.25,1)+" L/ঘণ্টা full load-এ"+(h.has(v.hours)?" · রোজ "+h.f(kva*0.25*h.n(v.hours),0)+" L":"")],
+      ["Derating", "Altitude "+(h.has(v.alt)?h.n(v.alt):0)+" m, "+(h.has(v.temp)?h.n(v.temp):35)+"°C — manufacturer table দেখে যাচাই করে নিবেন"],
+      ["Exhaust / ventilation / noise", "আলাদা room, exhaust বাইরে, ventilation ও silencer — BNBC/fire rules যাচাই করে নিবেন"],
+      ["Synchronizing", "Parallel চালালে sync panel ও protection study লাগবে"],
       ],
       checks: [
         [loading>85?"warn":"ok", loading>85?"Loading 85%-এর বেশি — পরের size ভাবো":"Loading ঠিক আছে (60–85% ভালো)",
@@ -50,7 +57,7 @@ WW.register({
          v.starter==="dol"&&mhp>=10?"বড় motor DOL-এ চালালে generator বড় লাগবে — Star-Delta/VFD-তে size কমবে":"Starter অনুযায়ী starting ধরা হয়েছে",
          "Starting গুণক আনুমানিক thumb rule"]
       ],
-      note: "সূত্র: running kVA = kW÷PF; motor starting kVA আনুমানিক (DOL 6–7.5, Star-Delta 2–2.5, soft 2–4, VFD 1–1.5 গুণ — মাঝের মান ধরা)। চূড়ান্ত বাছাই generator প্রস্তুতকারকের step-load তথ্য দিয়ে যাচাই করতে হয় — সেই তথ্য যাচাই বাকি।",
+      note: "সূত্র: running kVA = kW÷PF; motor starting kVA আনুমানিক (DOL 6–7.5, Star-Delta 2–2.5, soft 2–4, VFD 1–1.5 গুণ — মাঝের মান ধরা)। চূড়ান্ত বাছাই generator প্রস্তুতকারকের step-load তথ্য দিয়ে যাচাই করতে হয় — সেই তথ্য যাচাই করে নিবেন।",
       summary: { t:"Generator Sizing", lines:[kw+" kW, PF "+pf+", বড় motor "+mhp+" HP ("+names[v.starter]+")",
         "Generator "+kva+" kVA, loading "+h.f(loading,1)+"%, ATS "+ats+" A"] }
     };

@@ -41,70 +41,50 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 var TOOLS={
  load:{cat:'বাসা ও ভবন',n:'Load Calculator',i:'bolt',d:'যন্ত্র select করলেই গড় watt আসবে — মোট load, তার, MCB, voltage drop সব একসঙ্গে।'},
  cable:{cat:'বাসা ও ভবন',n:'Cable ও Voltage Drop',i:'cable',d:'Load আর দৈর্ঘ্য দিলে কত mm² তার, drop কত %, সর্বোচ্চ কত মিটার।'},
- protection:{cat:'Line ও Safety',n:'MCB / MCCB / RCBO',i:'shield',d:'Load-এর ধরন অনুযায়ী breaker rating, B/C/D curve আর Ib ≤ In ≤ Iz যাচাই।'},
+ protection:{cat:'শিল্প ও সেফটি',n:'Protection Device',i:'shield',d:'MCB, MCCB, RCBO, RCCB, overload relay, SPD — BD-তে পাওয়া size, curve/category আর Ib ≤ In ≤ Iz যাচাই।'},
  earthing:{cat:'Line ও Safety',n:'Earthing',i:'earth',d:'মাটির ধরন select করলে resistivity আসবে — কয়টা rod-এ কত ohm।'},
- bill:{cat:'Energy ও বিল',n:'বিদ্যুৎ বিল',i:'receipt',d:'Unit দিলে slab ভাগ, demand charge, VAT সহ পুরো বিল।'},
+ bill:{cat:'বাসা ও বিল',n:'বিদ্যুৎ বিল Calculator',i:'receipt',d:'Unit দিলে slab ভাগ, demand charge, VAT, prepaid rechargeসহ পুরো বিল।'},
  pf:{cat:'শিল্প ও Automation',n:'PF / PFI',i:'gauge',d:'Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।'},
  xfmr:{cat:'শিল্প ও Automation',n:'Transformer',i:'xfmr',d:'Load থেকে kVA, HT/LT current, loading আর substation লাগবে কিনা।'},
- desco:{cat:'বাসা ও ভবন',n:'DESCO Sanctioned Load',i:'building',d:'Flat-এর sq ft দিলে ন্যূনতম sanctioned load, common load, LT/MT শ্রেণি।'},
- layout:{cat:'বাসা ও ভবন',n:'বাসা Layout ও DB',i:'layout',d:'সুইচ-সকেট কত cm উপরে, DB কত way, main breaker কত amp।'},
  basic:{cat:'Study ও Viva',n:'Basic Tools',i:'calc',d:'kW → Ampere, HP → kW, Ohm-এর সূত্র, kWh — রোজকার ছোট হিসাব।'}
 };
-var TOOL_ORDER=['load','cable','protection','earthing','bill','pf','xfmr','desco','layout','basic'];
+var TOOL_ORDER=['load','cable','protection','earthing','bill','pf','xfmr','basic'];
+/* v0.27 SEO URL: /<slug>-calculator, পুরনো /bill জাতীয় link redirect হয়ে আসবে */
+var SLUGS={load:'load-calculator',cable:'cable-voltage-drop-calculator',protection:'protection-device-calculator',earthing:'earthing-calculator',bill:'electricity-bill-calculator',pf:'pf-pfi-calculator',xfmr:'transformer-calculator',basic:'basic-tools-calculator',phasebal:'phase-balancing-calculator',lighting:'lighting-calculator',motor:'motor-calculator',battery:'ups-ips-battery-calculator',generator:'generator-calculator',solarpv:'solar-pv-calculator',conduit:'conduit-boq-calculator',irtest:'ir-test-calculator',loadschedule:'load-schedule-calculator',maintenance:'maintenance-checklist-calculator',shortcircuit:'short-circuit-calculator',relay:'protection-coordination-relay-calculator',safety:'safety-calculator',electronics:'electronics-study-tools-calculator',lps:'lightning-lps-calculator',busbar:'busbar-calculator',wiringref:'wiring-quick-reference-calculator'};
+var SLUG_TO_ID={};Object.keys(SLUGS).forEach(function(k){SLUG_TO_ID[SLUGS[k]]=k;});
+var REMOVED_PAGES=['desco','layout','plantecon','ctpt','audit','earthgrid','overhead','linevd','xfmrana','powerquality','abcviva','eeestudy','communication','plcscale'];
 /* অনুমোদিত design-এর ৫ বিভাগ (11+6+9+8+5=39, 17 Dec 2026 LPS/Busbar/Wiring যোগ) */
 var CATS=['বাসা ও বিল','Energy ও ব্যাকআপ','শিল্প ও সেফটি','Line ও Power System','Study Tools'];
 var CAT_ICON={'বাসা ও বিল':'🏠','Energy ও ব্যাকআপ':'⚡','শিল্প ও সেফটি':'🏭','Line ও Power System':'🔌','Study Tools':'📚'};
 var CAT_COLOR={'বাসা ও বিল':'#0B6E4F','Energy ও ব্যাকআপ':'#B77900','শিল্প ও সেফটি':'#5B5BD6','Line ও Power System':'#C73E54','Study Tools':'#147A5C'};
-var TOOL_SRC={load:'BNBC Table 8.1.16',cable:'IEC 60364',protection:'IEC 60898',earthing:'BNBC',bill:'BERC জুন ২০২৬',desco:'DESCO',layout:'BNBC',lighting:'Lux method',conduit:'Fill %',loadschedule:'Demand',pf:'kVAr',xfmr:'kVA',battery:'Ah',generator:'ATS',solarpv:'Net metering',plantecon:'৳/unit',phasebal:'Neutral',motor:'FLC',ctpt:'MF',irtest:'MΩ',maintenance:'Due',plcscale:'mA',safety:'Arc flash/LPS',audit:'CAP',shortcircuit:'Fault kA',relay:'TMS',earthgrid:'Step/touch',overhead:'Sag',linevd:'I²R',xfmrana:'Efficiency',powerquality:'THD/SPD',basic:'Ohm',abcviva:'Licence',eeestudy:'Thevenin',electronics:'Op-amp',communication:'Shannon',lps:'BNBC LPS',busbar:'A/mm²',wiringref:'Quick ref'};
-var CAT_OF={load:'বাসা ও বিল',cable:'বাসা ও বিল',protection:'বাসা ও বিল',earthing:'বাসা ও বিল',bill:'বাসা ও বিল',
- desco:'বাসা ও বিল',layout:'বাসা ও বিল',lighting:'বাসা ও বিল',conduit:'বাসা ও বিল',loadschedule:'বাসা ও বিল',wiringref:'বাসা ও বিল',
- pf:'Energy ও ব্যাকআপ',xfmr:'Energy ও ব্যাকআপ',battery:'Energy ও ব্যাকআপ',generator:'Energy ও ব্যাকআপ',
- solarpv:'Energy ও ব্যাকআপ',plantecon:'Energy ও ব্যাকআপ',
- phasebal:'শিল্প ও সেফটি',motor:'শিল্প ও সেফটি',ctpt:'শিল্প ও সেফটি',irtest:'শিল্প ও সেফটি',
- maintenance:'শিল্প ও সেফটি',plcscale:'শিল্প ও সেফটি',safety:'শিল্প ও সেফটি',audit:'শিল্প ও সেফটি',busbar:'শিল্প ও সেফটি',
- shortcircuit:'Line ও Power System',relay:'Line ও Power System',earthgrid:'Line ও Power System',
- overhead:'Line ও Power System',linevd:'Line ও Power System',xfmrana:'Line ও Power System',powerquality:'Line ও Power System',lps:'Line ও Power System',
- basic:'Study Tools',abcviva:'Study Tools',eeestudy:'Study Tools',electronics:'Study Tools',communication:'Study Tools'};
+var TOOL_SRC={load:'BNBC Table 8.1.16',cable:'IEC 60364',protection:'IEC 60898/60947',earthing:'BNBC',bill:'BERC জুন ২০২৬',lighting:'Lux method',conduit:'Fill %',loadschedule:'Demand',pf:'Rules 2020 · kVAr',xfmr:'BNBC · Rules 2020',battery:'Ah',generator:'ATS',solarpv:'Net Metering Guideline 2025',phasebal:'Neutral',motor:'FLC',irtest:'MΩ',maintenance:'Due',safety:'Arc flash/LPS',shortcircuit:'Fault kA',relay:'TMS',basic:'Ohm',electronics:'Op-amp',lps:'BNBC LPS · SPD',busbar:'A/mm²',wiringref:'BNBC Quick ref'};
+var CAT_OF={load:'বাসা ও বিল',cable:'বাসা ও বিল',earthing:'বাসা ও বিল',bill:'বাসা ও বিল',lighting:'বাসা ও বিল',conduit:'বাসা ও বিল',loadschedule:'বাসা ও বিল',wiringref:'বাসা ও বিল',pf:'Energy ও ব্যাকআপ',xfmr:'Energy ও ব্যাকআপ',battery:'Energy ও ব্যাকআপ',generator:'Energy ও ব্যাকআপ',solarpv:'Energy ও ব্যাকআপ',protection:'শিল্প ও সেফটি',phasebal:'শিল্প ও সেফটি',motor:'শিল্প ও সেফটি',irtest:'শিল্প ও সেফটি',maintenance:'শিল্প ও সেফটি',safety:'শিল্প ও সেফটি',busbar:'শিল্প ও সেফটি',relay:'শিল্প ও সেফটি',shortcircuit:'Line ও Power System',lps:'Line ও Power System',basic:'Study Tools',electronics:'Study Tools'};
 function catOf(k){return CAT_OF[k]||(TOOLS[k]&&TOOLS[k].cat)||'অন্যান্য';}
 function catCount(c){return TOOL_ORDER.filter(function(k){return catOf(k)===c;}).length;}
 /* ৩৬ module — plan-এর ছক থেকে: [নং, নাম, phase, কাজ, input, output, page?] */
 var MODULES=[
-[1,'Power Converter ও Basic Tools','MVP','Ohm, 1φ/3φ power, star/delta, unit converter','kW/kVA/PF, V, I, HP','রূপান্তরিত মান, A, Ω','basic'],
+[1,'Basic Tools','MVP','Ohm, 1φ/3φ power, star/delta, unit converter','kW/kVA/PF, V, I, HP','রূপান্তরিত মান, A, Ω','basic'],
 [2,'Load Calculator','MVP','যন্ত্রের তালিকা থেকে connected ও demand load','যন্ত্র, watt, PF, area','kW, kVA, A, circuit সংখ্যা','load'],
-[3,'Cable Size + Voltage Drop','MVP','Ampacity, derating, VD ও সর্বোচ্চ দৈর্ঘ্য','Load, দৈর্ঘ্য, Cu/Al','mm², VD %, pass/fail','cable'],
-[4,'Protection Selector','MVP','MCB/MCCB/RCBO/RCCB/fuse বাছাই','Load A, ধরন, starting A','Rating, curve, Ib≤In≤Iz','protection'],
-[5,'Earthing Checker','MVP','ECC size, earth resistance, electrode','Phase mm², মাটি, rod','ECC mm², ohm, rod সংখ্যা','earthing'],
-[6,'Energy ও Bill Calculator','MVP','Slab বিল, demand charge, payback','শ্রেণি, unit, sanctioned load','Slab ভাগ, VAT, মোট বিল','bill'],
-[7,'PF / PFI Calculator','MVP','Capacitor kVAr, step, surcharge','kW, PF1 → PF2','kVAr, step, µF','pf'],
-[8,'Transformer Basic','MVP','kVA sizing, substation, loading','Load kW, PF, margin','kVA, HT/LT A, loading %','xfmr'],
-[9,'DESCO Sanctioned Load','MVP','Flat/common/lift sanctioned load','Sq ft, তলা, lift','ন্যূনতম kW, LT/MT/HT','desco'],
+[3,'Cable ও Voltage Drop','MVP','Ampacity, derating, VD ও সর্বোচ্চ দৈর্ঘ্য','Load, দৈর্ঘ্য, Cu/Al','mm², VD %, pass/fail','cable'],
+[4,'Protection Device','MVP','MCB/MCCB/RCBO/RCCB/fuse বাছাই','Load A, ধরন, starting A','Rating, curve, Ib≤In≤Iz','protection'],
+[5,'Earthing','MVP','ECC size, earth resistance, electrode','Phase mm², মাটি, rod','ECC mm², ohm, rod সংখ্যা','earthing'],
+[6,'বিদ্যুৎ বিল Calculator','MVP','Slab বিল, demand charge, payback','শ্রেণি, unit, sanctioned load','Slab ভাগ, VAT, মোট বিল','bill'],
+[7,'PF / PFI','MVP','Capacitor kVAr, step, surcharge','kW, PF1 → PF2','kVAr, step, µF','pf'],
+[8,'Transformer','MVP','kVA sizing, substation, loading','Load kW, PF, margin','kVA, HT/LT A, loading %','xfmr'],
 [10,'Phase Balancing','Phase 2','R/Y/B load-এর imbalance ও neutral current','তিন phase-এর load','Imbalance %, neutral A'],
 [11,'Lighting Calculator','Phase 2','Lux/lumen method-এ fitting সংখ্যা','Room area, target lux','Fitting সংখ্যা, মোট watt'],
 [12,'Motor Calculator','Phase 2','FLC, starter, contactor, overload, slip','HP/kW, V, PF, η','FLC, starting A, relay setting'],
 [13,'Generator Sizing','Phase 2','Generator kVA, ATS, changeover','Load তালিকা, বড় motor','kVA, loading %, ATS A'],
 [14,'UPS/IPS ও Battery','Phase 2','IPS/battery backup ও charger','Load W, backup ঘণ্টা','VA, Ah, charger A'],
-[15,'CT/PT ও Metering','Phase 2','CT/PT ratio, burden, multiplying factor','Load A/kVA, reading','Ratio, burden VA, MF'],
-[16,'Panel/DB ও Busbar Sizing','Phase 2','DB way, panel schedule, busbar','Load, feeder তালিকা','Rating, busbar, spare way','layout'],
 [17,'Conduit/Trunking ও BOQ','Phase 2','Conduit size আর মালামালের পরিমাণ','Circuit, তারের size, room','Conduit size, item পরিমাণ'],
 [18,'IR Test Evaluator ও Report','Phase 2','IR, continuity, DAR — pass/fail report','Reading, cable/breaker তথ্য','Pass/fail, print-ready report'],
 [19,'Load Schedule ও SLD','Phase 2','Building load schedule ও single-line diagram','ভবনের বিবরণ, feeder','Schedule table, SLD'],
 [20,'Maintenance Checklist','Phase 2','Running-hour অনুযায়ী due কাজ','Generator/substation, ঘণ্টা','Due কাজের তালিকা'],
-[21,'ABC Viva ও Equipment Library','Phase 2','Viva practice, licence category','C/B/A স্তর','Flashcard, প্রশ্নোত্তর'],
-[22,'EEE Study Tools','Phase 2','KCL/KVL, Thevenin, number system, Boolean','Circuit মান / সংখ্যা','সমাধান, truth table'],
 [23,'Short-Circuit / Fault Level','Phase 3','Fault kA ও breaking capacity যাচাই','Transformer kVA, %Z','Fault kA, S mm²'],
 [24,'Protection Coordination ও Relay','Phase 3','Selectivity, relay TMS, pickup/PSM','Curve, pickup, fault A','Trip time, selectivity'],
-[25,'Earthing Grid ও Step/Touch','Phase 3','Ground-grid, step/touch voltage','Resistivity, fault A','Grid ohm, step/touch V'],
-[26,'Overhead Line (sag/clearance)','Phase 3','Sag/tension, clearance, insulator','Span, conductor, voltage','Sag, clearance, পরিমাণ'],
-[27,'Distribution Line VD ও Loss','Phase 3','Line VD, I²R loss, system loss','kW, km, conductor','VD, বার্ষিক loss kWh'],
-[28,'Transformer Analysis','Phase 3','%Z, efficiency, tap, parallel, test','Loss, load %, turns','Efficiency, regulation %'],
 [29,'Solar PV Sizing','Phase 3','Off-grid, net metering, payback','দৈনিক kWh, ছাদ, load','kWp, panel/battery, payback'],
-[30,'Power Quality (harmonics/SPD)','Phase 3','THD ধারণা, SPD type','Load ধরন, network','THD, SPD type'],
 [31,'Safety (arc flash/LPS/fire)','Phase 3','Fire, lightning, arc flash','Building, fault data','PPE, risk class'],
-[32,'Audit Checklist (RSC ধাঁচে)','Phase 3','Audit/CAP report, SAIDI/SAIFI','Panel/wiring অবস্থা','CAP report, index'],
-[33,'Generation ও Plant Economics','Phase 3','Fuel, per-unit cost, depreciation','Fuel, plant cost','দক্ষতা, টাকা/kWh'],
-[34,'Automation/PLC Tools','Phase 2','Analog scaling, RTD, I/O sizing','mA/bit, তাপমাত্রা, I/O','Scaled মান, ঠিকানা'],
 [35,'Electronics Study Tools','Phase 3','Diode, BJT, op-amp, colour code','Circuit মান, bias','Q-point, gain, frequency'],
-[36,'Communication Study Tools','Phase 3','AM/FM, PCM/Shannon, optical fiber','Carrier, SNR, fiber','BW, bit rate, capacity'],
 [37,'Lightning / LPS','Phase 3','Down conductor, air terminal radius, BNBC earth লক্ষ্য','ভবনের মাপ, তলা, class','Down conductor সংখ্যা, radius, Ω'],
 [38,'Busbar Sizing','Phase 2','Panel busbar-এর mm×mm বাছাই','Current, তামা/অ্যালুমিনিয়াম, margin','Busbar size, mm², ক্ষমতা'],
 [39,'Wiring Quick Reference','Phase 2','Subcircuit, service cable, উচ্চতার quick মান','বিষয়, load kW','Quick reference তালিকা']
@@ -115,14 +95,12 @@ function defaults(){return {
  home:{q:'',cat:'সব'},
  library:{q:'',phase:'সব',open:null},
  load:{rows:[{item:'',qty:'',watt:''}],demand:0.8,pf:0.9,length:'',phase:'auto'},
- cable:{power:'',phase:'1',pf:0.9,length:'',size:'auto',mat:'cu'},
- protection:{type:'',power:'',phase:'1',pf:0.9,cable:'auto'},
- earthing:{soil:'',rho:'',length:3,dia:1.6,rods:'',target:10},
- bill:{provider:'desco',type:'lta',units:'',kw:'',meter:'1p',prepaid:'no',late:'no'},
- pf:{kw:'',pf1:'',target:'0.98',step:'10'},
- xfmr:{kw:'',pf:0.9,margin:25,ht:'11'},
- desco:{sqft:'',flats:1,floors:'',lift:'no'},
- layout:{room:'bed',light:'',socket:'',ac:'',heavy:'',kw:'',phase:'auto',spare:25},
+ cable:{power:'',phase:'1',pf:0.9,length:'',size:'auto',mat:'cu',derate:100},
+ protection:{type:'',device:'auto',power:'',phase:'1',pf:0.9,cable:'auto',fault:'',rcd:'30'},
+ earthing:{soil:'',rho:'',length:3,dia:1.6,rods:'',target:10,method:'rod',rodtype:'gi'},
+ bill:{provider:'desco',type:'lta',units:'',kw:'',meter:'1p',prepaid:'no',late:'no',recharge:'',first:'yes',missed:0},
+ pf:{kw:'',pf1:'',target:'0.98',step:'10',harmonics:'no',monthly:''},
+ xfmr:{kw:'',pf:0.9,margin:25,ht:'11',z:5,tap:0,vector:'Dyn11',cooling:'ONAN',type:'oil'},
  basic:{type:'kwA3',a:'',b:0.9,c:''},
  reference:{q:''},
  settings:{theme:'auto',dec:'2',notice:'yes'}
@@ -130,12 +108,15 @@ function defaults(){return {
 var S=defaults();
 try{var _tp=localStorage.getItem('ww-theme');if(['auto','light','dark'].indexOf(_tp)>-1)S.settings.theme=_tp;}catch(e){}
 /* Clean URL routing: / = home, /bill, /load ... ; পুরনো #/bill link-ও চলে (replace হয়ে /bill হয়) */
-function pathFor(p){return p==='home'?'/':'/'+p;}
+function pathFor(p){if(p==='home')return '/';if(p.indexOf('maths:')===0)return '/'+SLUGS[p.slice(6)]+'/maths';if(SLUGS[p])return '/'+SLUGS[p];return '/'+p;}
 function pageFromLocation(){
   var h=(location.hash||'').replace(/^#\/?/,'');
-  if(h)return h;
-  var p=(location.pathname||'/').replace(/^\/+|\/+$/g,'');
-  return p||'home';
+  var p=h||(location.pathname||'/').replace(/^\/+|\/+$/g,'');
+  if(!p)return 'home';
+  if(p.slice(-6)==='/maths'){var base=p.slice(0,-6);var id=SLUG_TO_ID[base]||base;return SLUGS[id]?'maths:'+id:'library';}
+  if(SLUG_TO_ID[p])return SLUG_TO_ID[p];
+  if(REMOVED_PAGES.indexOf(p)>-1)return 'library';
+  return p;
 }
 var page=pageFromLocation(), report=[], recent=[], summaries={};
 var EXAMPLES={
@@ -146,8 +127,6 @@ var EXAMPLES={
  bill:function(){S.bill.units=350;S.bill.kw=6;},
  pf:function(){S.pf.kw=100;S.pf.pf1=0.8;},
  xfmr:function(){S.xfmr.kw=80;},
- desco:function(){S.desco.sqft=1200;S.desco.flats=12;S.desco.floors=8;S.desco.lift='yes';},
- layout:function(){S.layout.light=4;S.layout.socket=4;S.layout.ac=2;S.layout.heavy=1;S.layout.kw=6;},
  basic:function(){S.basic.type='hp';S.basic.a=5;S.basic.b=0.85;}
 };
 
@@ -205,26 +184,27 @@ function stepsBox(title,body){
   return '<details class="steps"><summary>'+ic('info')+title+'</summary><div class="body">'+body+'</div></details>';}
 function noticeBox(){
   if(S.settings.notice!=='yes')return '';
-  return '<div class="notice">'+ic('warn')+'<div>প্রাথমিক নকশা সহায়ক হিসাব। যেখানে “যাচাই বাকি” লেখা, সেই মান অফিসিয়াল সূত্রে মেলানো হয়নি — চূড়ান্ত অনুমোদন লাইসেন্সপ্রাপ্ত প্রকৌশলীর।</div></div>';}
+  return '<div class="notice">'+ic('warn')+'<div>প্রাথমিক নকশা সহায়ক হিসাব। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান চূড়ান্ত ধরে নেবেন না — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</div></div>';}
 var TRUST={
  load:'সূত্র: BNBC Table 8.1.16 · যাচাই ১৪ ডিসেম্বর ২০২৬',
  cable:'সূত্র: BNBC voltage drop সীমা 2.5% · যাচাই ১৪ ডিসেম্বর ২০২৬',
  protection:'সূত্র: IEC 60898-1 (MCB curve) · যাচাই ১৪ ডিসেম্বর ২০২৬',
- earthing:'সূত্র: rod resistance সূত্র · মাটির মান যাচাই বাকি',
+ earthing:'সূত্র: rod resistance সূত্র · মাটির মান জায়গায় মেপে যাচাই করে নিবেন',
  bill:'সূত্র: BERC আদেশ জুন ২০২৬ · যাচাই ১৫ ডিসেম্বর ২০২৬',
- pf:'সূত্র: Qc = kW(tanθ₁−tanθ₂) · surcharge নিয়ম যাচাই বাকি',
+ pf:'সূত্র: Qc = kW(tanθ₁−tanθ₂) · Electricity Rules 2020: PF 0.95–1.00',
  xfmr:'সূত্র: BNBC substation নির্দেশনা · যাচাই ১৪ ডিসেম্বর ২০২৬',
- desco:'সূত্র: DESCO নীতিমালা · যাচাই বাকি',
- layout:'সূত্র: প্রচলিত উচ্চতা (cm) · clause যাচাই বাকি',
  basic:'সূত্র: Ohm ও power-এর মৌলিক সূত্র'};
 function head(title,sub,pg,opts){
   opts=opts||{};
   if(TRUST[pg])sub=(sub?sub+' ':'')+'<span class="trustline">'+TRUST[pg]+'</span>';
   return '<div class="phead">'+(opts.back?'<button class="btn backbtn" data-go="library" aria-label="ফিরে যান">'+ic('back')+'</button>':'')+
-  '<div class="tt"><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div>'+
-  '<div class="acts">'+(EXAMPLES[pg]?'<button class="btn" data-act="example" data-pg="'+pg+'">'+ic('play')+'উদাহরণ বসান</button>':'')+
-  (TOOLS[pg]?'<button class="btn primary bigcalc" data-act="calcnow" data-pg="'+pg+'">হিসাব করুন</button>':'')+
-  '<button class="btn clear" data-act="clear" data-pg="'+pg+'">'+ic('eraser')+'রিসেট (মুছুন)</button></div></div>';}
+  '<div class="tt"><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div></div>';}
+function actionBar(pg){
+  if(!TOOLS[pg])return '';
+  return '<div class="acts calcacts">'+(EXAMPLES[pg]?'<button class="btn" data-act="example" data-pg="'+pg+'">'+ic('play')+'উদাহরণ বসান</button>':'')+
+  '<button class="btn primary bigcalc" data-act="calcnow" data-pg="'+pg+'">হিসাব করুন</button>'+
+  '<button class="btn clear" data-act="clear" data-pg="'+pg+'">'+ic('eraser')+'রিসেট (মুছুন)</button></div>';
+}
 function legend(){
   return '<div class="legend"><span><span class="sw" style="background:var(--select-bg)"></span>Select করুন</span>'+
   '<span><span class="sw" style="background:var(--input-bg)"></span>নিজে লিখুন</span>'+
@@ -257,7 +237,6 @@ function renderNav(){
         return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></span></span>'+
     '</nav>';
   h+='<div class="topsearch">'+ic('search')+'<input type="text" id="navq" placeholder="Calculator খুঁজুন…" aria-label="Calculator খুঁজুন"><kbd>Ctrl K</kbd></div>';
-  h+='<a class="contact" href="mailto:wkazisan@gmail.com?subject=WattWise%20যোগাযোগ">✉️ যোগাযোগ</a>';
   var _dark=isDarkNow();
   h+='<button class="themebtn" data-act="themetoggle" aria-label="'+(_dark?'হালকা (Light) theme চালু করুন':'গাঢ় (Dark) theme চালু করুন')+'" title="'+(_dark?'Light theme':'Dark theme')+'">'+ic(_dark?'sun':'moon')+'</button></div>';
   $('#sidebar').innerHTML=h;
@@ -266,7 +245,7 @@ function renderNav(){
     S.home.q=nq.value;if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'',pathFor('home'));}catch(e){}}
     render();var e2=document.getElementById('navq');if(e2){e2.focus();e2.value=S.home.q;
       try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(e){}}});
-  var tabs=[['home','হোম','home'],['library','হিসাব (৩৯)','grid'],['bill','বিদ্যুৎ বিল','receipt']];
+  var tabs=[['home','হোম','home'],['library','হিসাব ('+TOOL_ORDER.length+')','grid'],['bill','বিদ্যুৎ বিল','receipt']];
   $('#bottomnav').innerHTML=tabs.map(function(m){
     var on=page===m[0]||(m[0]==='library'&&TOOLS[page]&&page!=='bill');
     return '<button class="'+(on?'on':'')+'" data-go="'+m[0]+'">'+ic(m[2])+m[1]+'</button>';
@@ -303,7 +282,7 @@ function go(p){
   render();window.scrollTo(0,0);
 }
 function seedHistory(){
-  if(!PAGES[page])page='home';
+  if(!PAGES[page]&&page.indexOf('maths:')!==0&&['about-me','privacy-policy','use-policy'].indexOf(page)<0)page='home';
   try{
     if(page==='home')history.replaceState({ww:'home'},'',pathFor('home'));
     else{
@@ -409,8 +388,8 @@ function pgHome(){
   var found=TOOL_ORDER.filter(function(k){return !q||(TOOLS[k].n+' '+TOOLS[k].d+' '+catOf(k)).toLowerCase().indexOf(q)>-1;});
   var h='<section class="hero"><div class="eyebrow">BANGLADESH ELECTRICAL ENGINEERING SUITE · BNBC · DESCO/DPDC · BERC জুন ২০২৬</div>'+
     '<h1>ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে</h1>'+
-    '<p>'+TOOL_ORDER.length+'টা calculator, 258+ calculation — electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source।</p>'+
-    '<a class="btn primary herocta" href="/bill" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</a></section>';
+    '<p>'+TOOL_ORDER.length+'টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.27।</p>'+
+    '<a class="btn primary herocta" href="/electricity-bill-calculator" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</a></section>';
   h+='<div class="searchbar bigsearch">'+ic('search')+'<input type="text" id="hq" placeholder="যেকোনো calculator খুঁজুন… যেমন: Load, Cable, MCB, Earthing, Bill, Motor, Solar" value="'+esc(S.home.q)+'" aria-label="Calculator খুঁজুন"></div>';
   h+='<div class="chips catchips" role="group" aria-label="বিভাগ">'+
     '<button class="chip'+(S.home.cat==='সব'?' on':'')+'" data-homecat="সব">সব ('+TOOL_ORDER.length+')</button>'+
@@ -431,10 +410,10 @@ function pgHome(){
         (i<a.length-1?'<span class="arr">'+ic('arrow')+'</span>':'');}).join('')+'</div></div>';
     if(recent.length)h+='<h2 class="sect">সম্প্রতি ব্যবহৃত</h2><div class="toolgrid">'+recent.map(toolCard).join('')+'</div>';
     h+='<h2 class="sect">পুরো পরিকল্পনা</h2><div class="statstrip">'+
-      '<div class="s"><div class="n">'+TOOL_ORDER.length+'</div><div class="l">module — Phase 1, 2, 3 সব চলছে</div></div>'+
-      '<div class="s"><div class="n">258</div><div class="l">calculation-এর তালিকা</div></div>'+
+      '<div class="s"><div class="n">'+TOOL_ORDER.length+'</div><div class="l">calculator — সব চলছে</div></div>'+
+      '<div class="s"><div class="n">90%</div><div class="l">net metering export credit (10% maintenance charge বাদ)</div></div>'+
       '<div class="s"><div class="n">2.5%</div><div class="l">BNBC voltage drop-এর সীমা</div></div></div>'+
-      '<div style="margin-top:14px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব '+TOOL_ORDER.length+' module দেখুন</a></div>';
+      '<div style="margin-top:14px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব '+TOOL_ORDER.length+' calculator দেখুন</a></div>';
     h+='<h2 class="sect">সাধারণ প্রশ্ন</h2><div class="card">'+FAQ_HOME.map(function(q){
       return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('')+'</div>';
   }
@@ -449,26 +428,14 @@ function modCard(m){
 }
 function pgLibrary(){
   var st=S.library,q=st.q.trim().toLowerCase();
-  var list=MODULES.filter(function(m){
-    if(st.phase==='এখনই চলছে'&&!m[6])return false;
-    if(['MVP','Phase 2','Phase 3'].indexOf(st.phase)>-1&&m[2]!==st.phase)return false;
-    return !q||(m[1]+' '+m[3]+' '+m[4]+' '+m[5]).toLowerCase().indexOf(q)>-1;});
-  var h=head('Calculator Library',TOOL_ORDER.length+'টি module — যেগুলো চলছে সেগুলোতে চাপ দিলেই calculator খুলবে, বাকিগুলোতে কী থাকবে তা দেখাবে।','library');
-  h+='<div class="searchbar">'+ic('search')+'<input type="text" id="lq" placeholder="Module খুঁজুন…" value="'+esc(st.q)+'" aria-label="Module খুঁজুন"></div>';
-  h+='<div class="chips">'+['সব','এখনই চলছে','MVP','Phase 2','Phase 3'].map(function(c){
-    return '<button class="chip'+(st.phase===c?' on':'')+'" data-phase="'+c+'">'+c+'</button>';}).join('')+
-    '<span style="align-self:center;color:var(--muted);font-size:14px">'+list.length+'টি module</span></div>';
-  if(st.open){
-    var m=MODULES.filter(function(x){return x[0]===st.open;})[0];
-    if(m)h+='<div class="moddetail"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1">'+
-      '<h2 style="font-size:19px">'+m[0]+'. '+esc(m[1])+'</h2><p style="color:var(--muted);font-size:14.5px;margin-top:3px">'+esc(m[3])+'</p></div>'+
-      '<span class="pill '+(m[2]==='Phase 2'?'p2':'p3')+'">'+m[2]+'</span>'+
-      '<button class="iconbtn" data-act="closemod" aria-label="বন্ধ করুন" style="height:38px">'+ic('x')+'</button></div>'+
-      '<dl class="kv"><dt>Input</dt><dd>'+esc(m[4])+'</dd><dt>Output</dt><dd>'+esc(m[5])+'</dd>'+
-      '<dt>অবস্থা</dt><dd>'+m[2]+'-এ বানানো হবে — পেজের গঠন বাকি calculator-এর মতোই: বামে input, ডানে live ফল, উপরে মুছুন বোতাম।</dd></dl></div>';
-  }
-  h+=list.length?'<div class="toolgrid">'+list.map(modCard).join('')+'</div>'
-    :'<div class="card"><p style="color:var(--muted)">এই filter-এ কোনো module নেই। <b>মুছুন</b> চাপলে সব ফিরে আসবে।</p></div>';
+  var list=TOOL_ORDER.filter(function(k){return !q||(TOOLS[k].n+' '+TOOLS[k].d+' '+catOf(k)).toLowerCase().indexOf(q)>-1;});
+  var h=head('Calculator Library',TOOL_ORDER.length+'টি calculator — Home-এর সঙ্গে একই নাম, একই ক্রম।','library');
+  h+='<div class="searchbar">'+ic('search')+'<input type="text" id="lq" placeholder="Calculator খুঁজুন…" value="'+esc(st.q)+'" aria-label="Calculator খুঁজুন"></div>';
+  h+='<div class="chips">'+['সব'].concat(CATS).map(function(c){
+    return '<button class="chip'+((st.phase===c||(c==='সব'&&!st.phase))?' on':'')+'" data-phase="'+c+'">'+c+(c==='সব'?' ('+TOOL_ORDER.length+')':' ('+catCount(c)+')')+'</button>';}).join('')+'</div>';
+  var shown=list.filter(function(k){return !st.phase||st.phase==='সব'||catOf(k)===st.phase;});
+  h+=shown.length?'<div class="toolgrid">'+shown.map(toolCard).join('')+'</div>'
+    :'<div class="card"><p style="color:var(--muted)">কিছু পাওয়া যায়নি।</p></div>';
   return h;
 }
 
@@ -500,7 +467,7 @@ function pgLoad(){
   '</div><div class="frow">'+
     field('Demand factor','0–1',num('demand',st.demand,'0.8','0.05'))+
     field('Power factor','',num('pf',st.pf,'0.9','0.01'))+
-  '</div><p style="font-size:13.5px;color:var(--muted)">তার যত লম্বা, voltage তত বেশি কমে — DB বক্স থেকে load পর্যন্ত মিটারে লিখুন।</p></div>'+
+  '</div><p style="font-size:13.5px;color:var(--muted)">Demand factor = একসঙ্গে চলা load ÷ মোট connected load (যেমন 5,000 W-এর মধ্যে 4,000 W একসঙ্গে চললে 0.8)। Diversity factor = 1 ÷ demand factor। তার যত লম্বা, voltage তত বেশি কমে।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function calcLoad(){
@@ -535,9 +502,12 @@ function calcLoad(){
     stat('তার (তামা)',size+' <small>mm²</small>',1)+
     stat((inA<=63?'MCB':'MCCB')+' suggestion',inA+' <small>A</small>',1)+
     (vd?stat('Voltage drop',f(vd.v)+' <small>V · '+f(vd.pct)+'%</small>')+stat('এই তারে সর্বোচ্চ',f(vd.max,1)+' <small>মিটার</small>')
-       :stat('Voltage drop','<small>তারের দৈর্ঘ্য (মিটার) লিখুন</small>')+stat('তারের ক্ষমতা (Iz)',iz+' <small>A</small>'))+
+       :stat('এই তারে সর্বোচ্চ',f(vdCalc(ib,1,size,phase,'cu').max,1)+' <small>মিটার (2.5% drop-এ)</small>')+stat('তারের ক্ষমতা (Iz)',iz+' <small>A</small>'))+
     stat('Earth wire',earthWire(size)+' <small>mm²</small>')+
-    stat('DB way (আনুমানিক)',ways+' <small>way</small>')+'</div>';
+    stat('DB way (আনুমানিক)',ways+' <small>way</small>')+
+    stat('Diversity factor',f(1/df)+' <small>· load factor আলাদা হিসাব Basic Tools-এ</small>')+
+    stat('Protection', (inA<=63?'MCB':'MCCB')+' <small>'+inA+' A · curve Protection Device-এ</small>')+
+    (inA>63?stat('Busbar ভাবুন','MCCB range <small>Busbar calculator-এ size দেখুন</small>',1):'')+'</div>';
   if(vd)h+=gauge(vd.pct);
   h+='<div class="checks">'+
     check(ib<=inA&&inA<=iz?'ok':'bad','Ib ≤ In ≤ Iz — '+f(ib)+' ≤ '+inA+' ≤ '+iz+' A','Load-এর current ≤ breaker ≤ তারের ক্ষমতা')+
@@ -556,7 +526,7 @@ function calcLoad(){
     '<span class="mono">Demand = Connected × '+df+' = '+fi(total)+' × '+df+' = '+fi(demandW)+' W</span>'+
     '<span class="mono">I = '+(phase===3?'P / (√3 × 400 × PF)':'P / (230 × PF)')+' = '+f(ib)+' A</span>'+
     '<span class="mono">Breaker: Ib-এর ঠিক উপরের standard মান = '+inA+' A · তার: ampacity, BNBC ন্যূনতম size আর 2.5% drop — তিনটার মধ্যে বড়টা = '+size+' mm²</span>'+
-    'যন্ত্রের গড় watt BNBC Table 8.1.16 ও DESCO নীতিমালা থেকে; যেখানে “যাচাই বাকি” সেখানে গড় মান ধরা। ফ্যান/inductive load-এ BNBC-র 1.65 factor প্রযোজ্য হতে পারে। তারের ampacity table যাচাই বাকি।')+noticeBox();
+    'যন্ত্রের গড় watt BNBC Table 8.1.16 ও DESCO নীতিমালা থেকে; গড় মান লেখা থাকলে nameplate দেখে যাচাই করে নিবেন। ফ্যান/inductive load-এ BNBC-র 1.65 factor প্রযোজ্য হতে পারে। Ampacity IEC 60364-5-52 ভিত্তিক রক্ষণশীল মান।')+noticeBox();
 }
 
 /* ================= Cable & VD ================= */
@@ -572,7 +542,7 @@ function pgCable(){
   field('Phase','',sel('phase',st.phase,[['1','1-phase (230 V)'],['3','3-phase (400 V)']]))+'</div>'+
   '<div class="frow">'+field('Power factor','',num('pf',st.pf,'0.9','0.01'))+
   field('তারের ধাতু','',sel('mat',st.mat,[['cu','তামা (Cu)'],['al','অ্যালুমিনিয়াম (Al)']]))+'</div>'+
-  field('তারের size','mm²',sel('size',st.size,cableOpts('Auto — হিসাব করে বাছাই করবে')))+
+  field('তারের size','mm²',sel('size',st.size,cableOpts('Auto — হিসাব করে বাছাই করবে')))+field('Derating (grouping/তাপমাত্রা)','%',num('derate',st.derate,'100'))+
   '<p style="font-size:13.5px;color:var(--muted)">BNBC অনুযায়ী voltage drop সর্বোচ্চ 2.5% — তার বেশি হলে মোটা তার লাগবে।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
@@ -583,7 +553,7 @@ function calcCable(){
   var phase=+st.phase,ib=current(n(st.power),phase,pf),inA=pickBreaker(ib);
   var len=has(st.length)?n(st.length):NaN;
   var auto=pickCable(ib,inA,len,phase,st.mat);
-  var size=st.size==='auto'?auto:+st.size, iz=ampOf(size,st.mat);
+  var size=st.size==='auto'?auto:+st.size, der=(has(st.derate)?n(st.derate):100)/100, iz=Math.round(ampOf(size,st.mat)*der);
   var vd=isFinite(len)&&len>0?vdCalc(ib,len,size,phase,st.mat):null;
   var okAmp=iz>=inA, okVd=!vd||vd.pct<=VD_LIMIT;
   var h='<div class="rlabel">'+(st.size==='auto'?'হিসাব করে বাছাই করা তার':'আপনার select করা তার')+'</div>'+
@@ -594,7 +564,7 @@ function calcCable(){
     stat('তারের ক্ষমতা (Iz)',iz+' <small>A</small>')+
     stat('Earth wire',earthWire(size)+' <small>mm²</small>')+
     (vd?stat('Voltage drop',f(vd.v)+' <small>V</small>',1)+stat('এই তারে সর্বোচ্চ',f(vd.max,1)+' <small>মিটার</small>',1)
-       :stat('Voltage drop','<small>দৈর্ঘ্য মিটারে লিখুন</small>')+stat('BNBC সীমা','2.5 <small>%</small>'))+'</div>';
+       :stat('এই তারে সর্বোচ্চ',f(vdCalc(ib,1,size,phase,st.mat).max,1)+' <small>মিটার (2.5% drop-এ)</small>',1)+stat('BNBC সীমা','2.5 <small>%</small>'))+'</div>';
   if(vd)h+=gauge(vd.pct);
   h+='<div class="checks">'+
     check(okAmp?'ok':'bad','Ampacity — তার '+iz+' A, breaker '+inA+' A',okAmp?'Ib ≤ In ≤ Iz ঠিক আছে':'তার breaker-এর চেয়ে দুর্বল — অন্তত '+auto+' mm² নিন')+
@@ -610,7 +580,7 @@ function calcCable(){
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র ও ধাপ',
     '<span class="mono">I = '+(phase===3?'P / (√3 × 400 × PF)':'P / (230 × PF)')+' = '+f(ib)+' A</span>'+
     '<span class="mono">VD = '+(phase===3?'√3':'2')+' × I × L × ρ / A'+(vd?' = '+f(vd.v)+' V':'')+'</span>'+
-    'Size বাছাইয়ের নিয়ম: ampacity check → BNBC ন্যূনতম size (10A → 2.5, 15A → 4, 20A → 6 mm²) → 2.5% drop check; তিনটার মধ্যে বড়টাই final। Ampacity table যাচাই বাকি।')+noticeBox();
+    'Size বাছাইয়ের নিয়ম: ampacity check → BNBC ন্যূনতম size (10A → 2.5, 15A → 4, 20A → 6 mm²) → 2.5% drop check; তিনটার মধ্যে বড়টাই final। Ampacity IEC 60364-5-52 ভিত্তিক; derating বসালে Iz কমে ধরা হয়।')+noticeBox();
 }
 
 /* ================= Protection ================= */
@@ -626,13 +596,17 @@ var LOAD_TYPES={
 function pgProtection(){
   var st=S.protection;
   var opts=[['','— load-এর ধরন select করুন —']].concat(Object.keys(LOAD_TYPES).map(function(k){return [k,LOAD_TYPES[k][0]];}));
-  return head('MCB / MCCB / RCBO','ধরন select করলেই B/C/D curve নিজে সাজেস্ট হবে।','protection',{back:1})+
+  return head('Protection Device','MCB, MCCB, RCBO, RCCB, overload relay, SPD, fuse — BD-তে পাওয়া size, curve/category, phase অনুযায়ী।','protection',{back:1})+
   legend()+'<div class="workspace"><div class="card"><h2>Load-এর তথ্য</h2><p class="hint">নিয়ম একটাই: Ib ≤ In ≤ Iz — load ≤ breaker ≤ তার।</p>'+
   field('Load-এর ধরন','',sel('type',st.type,opts))+
   field('Load','Watt',num('power',st.power,'যেমন 3600'))+
   '<div class="frow">'+field('Phase','',sel('phase',st.phase,[['1','1-phase (230 V)'],['3','3-phase (400 V)']]))+
   field('Power factor','',num('pf',st.pf,'0.9','0.01'))+'</div>'+
-  field('বসানো তার','mm²',sel('cable',st.cable,cableOpts('Auto — হিসাবের তার ধরবে')))+'</div>'+
+  field('Device','',sel('device',st.device,[['auto','Auto — load অনুযায়ী'],['mcb','MCB'],['mccb','MCCB'],['rcbo','RCBO'],['rccb','RCCB'],['overload','Overload relay (motor)'],['spd','SPD (surge)'],['fuse','Fuse']]))+
+  '<div class="frow">'+field('Fault level (থাকলে)','kA',num('fault',st.fault,'যেমন 10'))+
+  field('Earth leakage','mA',sel('rcd',st.rcd,[['30','30 mA — মানুষের সুরক্ষা'],['100','100 mA'],['300','300 mA — fire protection']]))+'</div>'+
+  field('বসানো তার','mm²',sel('cable',st.cable,cableOpts('Auto — হিসাবের তার ধরবে')))+
+  '<p style="font-size:13.5px;color:var(--muted)">শুধু বাংলাদেশে পাওয়া size-ই সাজেস্ট করা হয়; হিসাবের size বাজারে না থাকলে পরের পাওয়া size দেওয়া হয়।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function calcProtection(){
@@ -642,27 +616,33 @@ function calcProtection(){
   var phase=+st.phase,ib=current(n(st.power),phase,pf),inA=pickBreaker(ib);
   var t=LOAD_TYPES[st.type]||['সাধারণ load','C','ধরন select করলে curve আরও নির্ভুল হবে'];
   var size=st.cable==='auto'?pickCable(ib,inA,NaN,phase,'cu'):+st.cable, iz=ampOf(size,'cu');
-  var dev=st.type==='bath'?'RCBO':(inA<=63?'MCB':'MCCB');
-  var pole=phase===3?'TPN / 4-pole':'SPN / 2-pole';
+  var BD={mcb:[6,10,16,20,25,32,40,50,63],mccb:[16,25,32,40,50,63,80,100,125,160,200,250,320,400,500,630,800,1000,1250,1600],rcbo:[6,10,16,20,25,32,40,50,63],rccb:[25,40,63,80,100],fuse:[16,32,63,100]};
+  var devKey=st.device&&st.device!=='auto'?st.device:(st.type==='bath'?'rcbo':(inA<=63?'mcb':'mccb'));
+  var dev={mcb:'MCB',mccb:'MCCB',rcbo:'RCBO',rccb:'RCCB',overload:'Overload relay',spd:'SPD Type 2',fuse:'Fuse'}[devKey];
+  if(BD[devKey]){var nxt=BD[devKey].filter(function(x){return x>=ib;})[0];if(nxt)inA=nxt;}
+  var pole=phase===3?'TPN / 4-pole (3-phase-এ পাওয়া যায়)':'SPN / 2-pole (1-phase-এ পাওয়া যায়)';
+  var faultKa=has(st.fault)?n(st.fault):NaN;
+  var bc=isFinite(faultKa)?([6,10,16,25,36,50,65,100].filter(function(x){return x>=faultKa;})[0]||100):null;
+  var catNote=devKey==='mccb'?'MCCB category: thermal-magnetic সাধারণ, electronic trip বড় frame-এ; breaking capacity fault level-এর উপরে নিন':devKey==='overload'?'Overload relay setting = motor FLC; range FLC অনুযায়ী বাছুন (MCB-র 2 step পরের নিয়ম যাচাই হয়নি, তাই বসানো হয়নি)':devKey==='spd'?'SPD Type 2, Uc 385 V, In 20 kA / Imax 40 kA শ্রেণি BD-তে পাওয়া যায়; LPS-এর সঙ্গে coordination যাচাই করে নিবেন':devKey==='rccb'||devKey==='rcbo'?'Type AC সাধারণ, Type A কিছু model-এ পাওয়া যায়; 30 mA মানুষের সুরক্ষা (IEC), BNBC clause নয়':'Curve B 3–5×, C 5–10×, D 10–20× In (IEC 60898); BD বাজারে C curve সবচেয়ে বেশি, B/D কিনতে গিয়ে যাচাই করে নিবেন';
   var ok=ib<=inA&&inA<=iz;
   var h='<div class="rlabel">Suggestion</div><div class="big"><span class="amber">'+dev+' '+inA+' A</span> · '+t[1]+' curve</div>'+
     '<div class="bigsmall">'+pole+(st.type==='bath'?' · 30 mA':'')+' — '+t[2]+'</div>';
   h+='<div class="statgrid">'+stat('Current (Ib)',f(ib)+' <small>A</small>')+
     stat('Breaker (In)',inA+' <small>A</small>',1)+
     stat('তার',size+' <small>mm² · '+iz+' A</small>')+
-    stat('Earth leakage',st.type==='bath'?'30 <small>mA RCBO</small>':'30 <small>mA RCCB পরামর্শ</small>')+
+    stat('Earth leakage',(st.rcd||30)+' <small>mA</small>')+stat('Breaking capacity',bc?bc+' <small>kA বা বেশি</small>':'<small>fault level লিখুন</small>')+stat('Category / ধরন','<small>'+catNote+'</small>')+
     (st.type==='motor'||st.type==='ac'?stat('Starting current (প্রায়)',f(ib*(st.type==='motor'?6:5),1)+' <small>A</small>')+
       stat('Curve কেন',t[1]+' <small>curve</small>'):'')+'</div>';
   h+='<div class="checks">'+
     check(ok?'ok':'bad','Ib ≤ In ≤ Iz — '+f(ib)+' ≤ '+inA+' ≤ '+iz+' A',ok?'Breaker তারকে রক্ষা করবে':'তার দুর্বল — মোটা তার নিন, breaker বড় করবেন না')+
-    check('warn','Fault current / earth-loop যাচাই বাকি','Breaking capacity (kA) জায়গার fault level দেখে ঠিক করতে হবে')+'</div>';
+    check(bc?'ok':'warn',bc?'Breaking capacity '+bc+' kA ≥ fault '+faultKa+' kA':'Fault level লিখলে breaking capacity সাজেস্ট হবে','Earth-loop impedance জায়গায় মেপে যাচাই করে নিবেন')+'</div>';
   h+=racts('protection');
   $('#res').innerHTML=h;
-  summaries.protection={t:'Protection',lines:[t[0]+' '+fi(n(st.power))+' W, '+phase+'-phase, current '+f(ib)+' A',
+  summaries.protection={t:'Protection Device',lines:[t[0]+' '+fi(n(st.power))+' W, '+phase+'-phase, current '+f(ib)+' A',
     dev+' '+inA+' A, '+t[1]+' curve, '+pole+', তার '+size+' mm²']};
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র ও ধাপ',
     '<span class="mono">I = '+(phase===3?'P / (√3 × 400 × PF)':'P / (230 × PF)')+' = '+f(ib)+' A → পরের standard rating '+inA+' A</span>'+
-    'B curve 3–5 গুণে, C curve 5–10 গুণে, D curve 10–20 গুণে trip করে। Curve ও RCD মান যাচাই বাকি।')+noticeBox();
+    'B curve 3–5 গুণে, C curve 5–10 গুণে, D curve 10–20 গুণে trip করে (IEC 60898)। RCD 30 mA IEC সুপারিশ, BNBC বাধ্যতামূলক বলে দাবি করা হয়নি। BD size: MCB/RCBO 6–63 A, RCCB 25–100 A, MCCB 16–1600 A।')+noticeBox();
 }
 
 /* ================= Earthing ================= */
@@ -677,7 +657,9 @@ function pgEarthing(){
   '<div class="frow3">'+field('Rod-এর দৈর্ঘ্য','মিটার',num('length',st.length,'3','0.5'))+
   field('Rod কত মোটা','cm',num('dia',st.dia,'1.6','0.1'))+
   field('লক্ষ্য','Ω',num('target',st.target,'10'))+'</div>'+
-  '<p style="font-size:13.5px;color:var(--muted)">Rod-গুলোর মাঝে দূরত্ব অন্তত rod-এর দৈর্ঘ্যের সমান রাখুন। BNBC অনুযায়ী earth rod অন্তত 1.25 cm মোটা।</p></div>'+
+  '<div class="frow">'+field('Earthing-এর ধরন','',sel('method',st.method,[['rod','Rod earthing'],['pipe','Pipe earthing'],['plate','Plate earthing'],['chemical','Chemical earthing']]))+
+  field('Rod-এর ধরন','',sel('rodtype',st.rodtype,[['gi','GI rod'],['cubond','Copper-bonded rod'],['cu','Copper rod']]))+'</div>'+
+  '<p style="font-size:13.5px;color:var(--muted)">Rod-গুলোর মাঝে দূরত্ব অন্তত rod-এর দৈর্ঘ্যের সমান রাখুন। BNBC অনুযায়ী earth rod অন্তত 1.25 cm মোটা। Chemical earthing-এ compound শুকিয়ে গেলে resistance বাড়তে পারে — নিয়মিত মেপে যাচাই করে নিবেন। Plate/pipe-এ একই সূত্র প্রাথমিক ধারণা মাত্র।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function rodR(rho,L,dCm){var d=dCm/100;return rho/(2*Math.PI*L)*(Math.log(8*L/d)-1);}
@@ -707,7 +689,7 @@ function calcEarthing(){
     'Earth resistance প্রায় '+f(r)+' Ω (লক্ষ্য '+target+' Ω)']};
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র ও ধাপ',
     '<span class="mono">একটা rod: R = ρ/(2πL) × (ln(8L/d) − 1) = '+f(one)+' Ω</span>'+
-    'একসঙ্গে অনেক rod-এ পারস্পরিক প্রভাবের জন্য কার্যকারিতা কম ধরা হয়েছে। মাটির resistivity গড় মান — যাচাই বাকি; জায়গায় মেপে নেওয়াই নিয়ম।')+noticeBox();
+    'একসঙ্গে অনেক rod-এ পারস্পরিক প্রভাবের জন্য কার্যকারিতা কম ধরা হয়েছে। মাটির resistivity গড় মান — জায়গায় মেপে যাচাই করে নিবেন। সাধারণ earthing লক্ষ্য প্রায় 1 Ω (বিদ্যুৎ বিধিমালা 2020), LPS earth BNBC অনুযায়ী ≤10/≤2 Ω।')+noticeBox();
 }
 
 /* ================= Bill ================= */
@@ -735,7 +717,11 @@ function pgBill(){
   field('Sanctioned load','kW',num('kw',st.kw,'যেমন 6'))+'</div>'+
   '<div class="frow">'+field('Meter','',sel('meter',st.meter,[['1p','1-phase — ভাড়া ৳40'],['3p','3-phase — ভাড়া ৳250'],['own','নিজের কেনা — ভাড়া নেই']]))+
   field('মিটারের ধরন','',sel('prepaid',st.prepaid,[['no','পোস্টপেইড'],['yes','প্রিপেইড — 0.5% ছাড়']]))+'</div>'+
-  field('দেরিতে বিল দেওয়া (late fee)','',sel('late',st.late,[['no','সময়মতো — late fee নেই'],['yes','দেরি হয়েছে — এককালীন 5% late fee']]))+'</div>'+
+  field('দেরিতে বিল দেওয়া (late fee)','',sel('late',st.late,[['no','সময়মতো — late fee নেই'],['yes','দেরি হয়েছে — এককালীন 5% late fee']]))+
+  '<div class="frow">'+field('Prepaid recharge (থাকলে)','টাকা',num('recharge',st.recharge,'যেমন 1000'))+
+  field('মাসের প্রথম recharge?','',sel('first',st.first,[['yes','হ্যাঁ — demand + meter rent কাটবে'],['no','না — এই মাসে কাটা হয়ে গেছে']]))+'</div>'+
+  field('বাদ পড়া মাস','মাস',num('missed',st.missed,'0'))+
+  '<p style="font-size:13.5px;color:var(--muted)">Meter rent সব সংস্থায় যাচাই করা মান 1-phase ৳40, 3-phase ৳250, নিজের meter ০। BREB ৳80 শোনা গেলেও প্রমাণ মেলেনি — receipt দেখে যাচাই করে নিবেন।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function calcBill(){
@@ -774,8 +760,17 @@ function calcBill(){
     (lateFee?stat('Late fee 5% (এককালীন)','৳'+f(lateFee),1):'')+'</div>';
   if(type==='lta'&&u>50&&u<=75)h+='<div class="checks">'+check('warn','50 unit পেরোলেই lifeline শেষ','51 unit থেকে প্রথম ধাপ ৳5.26/unit')+'</div>';
   if(type==='lta'&&u>400)h+='<div class="checks">'+check('warn','400 unit পেরোলেই slab-এর দাম প্রায় দেড় গুণ','401–600 unit-এ ৳15.01/unit — AC-র ব্যবহারই এখানে সবচেয়ে বড়')+'</div>';
-  h+=racts('bill','<button class="btn" data-act="copybill">'+ic('copy')+'সারাংশ কপি</button>'+
-    '<a class="btn" href="mailto:wkazisan@gmail.com?subject=WattWise%20Bill%20Report">✉️ ভুল জানান</a>');
+  if(st.prepaid==='yes'&&has(st.recharge)&&n(st.recharge)>0){
+    var rec=n(st.recharge),months=(st.first==='yes'?1:0)+Math.max(0,Math.round(n(st.missed)||0));
+    var deduct=(demand+rent)*months;
+    var toMeter=(rec/1.05-deduct)*1.005;
+    h+='<div class="secttl">Prepaid recharge-এ কত টাকা meter-এ যাবে</div><div class="statgrid" style="margin-top:0">'+
+      stat('Recharge','৳'+f(rec))+stat('VAT 5% বাদে','৳'+f(rec/1.05))+
+      stat('Demand + meter rent ('+months+' মাস)','− ৳'+f(deduct))+
+      stat('0.5% rebateসহ meter-এ','৳'+f(toMeter),1)+'</div>'+
+      '<div class="checks">'+check('warn','মাসের প্রথম recharge-এই demand charge + meter rent একসঙ্গে কাটে','একই মাসে দ্বিতীয় recharge-এ আবার কাটে না; বাদ পড়া মাসেরটা পরের recharge-এ একসঙ্গে কাটে')+'</div>';
+  }
+  h+=racts('bill','<button class="btn" data-act="copybill">'+ic('copy')+'সারাংশ কপি</button>');
   $('#res').innerHTML=h;
   summaries.bill={t:'বিদ্যুৎ বিল',lines:[prov+', '+cat.n+', '+fi(u)+' unit'+(kw?', sanctioned '+kw+' kW':''),
     'Energy ৳'+f(energy)+' + demand ৳'+f(demand)+' + rent ৳'+fi(rent)+(rebate?' − ছাড় ৳'+f(rebate):'')+' + VAT ৳'+f(vat)+(lateFee?' + late fee ৳'+f(lateFee):'')+' = ৳'+f(total)]};
@@ -792,7 +787,9 @@ function pgPf(){
   '<div class="frow">'+field('Load','kW',num('kw',st.kw,'যেমন 100'))+
   field('এখনকার PF','',num('pf1',st.pf1,'যেমন 0.8','0.01'))+'</div>'+
   '<div class="frow">'+field('লক্ষ্য PF','',sel('target',st.target,[['0.95','0.95 — surcharge এড়াতে'],['0.98','0.98 — ভালো মান'],['0.99','0.99'],['1','1.00 — unity']]))+
-  field('একটা step','kVAr',sel('step',st.step,[['5','5 kVAr'],['10','10 kVAr'],['12.5','12.5 kVAr'],['25','25 kVAr']]))+'</div></div>'+
+  field('একটা step','kVAr',sel('step',st.step,[['5','5 kVAr'],['10','10 kVAr'],['12.5','12.5 kVAr'],['25','25 kVAr']]))+'</div>'+
+  '<div class="frow">'+field('Harmonics / VFD load আছে?','',sel('harmonics',st.harmonics,[['no','না'],['yes','হ্যাঁ — detuned reactor ভাবুন']]))+
+  field('মাসিক energy charge (থাকলে)','টাকা',num('monthly',st.monthly,'surcharge টাকায় দেখতে'))+'</div></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function calcPf(){
@@ -812,7 +809,12 @@ function calcPf(){
     stat('Current আগে',f(i1,1)+' <small>A</small>')+
     stat('Current পরে',f(i2,1)+' <small>A · '+f((1-i2/i1)*100,1)+'% কম</small>')+
     stat('kVA আগে',f(kw/p1,1)+' <small>kVA</small>')+
-    stat('kVA পরে',f(kw/p2,1)+' <small>kVA</small>')+'</div>';
+    stat('kVA পরে',f(kw/p2,1)+' <small>kVA</small>')+
+    stat('Capacitor current',f(bank*1000/(Math.sqrt(3)*400),1)+' <small>A</small>')+
+    stat('Capacitor fuse / contactor',pickBreaker(bank*1000/(Math.sqrt(3)*400)*1.35)+' <small>A fuse শ্রেণি · contactor catalogue দেখুন</small>')+
+    stat('APFC step ক্রম',steps+' <small>step × '+st.step+' kVAr, relay auto</small>')+
+    (st.harmonics==='yes'?stat('Detuned reactor','7% <small>শ্রেণি ভাবুন — harmonics মেপে যাচাই করে নিবেন</small>',1):'')+
+    (sur&&has(st.monthly)?stat('Surcharge সাশ্রয়','৳'+f(n(st.monthly)*sur/100,0)+' <small>/মাস আনুমানিক</small>',1):'')+'</div>';
   h+='<div class="checks">'+(sur?check('bad','এখন surcharge প্রায় '+f(sur)+'%','PF 0.95-এর নিচে প্রতি 0.01-এ energy charge-এর 0.75%')
       :check('ok','PF 0.95 বা উপরে — surcharge নেই'))+
     check('warn','হালকা load-এ over-compensation যাচাই করুন','APFC relay দিয়ে step নিজে ওঠানামা করাই নিয়ম')+'</div>';
@@ -822,7 +824,7 @@ function calcPf(){
     'Capacitor '+f(qc,1)+' kVAr — bank '+f(bank,1)+' kVAr, '+steps+' step; current '+f(i1,1)+' A → '+f(i2,1)+' A']};
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র',
     '<span class="mono">Qc = kW × (tanθ₁ − tanθ₂) = '+kw+' × ('+f(Math.tan(Math.acos(p1)),3)+' − '+f(Math.tan(Math.acos(Math.min(p2,0.9999))),3)+') = '+f(qc,1)+' kVAr</span>'+
-    'Surcharge-এর নিয়ম BERC order থেকে যাচাই বাকি।')+noticeBox();
+    'আইনি ভিত্তি: বিদ্যুৎ বিধিমালা 2020 অনুযায়ী supply point-এ PF 0.95–1.00; Grid Code 0.90 lagging–0.95 leading। Surcharge PF 0.95-এর নিচে প্রতি 0.01-এ 0.75%। Discharge resistor ও APFC setting manufacturer manual দেখে যাচাই করে নিবেন।')+noticeBox();
 }
 
 /* ================= Transformer ================= */
@@ -833,7 +835,12 @@ function pgXfmr(){
   field('Demand load','kW',num('kw',st.kw,'যেমন 80'))+
   '<div class="frow3">'+field('Power factor','',num('pf',st.pf,'0.9','0.01'))+
   field('ভবিষ্যৎ margin','%',num('margin',st.margin,'25'))+
-  field('HT voltage','kV',sel('ht',st.ht,[['11','11 kV (MT)'],['33','33 kV (HT)']]))+'</div></div>'+
+  field('HT voltage','kV',sel('ht',st.ht,[['11','11 kV (MT)'],['33','33 kV (HT)']]))+'</div>'+
+  '<div class="frow3">'+field('Impedance %Z','%',num('z',st.z,'5','0.1'))+
+  field('Tap','%',num('tap',st.tap,'0','0.5'))+
+  field('Vector group','',sel('vector',st.vector,[['Dyn11','Dyn11'],['Dyn1','Dyn1'],['Yyn0','Yyn0'],['Dd0','Dd0']]))+'</div>'+
+  '<div class="frow">'+field('ধরন','',sel('type',st.type,[['oil','Oil-immersed'],['dry','Dry type']]))+
+  field('Cooling','',sel('cooling',st.cooling,[['ONAN','ONAN'],['ONAF','ONAF'],['AN','AN (dry)'],['AF','AF (dry)']]))+'</div></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function calcXfmr(){
@@ -852,7 +859,12 @@ function calcXfmr(){
     stat('HT current',f(iHT,1)+' <small>A</small>')+
     stat('LT current',fi(iLT)+' <small>A</small>')+
     stat('Loading',f(loading,1)+' <small>%</small>')+
-    stat('খালি ক্ষমতা',f(kva-kw/pf,1)+' <small>kVA</small>')+'</div>';
+    stat('খালি ক্ষমতা',f(kva-kw/pf,1)+' <small>kVA</small>')+
+    stat('LT fault current (আনুমানিক)',f(iLT/((n(st.z)||5)/100)/1000,1)+' <small>kA · %Z '+(st.z||5)+'</small>',1)+
+    stat('Tap-এ LT voltage',f(400*(1+(n(st.tap)||0)/100),0)+' <small>V</small>')+
+    stat('Vector / cooling',st.vector+' <small>· '+st.cooling+' · '+(st.type==='dry'?'dry':'oil')+'</small>')+
+    stat('Protection (Rules 2020)',kva<=250?'Drop-out fuse':kva<=500?'LBS':'ACB / VCB / SF6 / GIS')+
+    (iLT>630?stat('Busbar ভাবুন',fi(iLT)+' <small>A — Busbar calculator</small>',1):'')+'</div>';
   h+='<div class="gauge"><div class="gl"><span>Loading '+f(loading,1)+'%</span><span>BNBC load factor 80%</span></div>'+
     '<div class="track"><div class="fill'+(loading>80?' bad':'')+'" style="width:'+Math.min(100,loading)+'%"></div></div></div>';
   h+='<div class="checks">'+
@@ -865,143 +877,7 @@ function calcXfmr(){
     kva+' kVA ('+ht+' kV/400 V), loading '+f(loading,1)+'%, HT '+f(iHT,1)+' A, LT '+fi(iLT)+' A']};
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র',
     '<span class="mono">kVA = kW/PF × (1+margin) = '+f(need,1)+' → পরের standard '+kva+' kVA</span>'+
-    '<span class="mono">I = kVA × 1000 / (√3 × V)</span>Standard rating-এর তালিকা যাচাই বাকি।')+noticeBox();
-}
-
-/* ================= DESCO ================= */
-function pgDesco(){
-  var st=S.desco;
-  return head('DESCO Sanctioned Load','Flat-এর মাপ দিলে DESCO নীতিমালা অনুযায়ী ন্যূনতম sanctioned load।','desco',{back:1})+
-  legend()+'<div class="workspace"><div class="card"><h2>Flat ও ভবন</h2><p class="hint">একটা flat-এর জন্য শুধু sq ft দিলেই হবে; পুরো ভবন হলে flat, তলা আর lift-ও দিন।</p>'+
-  field('Flat-এর মাপ','sq ft',num('sqft',st.sqft,'যেমন 1200'))+
-  '<div class="frow3">'+field('Flat সংখ্যা','',num('flats',st.flats,'1'))+
-  field('তলা','',num('floors',st.floors,'যেমন 8'))+
-  field('Lift আছে?','',sel('lift',st.lift,[['no','না'],['yes','হ্যাঁ']]))+'</div></div>'+
-  '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
-}
-function calcDesco(){
-  var st=S.desco;summaries.desco=null;
-  if(!has(st.sqft)||n(st.sqft)<=0){$('#res').innerHTML=emptyResult('Flat-এর মাপ sq ft-এ লিখুন।');$('#extra').innerHTML=noticeBox();return;}
-  var sq=n(st.sqft),per=DESCO_TABLE.filter(function(t){return sq<=t[0];})[0][1];
-  var flats=Math.max(1,Math.round(n(st.flats)||1)),floors=n(st.floors);
-  var common=st.lift==='yes'?(floors>10?16:floors>=7?12:8):0;
-  var total=per*flats+common;
-  var cls=total<=80?'LT (400 V)':total<=5000?'MT (11 kV)':'HT (33 kV)';
-  var demandPerFlat=per*42; /* BERC LT-A demand ৳42/kW/month, জুন ২০২৬ */
-  var supply=per<=7.5?'1-phase 230V (≤7.5 kW)':per<=80?'3-phase LT 400V (8–80 kW)':'MT 11 kV (>80 kW)';
-  var h='<div class="rlabel">প্রতি flat-এ ন্যূনতম sanctioned load</div><div class="big"><span class="amber">'+per+' kW</span></div>'+
-    '<div class="bigsmall">'+fi(sq)+' sq ft · '+supply+' · বেশি চাইলে চাহিদা অনুযায়ী নেওয়া যায়</div>';
-  h+='<div class="statgrid">'+stat('প্রতি flat',per+' <small>kW</small>',1)+
-    stat('সরবরাহের ধরন',supply)+
-    stat('Demand charge / flat','৳'+fi(demandPerFlat)+'<small> /মাস · ৳42/kW</small>',1)+
-    stat('Demand VATসহ','৳'+f(demandPerFlat*1.05)+'<small> /মাস</small>')+
-    (flats>1||common?stat(flats+'টি flat মিলে',fi(per*flats)+' <small>kW</small>')+
-      stat('Common / lift load',common+' <small>kW</small>')+
-      stat('ভবনের মোট',fi(total)+' <small>kW</small>',1)+stat('সরবরাহ শ্রেণি',cls)+
-      stat('ভবনের demand charge','৳'+fi(total*42)+'<small> /মাস (LT-A হারে)</small>',1):'')+'</div>';
-  h+='<div class="secttl">সরবরাহের সীমা (supply threshold)</div><div class="statgrid" style="margin-top:0">'+
-    stat('1-phase 230V','≤ 7.5 <small>kW</small>')+stat('3-phase LT 400V','8–80 <small>kW</small>')+
-    stat('MT 11 kV','> 80 <small>kW</small>')+stat('নিজস্ব substation','> 50 <small>kW হলে (BNBC)</small>')+'</div>';
-  h+='<div class="secttl">DESCO-র ছক</div><div class="statgrid" style="margin-top:0">'+
-    DESCO_TABLE.map(function(t,i){
-      var lo=i===0?'700 পর্যন্ত':(DESCO_TABLE[i-1][0]+1)+'–'+(t[0]===Infinity?'এর বেশি':t[0]);
-      return stat(lo+' sq ft',t[1]+' <small>kW</small>',t[1]===per?1:0);}).join('')+'</div>';
-  if(total>50&&(flats>1||common))h+='<div class="checks">'+check('warn','ভবনের মোট 50 kW-এর বেশি — substation-এর জায়গা রাখতে হবে','BNBC 2020 Part 8')+'</div>';
-  h+=racts('desco');
-  $('#res').innerHTML=h;
-  summaries.desco={t:'DESCO Sanctioned Load',lines:[fi(sq)+' sq ft flat → ন্যূনতম '+per+' kW, '+supply+', demand charge ৳'+fi(demandPerFlat)+'/মাস (৳42/kW, BERC জুন ২০২৬)',
-    (flats>1||common)?flats+'টি flat + common '+common+' kW = মোট '+fi(total)+' kW, '+cls+', demand ৳'+fi(total*42)+'/মাস':supply]};
-  $('#extra').innerHTML=stepsBox('কেন এই ফল — নীতিমালা',
-    'DESCO লোড নির্ধারণ নীতিমালা ২০২১: flat-এর মাপ অনুযায়ী ন্যূনতম load; তলা অনুযায়ী lift/common load (6 তলা পর্যন্ত 8 kW, 7–10 তলা 12 kW, 10-এর বেশি 16 kW); socket load-এ diversity 0.20। সরবরাহ সীমা: 1-phase ≤7.5 kW, 3-phase LT 8–80 kW, MT 11 kV >80 kW। Demand charge BERC LT-A ৳42/kW/মাস (জুন ২০২৬) — sanctioned load বাড়লেই প্রতি kW-তে মাসে +৳42, ব্যবহার না বাড়লেও। অন্য বিতরণ কোম্পানির ছক আলাদা হতে পারে।')+noticeBox();
-}
-
-/* ================= বাসা Layout ও DB ================= */
-function wallSVG(){
-  var items=[['DB বক্স',165,86,'var(--navy)','#f5b301',44,58],['সুইচ',120,168,'var(--card)','var(--teal)',38,24],
-    ['সকেট',30,238,'var(--card)','var(--teal)',30,20],['রান্নাঘর',110,312,'var(--card)','var(--amber-ink)',38,22],
-    ['AC পয়েন্ট',200,398,'var(--card)','var(--teal)',34,22]];
-  var s='<svg class="wall" viewBox="0 0 470 352" role="img" aria-label="দেয়ালে সুইচ, সকেট, DB বক্স ও AC পয়েন্টের উচ্চতা cm-এ">';
-  s+='<rect x="34" y="18" width="428" height="300" rx="6" fill="var(--card2)" stroke="var(--line)"/>';
-  [0,100,200,300].forEach(function(c){var y=318-c;
-    s+='<line x1="34" y1="'+y+'" x2="462" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 5"/>'+
-       '<text x="30" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+c+'</text>';});
-  s+='<line x1="20" y1="318" x2="466" y2="318" stroke="var(--muted)" stroke-width="3"/>';
-  s+='<text x="30" y="340" text-anchor="end" font-size="12" fill="var(--muted)">cm</text>';
-  items.forEach(function(it){
-    var y=318-it[1];
-    s+='<line x1="'+it[2]+'" y1="'+y+'" x2="'+it[2]+'" y2="318" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 4"/>';
-    s+='<rect x="'+(it[2]-it[5]/2)+'" y="'+(y-it[6]/2)+'" width="'+it[5]+'" height="'+it[6]+'" rx="5" fill="'+it[3]+'" stroke="'+it[4]+'" stroke-width="2"/>';
-    s+='<circle cx="'+it[2]+'" cy="'+y+'" r="3" fill="'+it[4]+'"/>';
-    s+='<text x="'+it[2]+'" y="'+(y-it[6]/2-8)+'" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">'+it[0]+'</text>';
-    s+='<text x="'+(it[2]+7)+'" y="'+(318-6)+'" font-size="13.5" font-weight="700" fill="var(--amber-ink)">'+it[1]+' cm</text>';
-  });
-  return s+'</svg>';
-}
-function pgLayout(){
-  var st=S.layout,room=ROOMS[st.room];
-  return head('বাসা Layout ও DB বক্স','ঘর select করলে point-এর তালিকা আসবে; circuit দিলে DB কত way আর main breaker কত amp।','layout',{back:1})+
-  legend()+'<div class="workspace"><div style="display:flex;flex-direction:column;gap:16px">'+
-  '<div class="card"><h2>ঘর অনুযায়ী point</h2><p class="hint">উচ্চতা সব cm-এ, মেঝে থেকে।</p>'+
-  field('ঘর','',sel('room',st.room,Object.keys(ROOMS).map(function(k){return [k,ROOMS[k].n];})))+
-  '<div class="pts">'+room.pts.map(function(p){
-    return '<div class="pt"><div><b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'')+'</div>'+
-      (p[2]?'<span class="h">'+p[2]+' cm<small style="color:var(--muted);font-weight:500">'+f(p[2]/100)+' মিটার</small></span>':'')+'</div>';
-  }).join('')+'</div></div>'+
-  '<div class="card"><h2>DB বক্সের হিসাব</h2><p class="hint">কয়টা circuit হবে লিখুন — spare জায়গাসহ way বের হবে।</p>'+
-  '<div class="frow">'+field('লাইট / ফ্যান circuit','',num('light',st.light,'যেমন 4'))+
-  field('সকেট circuit','',num('socket',st.socket,'যেমন 4'))+'</div>'+
-  '<div class="frow">'+field('AC circuit','',num('ac',st.ac,'যেমন 2'))+
-  field('গিজার / ভারী load','',num('heavy',st.heavy,'যেমন 1'))+'</div>'+
-  '<div class="frow3">'+field('মোট load','kW',num('kw',st.kw,'যেমন 6'))+
-  field('Spare','%',num('spare',st.spare,'25'))+
-  field('Phase','',sel('phase',st.phase,[['auto','Auto'],['1','1-phase'],['3','3-phase']]))+'</div></div></div>'+
-  '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>'+
-  '<div class="card" style="margin-top:18px"><h2>দেয়ালে কোনটা কত উপরে</h2><p class="hint">মেঝে থেকে cm-এ — এই উচ্চতাগুলো প্রচলিত মান, অফিসিয়াল যাচাই বাকি।</p>'+
-  '<div class="workspace"><div>'+wallSVG()+'</div>'+
-  '<div class="pts">'+HEIGHTS.map(function(h){
-    return '<div class="pt"><div><b>'+h[0]+'</b><small>'+h[2]+'</small></div><span class="h">'+h[1]+' cm<small style="color:var(--muted);font-weight:500">'+f(h[1]/100)+' মিটার</small></span></div>';
-  }).join('')+'</div></div></div>';
-}
-function calcLayout(){
-  var st=S.layout;summaries.layout=null;
-  var c={light:Math.max(0,Math.round(n(st.light)||0)),socket:Math.max(0,Math.round(n(st.socket)||0)),
-         ac:Math.max(0,Math.round(n(st.ac)||0)),heavy:Math.max(0,Math.round(n(st.heavy)||0))};
-  var total=c.light+c.socket+c.ac+c.heavy;
-  if(!total){$('#res').innerHTML=emptyResult('Circuit সংখ্যা লিখুন — DB বক্সের ছবিসহ কত way লাগবে এখানে আসবে।');$('#extra').innerHTML=noticeBox();return;}
-  var spare=has(st.spare)?n(st.spare):25, ways=dbWays(total,spare);
-  var kw=n(st.kw),phase=st.phase==='auto'?((kw||0)<=7.5?1:3):+st.phase;
-  var ib=has(st.kw)&&kw>0?current(kw*1000,phase,0.9):NaN;
-  var main=isFinite(ib)?pickBreaker(ib):NaN;
-  var slots=[];
-  ['light','socket','ac','heavy'].forEach(function(k){for(var i=0;i<c[k];i++)slots.push(k);});
-  while(slots.length<ways)slots.push('');
-  var h='<div class="rlabel">DB বক্স</div><div class="big"><span class="amber">'+ways+'-way DB</span>'+
-    (isFinite(main)?' · main '+main+' A':'')+'</div>'+
-    '<div class="bigsmall">'+total+'টি circuit + '+spare+'% spare · '+(ways-total)+'টি জায়গা খালি থাকবে · বক্সের মাঝখান মেঝে থেকে 165 cm</div>';
-  h+='<div class="dbbox" style="margin-top:16px;background:var(--result-card);border-color:var(--result-line)">'+
-    '<div style="display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--result-muted)">'+
-    '<span class="slot main" style="width:52px;min-height:38px;aspect-ratio:auto"></span>'+
-    '<span>Main breaker '+(isFinite(main)?main+' A · '+phase+'-phase':'— মোট load (kW) লিখুন')+' + RCCB 30 mA</span></div>'+
-    '<div class="dbgrid">'+slots.slice(0,ways).map(function(s){return '<span class="slot '+s+'"></span>';}).join('')+'</div>'+
-    '<div class="dblegend" style="color:var(--result-muted)">'+
-    [['#f5b301','লাইট/ফ্যান '+c.light],['#5b93d6','সকেট '+c.socket],['#2db3bf','AC '+c.ac],['#ff7a6b','ভারী '+c.heavy],['#7e97b8','খালি '+(ways-total)]]
-      .map(function(l){return '<span><span class="sw" style="background:'+l[0]+';border:0"></span>'+l[1]+'</span>';}).join('')+'</div></div>';
-  h+='<div class="statgrid">'+stat('মোট circuit',total+' <small>টি</small>')+
-    stat('DB size',ways+' <small>way</small>',1)+
-    (isFinite(main)?stat('Main breaker',main+' <small>A · '+phase+'-phase</small>',1)+stat('Load current',f(ib)+' <small>A</small>')
-                   :stat('Main breaker','<small>মোট load kW-তে লিখুন</small>')+stat('Spare',spare+' <small>%</small>'))+'</div>';
-  h+='<div class="checks">'+
-    check('ok','প্রতিটা AC আর গিজারে আলাদা circuit','Socket circuit-এ BNBC অনুযায়ী সর্বোচ্চ 3টি socket')+
-    check('warn','বাথরুমের circuit-এ RCBO 30 mA রাখুন')+'</div>';
-  h+=racts('layout');
-  $('#res').innerHTML=h;
-  summaries.layout={t:'বাসা Layout ও DB',lines:[
-    'Circuit: লাইট/ফ্যান '+c.light+', সকেট '+c.socket+', AC '+c.ac+', ভারী '+c.heavy+' = '+total+'টি',
-    ways+'-way DB'+(isFinite(main)?', main breaker '+main+' A ('+phase+'-phase)':'')+', DB-র মাঝখান মেঝে থেকে 165 cm',
-    'উচ্চতা: সুইচ 120 cm, সকেট 30 cm, রান্নাঘরের সকেট 110 cm, AC পয়েন্ট 200 cm']};
-  $('#extra').innerHTML=stepsBox('কেন এই ফল',
-    '<span class="mono">Way = '+total+' circuit × (1 + '+spare+'%) → পরের standard size '+ways+'-way</span>'+
-    'উচ্চতাগুলো প্রচলিত মান — অফিসিয়াল যাচাই বাকি। BNBC থেকে নিশ্চিত: socket circuit-এ সর্বোচ্চ 3টি socket, branch-এ 20% spare, লাইট/ফ্যান point-এ অন্তত 1.5 mm²।')+noticeBox();
+    '<span class="mono">I = kVA × 1000 / (√3 × V)</span>Standard kVA: 25, 50, 63, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1500, 2000, 2500 — BD-তে পাওয়া পরের size। Short-circuit বিস্তারিত Short-Circuit calculator-এ।')+noticeBox();
 }
 
 /* ================= Basic Tools ================= */
@@ -1020,7 +896,21 @@ var BASIC={
  kwh:{n:'Unit (kWh) হিসাব',f:[['a','Load','Watt','যেমন 1500'],['b','রোজ কত ঘণ্টা','','6']],
    c:function(s){var d=n(s.a)*n(s.b)/1000;return [f(d)+' unit / দিন','kWh = Watt × ঘণ্টা / 1000',[['মাসে (30 দিন)',f(d*30,1)+' unit']]];}},
  cap:{n:'ফ্যানের capacitor',f:[['a','ফ্যান','Watt','যেমন 75'],['b','Voltage','V','230']],
-   c:function(s){var uf=n(s.a)*0.033;return [f(uf,1)+' µF (প্রায়)','প্রচলিত আন্দাজ — ফ্যানের nameplate দেখে নিন',[['বাজারের কাছের মান',(uf<2.75?'2.5':uf<3.25?'3.0':'3.5')+' µF']]];}}
+   c:function(s){var uf=n(s.a)*0.033;return [f(uf,1)+' µF (প্রায়)','প্রচলিত আন্দাজ — ফ্যানের nameplate দেখে নিন',[['বাজারের কাছের মান',(uf<2.75?'2.5':uf<3.25?'3.0':'3.5')+' µF']]];}},
+ rms:{n:'RMS ↔ Peak',f:[['a','RMS voltage','V','যেমন 230'],['b','—','—','1']],
+   c:function(s){return [f(n(s.a)*Math.sqrt(2),1)+' V peak','Peak = RMS × √2 · Peak-to-peak = 2 × peak',[['Peak-to-peak',f(n(s.a)*2*Math.sqrt(2),1)+' V']]];}},
+ capcode:{n:'Capacitor code (104 ইত্যাদি)',f:[['a','Code','3 digit','যেমন 104'],['b','—','—','1']],
+   c:function(s){var mm=String(Math.round(n(s.a))).padStart(3,'0');var pfv=parseInt(mm.slice(0,2),10)*Math.pow(10,+mm[2]);return [f(pfv,0)+' pF = '+f(pfv/1e6,4)+' µF','প্রথম 2 digit × 10^তৃতীয় digit pF',[['nF-এ',f(pfv/1000,1)+' nF']]];}},
+ rescolor:{n:'Resistor colour code',f:[['a','1ম ও 2য় band (যেমন 47)','','যেমন 47'],['b','Multiplier band (0-9)','','যেমন 2']],
+   c:function(s){var ohm=n(s.a)*Math.pow(10,n(s.b));return [f(ohm,0)+' Ω','(1ম×10+2য়) × 10^multiplier',[['kΩ-এ',f(ohm/1000,2)+' kΩ']]];}},
+ runtime:{n:'mAh/Wh runtime',f:[['a','Capacity','mAh','যেমন 10000'],['b','Voltage × load ভাগ — V বসান, load 10W ধরা','V','যেমন 3.7']],
+   c:function(s){var wh=n(s.a)*n(s.b)/1000;return [f(wh,1)+' Wh','Wh = mAh × V ÷ 1000',[['10 W load-এ (85%)',f(wh*0.85/10,1)+' ঘণ্টা']]];}},
+ star:{n:'Star ↔ Delta resistance',f:[['a','RY','Ω','যেমন 10'],['b','—','—','1']],
+   c:function(s){return [f(3*n(s.a),1)+' Ω (RΔ)','RΔ = 3 × RY · RY = RΔ ÷ 3',[['উল্টোটা',f(n(s.a)/3,2)+' Ω']]];}},
+ loadfac:{n:'Load / demand / diversity factor',f:[['a','সর্বোচ্চ / connected load','kW','যেমন 5'],['b','গড় / একসঙ্গে চলা load','kW','যেমন 4']],
+   c:function(s){var lf=n(s.b)/n(s.a);return [f(lf*100,1)+' %','Load/demand factor = গড় ÷ সর্বোচ্চ',[['Diversity factor',f(1/lf,2)]]];}},
+ series:{n:'Series / parallel resistance',f:[['a','R1','Ω','যেমন 10'],['b','R2','Ω','যেমন 10']],
+   c:function(s){return [f(n(s.a)*n(s.b)/(n(s.a)+n(s.b)),2)+' Ω parallel','Parallel = R1×R2÷(R1+R2) · Series = R1+R2',[['Series',f(n(s.a)+n(s.b),1)+' Ω']]];}}
 };
 function pgBasic(){
   var st=S.basic,t=BASIC[st.type];
@@ -1059,7 +949,7 @@ function pgReport(){
 function reportText(){
   return 'WattWise — হিসাবের Report\n'+'='.repeat(30)+'\n\n'+report.map(function(r){
     return r.t+'\n'+r.lines.map(function(l){return '  • '+l;}).join('\n');}).join('\n\n')+
-    '\n\nপ্রাথমিক নকশা সহায়ক হিসাব। “যাচাই বাকি” মান অফিসিয়াল সূত্রে মেলানো হয়নি — চূড়ান্ত অনুমোদন লাইসেন্সপ্রাপ্ত প্রকৌশলীর।\n';
+    '\n\nপ্রাথমিক নকশা সহায়ক হিসাব। “যাচাই করে নিবেন” মান অফিসিয়াল সূত্রে মেলানো হয়নি — চূড়ান্ত অনুমোদন লাইসেন্সপ্রাপ্ত প্রকৌশলীর।\n';
 }
 
 
@@ -1149,7 +1039,7 @@ function exportCard(){
 function pgReference(){
   var q=S.reference.q.trim().toLowerCase();
   var apps=APPLIANCES.filter(function(a){return !q||(a[0]+' '+a[2]).toLowerCase().indexOf(q)>-1;});
-  var h=head('Reference','কোন মান কোথা থেকে এসেছে, আর কোনটা এখনো যাচাই বাকি — সব খোলামেলা।','reference');
+  var h=head('Reference','কোন মান কোথা থেকে এসেছে, আর কোনটা এখনো যাচাই করে নিবেন — সব খোলামেলা।','reference');
   h+='<div class="card"><h2>BNBC 2020 থেকে নিশ্চিত</h2><p class="hint">Part 8, অফিসিয়াল gazette থেকে পড়া।</p><div class="pts">'+
     [['Voltage drop-এর সীমা','2.5%','§1.3.9.2'],['ন্যূনতম তার','10A → 2.5 · 15A → 4 · 20A → 6 mm²','লাইট/ফ্যান point-এ অন্তত 1.5 mm²'],
      ['ফ্যান / inductive load','1.65 factor','§1.3.2.4'],['Socket circuit','সর্বোচ্চ 3টি socket','Branch-এ 20% spare'],
@@ -1162,7 +1052,7 @@ function pgReference(){
       apps.map(function(a){return '<tr><td>'+esc(a[0])+'</td><td style="color:var(--muted);font-size:13px">'+esc(a[2])+'</td><td class="num">'+(a[1]||'—')+'</td></tr>';}).join('')+'</table>'
       :'<p style="color:var(--muted)">কিছু পাওয়া যায়নি — উপরের <b>মুছুন</b> চাপুন।</p>')+'</div>'+
     '<div style="display:flex;flex-direction:column;gap:16px">'+
-    '<div class="card"><h2>তারের ক্ষমতা (ampacity)</h2><p class="hint">তামা, conduit-এ PVC — <b>table যাচাই বাকি</b>।</p>'+
+    '<div class="card"><h2>তারের ক্ষমতা (ampacity)</h2><p class="hint">তামা, conduit-এ PVC — <b>table যাচাই করে নিবেন</b>।</p>'+
     '<table class="tbl"><tr><th>Size</th><th class="num">তামা</th><th class="num">অ্যালুমিনিয়াম</th></tr>'+
     CABLES.map(function(c){return '<tr><td>'+c[0]+' mm²</td><td class="num">'+c[1]+' A</td><td class="num">'+ampOf(c[0],'al')+' A</td></tr>';}).join('')+'</table></div>'+
     '<div class="card"><h2>Note-এর cable table (17 Dec 2026)</h2><p class="hint">Zisan-এর হাতে লেখা note থেকে হুবহু তোলা। <b>Installation condition লেখা নেই</b> বলে এই মান হিসাবের table-এ বসানো হয়নি — হিসাব উপরের IEC-ভিত্তিক মানেই হয়, যেটা রক্ষণশীল। 25 mm²-এর breaker 86 A standard rating নয় (লেখা যেমন আছে তেমনই রাখা), 128/156 mm²-ও note-এর লেখা অনুযায়ী।</p>'+
@@ -1170,7 +1060,7 @@ function pgReference(){
     [[0.5,5,'—'],[0.75,7.5,'—'],[1,10,'—'],[1.5,14,10],[2,20,'—'],[2.5,22,20],[6,33,32],[10,58,50],[16,77,63],[25,102,86],[35,125,100],[50,150,125],[70,192,160],[95,230,200],[128,267,250],[156,290,250]]
     .map(function(r){var w=null;for(var i=0;i<CABLES.length;i++)if(CABLES[i][0]===r[0])w=CABLES[i][1];
       return '<tr><td>'+r[0]+' mm²</td><td class="num">'+r[1]+' A</td><td class="num">'+(r[2]==='—'?'—':r[2]+' A')+'</td><td class="num">'+(w?w+' A':'—')+'</td></tr>';}).join('')+
-    '</table><p style="font-size:13.5px;color:var(--muted);margin-top:10px">Note-এ 4 mm² নেই; WattWise-এ 4 mm² = 24 A আছে। Condition (conduit/খোলা বাতাস, PVC/XLPE) জানা গেলে এই table যাচাই করে হিসাবের সঙ্গে মেলানো যাবে — ততদিন যাচাই বাকি।</p></div>'+
+    '</table><p style="font-size:13.5px;color:var(--muted);margin-top:10px">Note-এ 4 mm² নেই; WattWise-এ 4 mm² = 24 A আছে। Condition (conduit/খোলা বাতাস, PVC/XLPE) জানা গেলে এই table যাচাই করে হিসাবের সঙ্গে মেলানো যাবে — ততদিন যাচাই করে নিবেন।</p></div>'+
     '<div class="card"><h2>সব category-র রেট (জুন ২০২৬)</h2><p class="hint">BERC জাতীয় রেট — DESCO, DPDC, NESCO, BPDB, পল্লী বিদ্যুৎ, WZPDCL সব সংস্থায় একই।</p>'+
     '<table class="tbl"><tr><th>Category</th><th class="num">৳ / unit</th><th class="num">Demand ৳/kW</th></tr>'+
     '<tr><td>LT-A আবাসিক</td><td class="num">slab অনুযায়ী</td><td class="num">42</td></tr>'+
@@ -1183,7 +1073,7 @@ function pgReference(){
     SLABS.map(function(s,i){var lo=i===0?0:SLABS[i-1][0]+1;
       return '<tr><td>'+lo+'–'+(s[0]===Infinity?'এর বেশি':s[0])+'</td><td class="num">'+f(s[1])+'</td></tr>';}).join('')+
     '</table><p style="font-size:13.5px;color:var(--muted);margin-top:10px">Demand charge আবাসিক ৳42/kW — প্রতি 1 kW sanctioned load বাড়লে মাসে +৳42 (VATসহ ৳44.10), ব্যবহার না বাড়লেও।</p></div>'+
-    '<div class="card"><h2>এখনো যাচাই বাকি</h2><div class="pts" style="margin-top:10px">'+
+    '<div class="card"><h2>এখনো যাচাই করে নিবেন</h2><div class="pts" style="margin-top:10px">'+
     ['সুইচ-সকেটের উচ্চতা (cm) — প্রচলিত মান','DESCO/NESCO ছাড়া বাকি কোম্পানির load sheet','মাটির resistivity-র গড় মান','আয়রন 1500W-এর BNBC label','Cable catalogue-এর edition ও XLPE 1.5mm² 23/24A দ্বন্দ্ব','BERC মূল আদেশের gazette নম্বর']
     .map(function(x){return '<div class="pt">'+ic('warn')+'<div>'+x+'</div></div>';}).join('')+'</div></div>'+
     '</div></div>';
@@ -1210,12 +1100,59 @@ function pgSettings(){
   '<a class="btn navy" href="'+esc((window.WW_CONFIG||{}).repo||'https://github.com/wkazisan/wattwise')+'" target="_blank" rel="noopener">'+ic('grid')+'Contribute on GitHub</a></div>';
 }
 
+
+function calcExtras(page){
+  var idx=TOOL_ORDER.indexOf(page);
+  var prev=TOOL_ORDER[idx-1],next=TOOL_ORDER[idx+1];
+  var h='<nav class="prevnext" aria-label="আগের পরের calculator">'+
+    (prev?'<a class="pn" href="'+pathFor(prev)+'" data-go="'+prev+'">← আগের: '+TOOLS[prev].n+'</a>':'<span></span>')+
+    (next?'<a class="pn" href="'+pathFor(next)+'" data-go="'+next+'">পরের: '+TOOLS[next].n+' →</a>':'<span></span>')+'</nav>';
+  h+='<div class="mathsbar"><a class="btn primary" href="'+pathFor('maths:'+page)+'" data-go="maths:'+page+'">📐 এই হিসাবের গণিত / Formula দেখুন</a></div>';
+  return h;
+}
+var MATHS={
+ load:['Connected load = Σ(watt × সংখ্যা)','Demand load = connected × demand factor','Diversity factor = 1 ÷ demand factor','I (1-phase) = W ÷ (230 × PF)','I (3-phase) = W ÷ (√3 × 400 × PF)'],
+ cable:['VD (1-phase) = 2 × I × L × ρ ÷ A','VD (3-phase) = √3 × I × L × ρ ÷ A','VD% = VD ÷ V × 100 ≤ 2.5% (BNBC)','সর্বোচ্চ দৈর্ঘ্য = সীমার VD × A ÷ (k × I × ρ)','Iz = ampacity × derating factor'],
+ protection:['Ib ≤ In ≤ Iz','MCB curve: B 3–5×, C 5–10×, D 10–20× In','Breaking capacity ≥ fault level (kA)','RCD 30 mA = মানুষের সুরক্ষা (IEC)','Overload relay setting = motor FLC'],
+ earthing:['R (এক rod) ≈ ρ/(2πL) × ln(4L/d)','n rod সমান্তরে: R ≈ R₁ ÷ (n × ব্যবহার factor)','সাধারণ earthing লক্ষ্য প্রায় 1 Ω; LPS ≤10/≤2 Ω (BNBC)'],
+ bill:['Slab ভাগ করে প্রতি unit-এর দাম','Demand charge = sanctioned kW × হার','VAT 5%','Prepaid: meter-এ = (recharge ÷ 1.05 − demand − rent) × 1.005','Late fee এককালীন 5%'],
+ pf:['Qc = P × (tanθ₁ − tanθ₂)','θ = cos⁻¹(PF)','kVA = kW ÷ PF','Capacitor current = kVAr × 1000 ÷ (√3 × 400)','কখনোই fixed 60% kVAr নয়'],
+ xfmr:['kVA = kW ÷ PF, পরের standard size','LT current = kVA × 1000 ÷ (√3 × 400)','HT current = kVA × 1000 ÷ (√3 × HT voltage)','Fault kA ≈ LT current ÷ (%Z ÷ 100) ÷ 1000'],
+ basic:['V = I × R, P = V × I','Energy (kWh) = W × ঘণ্টা ÷ 1000','RMS = peak ÷ √2','Xc = 1 ÷ (2πfC), XL = 2πfL','RΔ = 3 × RY']
+};
+function pgMaths(id){
+  var t=TOOLS[id];if(!t)return pgLibrary();
+  var rows=MATHS[id]||['Given → Formula → Step → Recommended — result card-এ প্রতিটা ধাপ দেখানো হয়।','মান চূড়ান্ত ধরে নেবেন না; লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'];
+  var h=head(t.n+' — গণিত ও Formula','Given → Formula → Step → Recommended','maths:'+id,{back:1});
+  h+='<div class="card"><h2>Formula</h2><ol class="mathslist">'+rows.map(function(r){return '<li><code>'+esc(r)+'</code></li>';}).join('')+'</ol>'+
+   '<p style="color:var(--muted)">ধাপ: Given মান বসান, Formula-তে মান বসিয়ে Step অনুযায়ী হিসাব করুন, শেষে Recommended (BD-তে পাওয়া পরের size) বাছুন। '+(NOTES[id]||'')+'</p>'+
+   '<a class="btn primary" href="'+pathFor(id)+'" data-go="'+id+'">← '+t.n+'-এ ফিরুন</a></div>';
+  return h;
+}
+function pgPolicy(kind){
+  var priv=kind==='privacy';
+  var h=head(priv?'Privacy Policy':'Use Policy',priv?'আপনার তথ্য কীভাবে থাকে':'WattWise ব্যবহারের শর্ত',priv?'privacy-policy':'use-policy');
+  h+='<div class="card policy">'+(priv?
+   '<h2>Privacy Policy</h2><p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p>':
+   '<h2>Use Policy</h2><p>WattWise beta v0.27 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p>')+
+   '<p><a href="/privacy-policy" data-go="privacy-policy">Privacy Policy</a> · <a href="/use-policy" data-go="use-policy">Use Policy</a></p></div>';
+  return h;
+}
+function pgAbout(){
+  var h=head('About Me','Waiz Kuruni Ahmed Zisan — WattWise-এর নির্মাতা','about-me');
+  h+='<div class="card policy"><h2>Waiz Kuruni Ahmed Zisan</h2>'+
+   '<p>Diploma in Electrical Technology, Mymensingh Polytechnic Institute। Automation Pro trainee, Ulterior Engineering Ltd — PLC, VFD, HMI ও control panel নিয়ে কাজ শিখছি। বর্তমানে BSc in EEE, Uttara University, Dhaka।</p>'+
+   '<p><b>WattWise</b> আমার তৈরি বাংলাদেশের জন্য electrical calculation website — BERC tariff, BNBC আর সরকারি বিধিমালা অনুযায়ী হিসাব, সম্পূর্ণ ফ্রি ও open source (MIT)।</p>'+
+   '<p><a href="/" data-go="home">← WattWise Home</a></p></div>';
+  return h;
+}
+
 /* ================= render & events ================= */
 var PAGES={home:pgHome,library:pgLibrary,load:pgLoad,cable:pgCable,protection:pgProtection,earthing:pgEarthing,
-  bill:pgBill,pf:pgPf,xfmr:pgXfmr,desco:pgDesco,layout:pgLayout,basic:pgBasic,report:pgReport,
+  bill:pgBill,pf:pgPf,xfmr:pgXfmr,basic:pgBasic,report:pgReport,
   reference:pgReference,settings:pgSettings};
 var CALC={load:calcLoad,cable:calcCable,protection:calcProtection,earthing:calcEarthing,bill:calcBill,
-  pf:calcPf,xfmr:calcXfmr,desco:calcDesco,layout:calcLayout,basic:calcBasic};
+  pf:calcPf,xfmr:calcXfmr,basic:calcBasic};
 function applyTheme(){
   var pref=['auto','light','dark'].indexOf(S.settings.theme)>-1?S.settings.theme:'auto';
   S.settings.theme=pref;
@@ -1237,9 +1174,9 @@ if(window.matchMedia){
 var SITE='https://wattwise.asf.sale';
 var PAGE_META={
  home:{t:'WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব',
-       d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ৩৯ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
- library:{t:'সব Calculator — WattWise | ৩৬ Electrical Calculator',
-       d:'WattWise-এর সব ৩৯ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
+       d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২৫ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
+ library:{t:'সব Calculator — WattWise | ২৫ Electrical Calculator',
+       d:'WattWise-এর সব ২৫ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
  report:{t:'Report — WattWise',d:'আপনার করা electrical হিসাবগুলো এক জায়গায় — JSON, CSV, TXT export ও print।'},
  reference:{t:'Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান',
        d:'BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।'},
@@ -1249,7 +1186,7 @@ var FAQ_HOME=[
  ['বিদ্যুৎ বিল হিসাব কোন রেটে হয়?','BERC-এর জুন ২০২৬ আদেশের জাতীয় রেটে — DESCO, DPDC, NESCO, BPDB, পল্লী বিদ্যুৎ ও WZPDCL সব সংস্থায় unit-এর রেট একই। Slab, demand charge, মিটার ভাড়া ও VATসহ পুরো বিল আসে।'],
  ['WattWise কি ফ্রি?','হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT)। কোনো রেজিস্ট্রেশন লাগে না, বিজ্ঞাপনও নেই।'],
  ['অফলাইনে চলবে?','হ্যাঁ, একবার খুললে PWA হিসেবে অফলাইনেও সব calculator চলে।'],
- ['হিসাবগুলো কোন নিয়মে করা?','BNBC, BERC ও DESCO-র যাচাই করা মান অনুযায়ী; যেখানে মান যাচাই বাকি, সেখানে পেজেই লেখা থাকে।']
+ ['হিসাবগুলো কোন নিয়মে করা?','BNBC, BERC ও DESCO-র যাচাই করা মান অনুযায়ী; যেখানে মান যাচাই করে নিবেন, সেখানে পেজেই লেখা থাকে।']
 ];
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val);}
 function toolTitle(name){
@@ -1257,7 +1194,12 @@ function toolTitle(name){
   return /\bCalculator\b/i.test(n)?n:n+' Calculator';
 }
 function updateMeta(){
-  var m=PAGE_META[page];
+  var m=null;
+  if(page.indexOf('maths:')===0){var mid=page.slice(6);m={t:(TOOLS[mid]?TOOLS[mid].n:'Calculator')+' — গণিত ও Formula | WattWise',d:'Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।'};}
+  else if(page==='about-me')m={t:'About Me — Waiz Kuruni Ahmed Zisan | WattWise',d:'Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator.'};
+  else if(page==='privacy-policy')m={t:'Privacy Policy | WattWise',d:'WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।'};
+  else if(page==='use-policy')m={t:'Use Policy | WattWise',d:'WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'};
+  else m=PAGE_META[page];
   if(!m&&TOOLS[page])m={t:toolTitle(TOOLS[page].n)+' — WattWise | বাংলায় হিসাব',
     d:TOOLS[page].d+' সূত্র: '+(TOOL_SRC[page]||'BNBC/BERC')+'। ফ্রি, রেজিস্ট্রেশন ছাড়াই।'};
   if(!m)m=PAGE_META.home;
@@ -1270,6 +1212,11 @@ function updateMeta(){
   setMeta('meta[property="og:url"]','content',url);
   setMeta('meta[name="twitter:title"]','content',m.t);
   setMeta('meta[name="twitter:description"]','content',m.d);
+  var person=document.getElementById('ww-person');
+  if(page==='about-me'){
+    if(!person){person=document.createElement('script');person.type='application/ld+json';person.id='ww-person';document.head.appendChild(person);}
+    person.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Waiz Kuruni Ahmed Zisan',url:'https://wattwise.asf.sale/about-me',jobTitle:'Electrical & Automation Trainee',alumniOf:[{'@type':'CollegeOrUniversity',name:'Mymensingh Polytechnic Institute'},{'@type':'CollegeOrUniversity',name:'Uttara University'}],knowsAbout:['Industrial Automation','PLC','VFD','HMI','Electrical Calculation']});
+  }else if(person)person.remove();
   var ld=document.getElementById('ww-jsonld');
   if(ld){
     var graph=[{'@type':'WebApplication','@id':SITE+'/#app',name:'WattWise',url:SITE+'/',
@@ -1293,21 +1240,19 @@ function render(){
   renderNav();
   var side='';
   if(TOOLS[page]){
-    var rel=TOOL_ORDER.filter(function(k){return k!==page&&catOf(k)===catOf(page);}).slice(0,3);
-    side='<aside class="sidepanel">'+
-      '<div class="card"><h2>✉️ ভুল / মতামত জানান</h2><p class="hint">wkazisan@gmail.com</p>'+
-      '<a class="btn" href="mailto:wkazisan@gmail.com?subject=WattWise%20'+encodeURIComponent(TOOLS[page].n)+'">Email পাঠান</a></div>'+
-      '<div class="card"><h2>🔗 এই calculator-এর link</h2><p class="hint mono">wattwise.asf.sale'+pathFor(page)+'</p>'+
-      '<button class="btn" data-act="copylink">'+ic('copy')+'Link copy করুন</button></div>'+
-      '<div class="card"><h2>সম্পর্কিত Calculator</h2>'+rel.map(function(k){
+    var rel=TOOL_ORDER.filter(function(k){return k!==page&&catOf(k)===catOf(page);}).slice(0,4);
+    side='<aside class="sidepanel"><div class="card"><h2>সম্পর্কিত Calculator</h2>'+rel.map(function(k){
         return '<a class="rellink" href="'+pathFor(k)+'" data-go="'+k+'"><span>'+TOOLS[k].n+'</span><span>›</span></a>';}).join('')+'</div></aside>';
   }
+  var mainHtml=page.indexOf('maths:')===0?pgMaths(page.slice(6)):page==='about-me'?pgAbout():page==='privacy-policy'?pgPolicy('privacy'):page==='use-policy'?pgPolicy('use'):PAGES[page]();
+  if(TOOLS[page]&&mainHtml.indexOf('resultcol')>-1)mainHtml=mainHtml.replace('<div class="resultcol">',actionBar(page)+'<div class="resultcol">');
+  if(TOOLS[page])mainHtml+=calcExtras(page);
   $('#page').innerHTML='<div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px;min-height:18px">👁 … বার দেখা</div>'+
-    (side?'<div class="pagewrap"><div class="pagemain">'+PAGES[page]()+'</div>'+side+'</div>':PAGES[page]())+'</div>';
+    (side?'<div class="pagewrap"><div class="pagemain">'+mainHtml+'</div>'+side+'</div>':mainHtml)+'</div>';
   fillCardViews();
   /* দর্শক সংখ্যা: প্রতি page কতবার দেখা হলো (শুধু count, personal data নয়);
      idle-এ চলে, render/load time-এ প্রভাব নেই */
-  countPageView(page);
+  countPageView(page.indexOf('maths:')===0?'maths':page);
   bind();
   if(CALC[page])CALC[page]();
 }
@@ -1337,7 +1282,7 @@ function bindRows(){
     });
   });
 }
-var BASIC_B={kwA3:0.9,kwA1:0.9,hp:0.85,ohm:'',kva:0.9,kwh:6,cap:230};
+var BASIC_B={kwA3:0.9,kwA1:0.9,hp:0.85,ohm:'',kva:0.9,kwh:6,cap:230,rms:1,capcode:1,rescolor:2,runtime:3.7,star:1,loadfac:'',series:''};
 function bind(){
   $$('[data-k]').forEach(function(el){
     el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){
@@ -1358,6 +1303,18 @@ function bind(){
     if(el)el.addEventListener('input',function(){S[x[1]].q=el.value;rerenderKeepFocus(x[0]);});
   });
 }
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  var t=e.target;
+  if(!t.matches||!t.matches('#page input,#page select,#page textarea'))return;
+  if(t.id==='lq')return;
+  e.preventDefault();
+  var fields=Array.prototype.slice.call(document.querySelectorAll('#page input:not([type=hidden]),#page select,#page textarea')).filter(function(x){return !x.disabled&&x.offsetParent!==null;});
+  var i=fields.indexOf(t);
+  if(i>-1&&i<fields.length-1){fields[i+1].focus();if(fields[i+1].select)fields[i+1].select();}
+  else{var b=document.querySelector('[data-act="calcnow"]');if(b)b.click();
+    var r=document.querySelector('.resultcol');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});}
+});
 document.addEventListener('click',function(e){
   if(!e.target.closest('.dd,.catdd,#bottomnav')){
     ['elecdd','moredd','catmenu','moresheet'].forEach(function(id){
@@ -1390,19 +1347,7 @@ document.addEventListener('click',function(e){
     return;}
   if(act==='calcnow'){if(CALC[page])CALC[page]();
     var res=document.querySelector('.result');if(res)res.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  if(act==='copylink'){
-    var url='https://wattwise.asf.sale'+pathFor(page);
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(url).then(function(){toast('Link copy হয়েছে');},function(){toast(url);});
-    else toast(url);return;}
-  if(act==='clear'){
-    /* শুধু user-এর বসানো তথ্য মুছবে — সূত্র আর default গড় মান আগের মতোই থাকবে */
-    if(pg==='report')report=[];
-    else if(S[pg]){var _th=S.settings.theme;S[pg]=defaults()[pg];if(pg==='settings')S.settings.theme=_th;}
-    summaries[pg]=null;
-    render();
-    toast(pg==='report'?'Report খালি করা হয়েছে':'মুছে ফেলা হয়েছে — সূত্র আর গড় মান আগের মতোই আছে');
-  }
+  else if(act==='clear'){S[pg]=defaults()[pg];summaries[pg]=null;render();toast('রিসেট হয়েছে');}
   else if(act==='example'){S[pg]=defaults()[pg];EXAMPLES[pg]();render();toast('উদাহরণ বসানো হয়েছে — মান বদলে দেখুন, ফল নিজে বদলাবে');}
   else if(act==='addrow'){
     S.load.rows.push({item:'',qty:'',watt:''});
@@ -1454,7 +1399,7 @@ document.addEventListener('click',function(e){
   }
   else if(act==='copybill'){
     var s2=summaries.bill;if(!s2){toast('আগে বিলের হিসাব করুন');return;}
-    var txt2='WattWise বিল হিসাব\n'+s2.lines.join('\n')+'\nwattwise.asf.sale/bill';
+    var txt2='WattWise বিল হিসাব\n'+s2.lines.join('\n')+'\nwattwise.asf.sale/electricity-bill-calculator';
     if(navigator.clipboard&&navigator.clipboard.writeText)
       navigator.clipboard.writeText(txt2).then(function(){toast('বিলের সারাংশ copy হয়েছে');},function(){toast('Copy করা যায়নি');});
     else toast('Copy করা যায়নি');
@@ -1531,6 +1476,8 @@ function calcGeneric(m){
   var _defaults=defaults;
   defaults=function(){var d=_defaults();
     list.forEach(function(m){d[m.id]=moduleDefaults(m);});return d;};
+  var ORDER=['load','cable','protection','earthing','bill','lighting','conduit','loadschedule','wiringref','pf','xfmr','battery','generator','solarpv','phasebal','motor','irtest','maintenance','relay','safety','busbar','shortcircuit','lps','basic','electronics'];
+  TOOL_ORDER.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
 })();
 
 /* ================= site config প্রয়োগ ================= */

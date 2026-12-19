@@ -45,10 +45,10 @@ WW.register({
         ["VDF পদ্ধতিতে VD",h.f(vdVdf,2)+" %",true]);
       checks.push([vdVdf>5?"warn":"ok",
         vdVdf>5?"PBS হিসাবে VD বেশি — conductor বড় / line ছোট করতে হবে":"PBS হিসাবে VD ঠিক আছে",
-        "VDF-এর অফিসিয়াল মান Rural Electrification manual-এ conductor অনুযায়ী — 2017-এর বইয়ের fee/stat বর্তমান নয়, যাচাই বাকি"]);
+        "VDF-এর অফিসিয়াল মান Rural Electrification manual-এ conductor অনুযায়ী — 2017-এর বইয়ের fee/stat বর্তমান নয়, যাচাই করে নিবেন"]);
       summaryLines.push("PBS: "+h.fi(kwkm)+" kW-km, VDF "+h.f(vdfUsed,5)+" → VD "+h.f(vdVdf,2)+"%");
     }
     return{stats:stats,checks:checks,
-      note:"সূত্র: VD ≈ √3×I×R×cosφ; loss = 3I²R; system loss% = loss÷load×100। PBS VDF: VD% = kW × km × VDF (Rural Electrification manual পদ্ধতি, বই থেকে 16 Dec 2026)। Aluminium conductor ধরা, reactance বাদ — আনুমানিক, VDF-এর অফিসিয়াল মান যাচাই বাকি।",
+      note:"সূত্র: VD ≈ √3×I×R×cosφ; loss = 3I²R; system loss% = loss÷load×100। PBS VDF: VD% = kW × km × VDF (Rural Electrification manual পদ্ধতি, বই থেকে 16 Dec 2026)। Aluminium conductor ধরা, reactance বাদ — আনুমানিক, VDF-এর অফিসিয়াল মান যাচাই করে নিবেন।",
       summary:{t:"Line VD ও Loss",lines:summaryLines}};
   }});

@@ -46,7 +46,7 @@ WW.register({
       checks:[
         [amps/prim<0.4?"warn":"ok", amps/prim<0.4?"CT অনেক বড় — হালকা load-এ accuracy কমবে":"CT size ঠিক আছে",
          "সাধারণত load CT primary-র 40–100%-এর মধ্যে রাখা হয় (আনুমানিক)"],
-        ["warn","Accuracy class metering-এ 0.5 বা 0.5S, protection-এ 5P/10P","বিতরণ সংস্থার অনুমোদন লাগে — যাচাই বাকি"]
+        ["warn","Accuracy class metering-এ 0.5 বা 0.5S, protection-এ 5P/10P","বিতরণ সংস্থার অনুমোদন লাগে — যাচাই করে নিবেন"]
       ],
       note:"সূত্র: MF = (CT primary÷secondary) × (PT primary÷110)। Lead burden 2.5mm² তামা ধরে আনুমানিক। Metering CT বসানোর আগে সংশ্লিষ্ট বিতরণ সংস্থার অনুমোদন নিতে হয়।",
       summary:{ t:"CT/PT ও Metering", lines:["Load "+h.f(amps,1)+" A, "+volt+" V",

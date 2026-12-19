@@ -16,7 +16,7 @@ window.WW_I18N.bn = {
     result: "ফলাফল",
     exportJson: "JSON export",
     importJson: "JSON import",
-    unverified: "যাচাই বাকি — আইন নয়",
+    unverified: "যাচাই করে নিবেন — আইন নয়",
     disclaimer: "প্রাথমিক নকশা সহায়ক হিসাব। চূড়ান্ত অনুমোদন লাইসেন্সপ্রাপ্ত প্রকৌশলীর।"
   }
 };

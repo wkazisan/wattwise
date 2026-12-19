@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">WattWise — বাংলাদেশের Electrical Calculator</title>
-  <desc id="desc">ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে। 39 calculator, 258+ calculation। wattwise.asf.sale</desc>
+  <desc id="desc">ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে। 25 calculator, beta v0.27। wattwise.asf.sale</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B6E4F"/>
@@ -18,7 +18,7 @@
   <text x="82" y="272" font-family="Hind Siliguri, Noto Sans Bengali, Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">ইলেকট্রিক্যাল হিসাব এখন সহজ,</text>
   <text x="82" y="352" font-family="Hind Siliguri, Noto Sans Bengali, Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">নির্ভুল ও অফলাইনে</text>
   <rect x="82" y="398" width="470" height="58" rx="29" fill="#F2A900"/>
-  <text x="112" y="437" font-family="Hind Siliguri, Noto Sans Bengali, Arial, sans-serif" font-size="30" font-weight="700" fill="#17301F">39 calculator · 258+ calculation</text>
+  <text x="112" y="437" font-family="Hind Siliguri, Noto Sans Bengali, Arial, sans-serif" font-size="30" font-weight="700" fill="#17301F">25 calculator · beta v0.27</text>
   <text x="82" y="536" font-family="Hind Siliguri, Noto Sans Bengali, Arial, sans-serif" font-size="34" font-weight="600" fill="#D8F3E6">BNBC · BERC · DESCO</text>
   <text x="82" y="584" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="#FFFFFF">wattwise.asf.sale</text>
 </svg>

@@ -5,18 +5,7 @@
 //   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
 // No personal data is stored — only one integer counter per page id.
 
-export const PAGES = [
-  "home",
-  // 39 calculators
-  "load", "cable", "protection", "earthing", "bill", "pf", "xfmr", "desco",
-  "layout", "basic", "abcviva", "audit", "battery", "communication", "conduit",
-  "ctpt", "earthgrid", "eeestudy", "electronics", "generator", "irtest",
-  "lighting", "linevd", "loadschedule", "maintenance", "motor", "overhead",
-  "phasebal", "plantecon", "plcscale", "powerquality", "relay", "safety",
-  "shortcircuit", "solarpv", "xfmrana", "lps", "busbar", "wiringref",
-  // main pages
-  "library", "reference", "report", "settings",
-];
+export const PAGES = ["home", "load", "cable", "protection", "earthing", "bill", "pf", "xfmr", "basic", "phasebal", "lighting", "motor", "battery", "generator", "solarpv", "conduit", "irtest", "loadschedule", "maintenance", "shortcircuit", "relay", "safety", "electronics", "lps", "busbar", "wiringref", "library", "reference", "report", "settings", "maths", "privacy-policy", "use-policy", "about-me"];
 
 export const isPage = (p) => typeof p === "string" && PAGES.includes(p);
 export const keyFor = (p) => "ww:views:" + p;

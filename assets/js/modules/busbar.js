@@ -1,7 +1,7 @@
 "use strict";
 /* Module 38 — Busbar Sizing — 17 Dec 2026 যোগ
    Thumb rule: তামা ~1.5 A/mm², অ্যালুমিনিয়াম ~1 A/mm² (বইয়ের 1mm²=2A
-   thumb-এর রক্ষণশীল রূপ) — আনুমানিক, যাচাই বাকি। আসল rating
+   thumb-এর রক্ষণশীল রূপ) — আনুমানিক, যাচাই করে নিবেন। আসল rating
    temperature rise, enclosure, spacing ও manufacturer table দিয়ে। */
 WW.register({
   id: "busbar", moduleNo: 38, name: "Busbar Sizing", icon: "cable",
@@ -53,12 +53,12 @@ WW.register({
         ["Neutral busbar", "Phase-এর অন্তত অর্ধেক; harmonic load বেশি হলে সমান"]
       ],
       checks: [
-        ["warn", "এটা thumb rule-এর হিসাব — আনুমানিক, যাচাই বাকি",
+        ["warn", "এটা thumb rule-এর হিসাব — আনুমানিক, যাচাই করে নিবেন",
           "তামা 1.5 A/mm², অ্যালুমিনিয়াম 1 A/mm² ধরা। আসল rating temperature rise, panel-এর বাতাস চলাচল আর manufacturer table দিয়ে ঠিক হয়"],
         ["ok", "Short-circuit সহ্য ক্ষমতা আলাদা যাচাই করতে হয়",
           "Fault kA আর সময় (1s/3s) দেখে bar-এর thermal ও mechanical strength মিলিয়ে নাও"]
       ],
-      note: "সূত্র: দরকারি mm² = design current ÷ current density। বইয়ের thumb rule 1 mm² ≈ 2 A (তামা, খোলা বাতাস) — panel-এর ভেতরে গরম বেশি বলে এখানে রক্ষণশীল 1.5 A/mm² ধরা, আনুমানিক ও যাচাই বাকি। চূড়ান্ত বাছাই manufacturer-এর temperature-rise table দিয়ে।",
+      note: "সূত্র: দরকারি mm² = design current ÷ current density। বইয়ের thumb rule 1 mm² ≈ 2 A (তামা, খোলা বাতাস) — panel-এর ভেতরে গরম বেশি বলে এখানে রক্ষণশীল 1.5 A/mm² ধরা, আনুমানিক ও যাচাই করে নিবেন। চূড়ান্ত বাছাই manufacturer-এর temperature-rise table দিয়ে।",
       summary: { t: "Busbar Sizing",
         lines: [amps + " A, margin " + margin + "%, " + (v.mat === "al" ? "অ্যালুমিনিয়াম" : "তামা"),
           "Busbar প্রতি phase " + label + " (" + h.fi(area) + " mm², আনুমানিক " + h.fi(capacity) + " A)"] }

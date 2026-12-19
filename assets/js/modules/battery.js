@@ -3,7 +3,7 @@
 WW.register({
   id: "battery", moduleNo: 14, name: "UPS/IPS ও Battery", icon: "bolt",
   category: "Energy ও বিল",
-  desc: "Load আর backup ঘণ্টা দিলে IPS-এর VA, battery-র Ah আর charger current।",
+  desc: "Load/backup থেকে IPS VA, motor surge, battery Ah, series/parallel, DoD, C-rate, runtime আর charging time।",
   inputs: [
     { k: "load", label: "মোট load", unit: "W", type: "number", ph: "যেমন 400" },
     { k: "hours", label: "Backup চাই", unit: "ঘণ্টা", type: "number", ph: "যেমন 3" },
@@ -12,9 +12,11 @@ WW.register({
     { k: "type", label: "Battery-র ধরন", unit: "", type: "select", def: "0.5",
       options: [["0.5", "Lead-acid / IPS battery (DoD 50%)"], ["0.8", "Lithium (DoD 80%)"]] },
     { k: "eff", label: "Inverter efficiency", unit: "", type: "number", def: 0.85, step: "0.01" },
+    { k: "surge", label: "Motor surge load (থাকলে)", unit: "W", type: "number", ph: "যেমন 500" },
+    { k: "wave", label: "Waveform", unit: "", type: "select", def: "sine", options: [["sine","Pure sine — motor/fridge-এর জন্য"],["mod","Modified sine — শুধু light/fan"]] },
     { k: "pf", label: "Load-এর power factor", unit: "", type: "number", def: 0.8, step: "0.01" }
   ],
-  example: { load: 400, hours: 3, volt: "12", type: "0.5", eff: 0.85, pf: 0.8 },
+  example: { load: 400, hours: 3, volt: "12", type: "0.5", eff: 0.85, pf: 0.8, surge: 0, wave: "sine" },
   calculate: function (v, h) {
     if (!h.has(v.load) || !h.has(v.hours)) return null;
     var w = h.n(v.load), hrs = h.n(v.hours), volt = h.n(v.volt), dod = h.n(v.type);
@@ -33,6 +35,11 @@ WW.register({
         ["IPS/UPS নিতে হবে", h.fi(ips) + " VA (25% বাড়তি ধরে)", true],
         ["Battery লাগবে কমপক্ষে", h.fi(Math.ceil(ah)) + " Ah (" + volt + " V)", true],
         ["বাজারের কাছাকাছি size", pickAh ? pickAh + " Ah" : "300 Ah-এর বেশি — parallel/বড় bank লাগবে"],
+        ["Series / parallel", (volt/12)+"টি series ("+volt+" V)"+(pickAh?"":" · Ah বেশি হলে parallel string")],
+        ["C-rate (discharge)", pickAh?h.f(w/volt/pickAh,2)+"C আনুমানিক":"—"],
+        ["Runtime সূত্র", "t = V × Ah × efficiency ÷ P"],
+        ["Charging time (আনুমানিক)", pickAh?h.f(pickAh/(pickAh*0.1),0)+" ঘণ্টা (0.1C charger ধরে)":"—"],
+        ["Waveform", v.wave==="mod"?"Modified sine — motor load-এ নয়":"Pure sine"],
         ["Charger current (আনুমানিক)", h.f(ah / 10, 1) + " A (C/10)"]
       ],
       checks: [[pickAh ? "ok" : "warn",

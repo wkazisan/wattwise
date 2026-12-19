@@ -21,10 +21,10 @@ WW.register({
       var clear=h.n(v.height)-sag;
       stats.push(["মাটি থেকে clearance",h.f(clear,2)+" মিটার",true]);
       checks.push([clear<5.5?"warn":"ok",clear<5.5?"Clearance কম মনে হচ্ছে — নিয়ম মিলিয়ে দেখো":"Clearance ঠিক আছে মনে হচ্ছে",
-        "সর্বনিম্ন clearance-এর নিয়ম voltage ও জায়গা অনুযায়ী বদলায় — যাচাই বাকি"]);
+        "সর্বনিম্ন clearance-এর নিয়ম voltage ও জায়গা অনুযায়ী বদলায় — যাচাই করে নিবেন"]);
     }
     checks.push(["warn","তাপমাত্রা বাড়লে sag বাড়ে","সবচেয়ে গরম দিনের হিসাব ধরতে হয়"]);
     return{stats:stats,checks:checks,
-      note:"সূত্র: sag = w×span² ÷ (8×tension) (parabolic আনুমানিক)। Clearance-এর অফিসিয়াল সীমা যাচাই বাকি।",
+      note:"সূত্র: sag = w×span² ÷ (8×tension) (parabolic আনুমানিক)। Clearance-এর অফিসিয়াল সীমা যাচাই করে নিবেন।",
       summary:{t:"Overhead Line",lines:["Span "+span+" m → sag "+h.f(sag,2)+" m"]}};
   }});

@@ -13,6 +13,7 @@ WW.register({
       options: [["grid","Grid-tied (net metering)"],["hybrid","Hybrid (battery সহ)"],["off","Off-grid (শুধু battery)"]] },
     { k: "sanctioned", label: "Sanctioned load", unit: "kW", type: "number", ph: "net metering-এর জন্য" },
     { k: "backup", label: "Battery backup চাই", unit: "ঘণ্টা", type: "number", ph: "hybrid/off-grid হলে" },
+    { k: "export", label: "মাসে export হবে (থাকলে)", unit: "unit", type: "number", ph: "90% credit হিসাব" },
     { k: "loadw", label: "Backup load", unit: "Watt", type: "number", ph: "যেমন 800" }
   ],
   example: { kwh: 15, psh: 4.5, panelw: "550", system: "hybrid", sanctioned: 5, backup: 4, loadw: 800 },
@@ -32,14 +33,19 @@ WW.register({
       ["দৈনিক উৎপাদন", h.f(daily,1)+" unit (আনুমানিক)"],
       ["মাসিক উৎপাদন", h.f(monthly,0)+" unit (আনুমানিক)"],
       ["ছাদের জায়গা", "প্রায় "+h.f(roof,0)+" m² (আনুমানিক)"]
+      ["Inverter / MPPT", h.f(actualKwp,1)+" kW শ্রেণি — AC output sanctioned load-এর 100%-এর বেশি নয়"],
+      ["Charge controller (off-grid)", h.f(actualKwp*1000/48,0)+" A শ্রেণি (48 V ধরে, আনুমানিক)"],
+      ["DC cable ধারণা", "Panel থেকে inverter যত ছোট, drop তত কম — Cable calculator-এ যাচাই করুন"],
+      ["Net metering credit", "Export-এর 90% credit, 10% maintenance charge বাদ"+(h.has(v.export)?" · "+h.n(v.export)+" unit export → "+h.f(h.n(v.export)*0.9,0)+" unit credit":"")],
+      ["Settlement", "ত্রৈমাসিক (Mar/Jun/Sep/Dec) bulk tariff-এ; demand/meter charge + VAT তবু দিতে হয়"],
     ];
     var checks=[];
     if (v.system==="grid"||v.system==="hybrid") {
       var sanc=h.has(v.sanctioned)?h.n(v.sanctioned):0;
       if (sanc>0) checks.push([actualKwp<=sanc?"ok":"warn",
         actualKwp<=sanc?"Net metering: sanctioned load-এর মধ্যে আছে":"Net metering: panel sanctioned load-এর বেশি",
-        "নিয়ম: inverter output অনুমোদিত load-এর 100% পর্যন্ত (Net Metering Guideline 2025)"]);
-      else checks.push(["warn","Sanctioned load লিখলে net metering যাচাই হবে","সীমা অনুমোদিত load-এর 100%"]);
+        "নিয়ম: inverter AC output sanctioned load-এর 100% পর্যন্ত, export credit 90% (Net Metering Guideline 2025)"]);
+      else checks.push(["warn","Sanctioned load লিখলে net metering যাচাই হবে","inverter AC output sanctioned load-এর 100% পর্যন্ত, export credit 90%"]);
     }
     if (v.system!=="grid" && h.has(v.backup) && h.has(v.loadw)) {
       var wh=h.n(v.loadw)*h.n(v.backup);
@@ -49,7 +55,7 @@ WW.register({
     }
     checks.push(["ok","বাংলাদেশে রোদ 4–6.5 kWh/m²/day","এখানে রক্ষণশীল "+psh+" ঘণ্টা ধরা হয়েছে"]);
     return { stats:stats, checks:checks,
-      note:"সূত্র: kWp = দৈনিক kWh ÷ (রোদের ঘণ্টা × 0.78 system efficiency, আনুমানিক)। Net metering 100% (2025 guideline)। দাম/payback জায়গা অনুযায়ী বদলায় — এখানে ধরা হয়নি, যাচাই বাকি।",
+      note:"সূত্র: kWp = দৈনিক kWh ÷ (রোদের ঘণ্টা × 0.78 system efficiency, আনুমানিক)। Net metering export credit 90%, 10% maintenance charge বাদ (Net Metering Guideline 2025)। দাম/payback জায়গা অনুযায়ী বদলায় — এখানে ধরা হয়নি, যাচাই করে নিবেন।",
       summary:{ t:"Solar PV Sizing", lines:["দৈনিক "+kwh+" unit, রোদ "+psh+" ঘণ্টা",
         actualKwp.toFixed(2)+" kWp, "+panels+" panel, মাসে ~"+h.f(monthly,0)+" unit"] } };
   }

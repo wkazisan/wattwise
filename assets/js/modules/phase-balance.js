@@ -35,7 +35,8 @@ WW.register({
         ["গড় current", h.f(avg, 1) + " A"],
         ["Imbalance", h.f(imbalance, 1) + " %", true],
         ["Neutral current", h.f(neutral, 1) + " A", true],
-        ["মোট load", h.f(kw[0] + kw[1] + kw[2]) + " kW"]
+        ["মোট load", h.f(kw[0] + kw[1] + kw[2]) + " kW"],
+        ["Busbar / main breaker ধারণা", Math.max.apply(null,amps)>63?"MCCB range — Busbar calculator-এ size দেখুন":"MCB range — Protection Device-এ curve দেখুন"]
       ],
       checks: [[ok ? "ok" : "bad",
         ok ? "Balance ভালো — imbalance 10%-এর মধ্যে" : "Imbalance বেশি — 10%-এর উপরে",

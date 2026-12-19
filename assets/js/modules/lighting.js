@@ -42,7 +42,7 @@ WW.register({
       ],
       checks: [["ok", count + "টি fitting-এ target " + h.fi(lux) + " lux পূরণ হবে",
         "হিসাবমতো ঠিক " + h.f(exact) + "টি — উপরের পূর্ণ সংখ্যা নেওয়া হয়েছে"]],
-      note: "Lumen method: N = (lux × area) ÷ (lumen × UF × MF)। Lux-এর মানগুলো সাধারণ সুপারিশ — BNBC-র বাধ্যতামূলক মান নয়, যাচাই বাকি। UF দেয়াল/ছাদের রঙ আর fitting-এর ধরন অনুযায়ী বদলায়।",
+      note: "Lumen method: N = (lux × area) ÷ (lumen × UF × MF)। Lux-এর মানগুলো সাধারণ সুপারিশ — BNBC-র বাধ্যতামূলক মান নয়, যাচাই করে নিবেন। UF দেয়াল/ছাদের রঙ আর fitting-এর ধরন অনুযায়ী বদলায়।",
       summary: { t: "Lighting",
         lines: ["ঘর " + v.len + "×" + v.wid + " m, target " + h.fi(lux) + " lux",
           "Fitting " + count + "টি, মোট " + h.fi(totalW) + " W"] }

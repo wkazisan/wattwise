@@ -26,7 +26,7 @@ WW.register({
     caps.forEach(function(c,i){stats.push(["CAP "+(i+1),c]);});
     if(h.has(v.outage))stats.push(["বিদ্যুৎ যাওয়া","মাসে "+v.outage+" বার"+(h.has(v.customers)?" ("+v.customers+" জন প্রভাবিত)":"")]);
     return{stats:stats,checks:[[total>=85?"ok":total>=60?"warn":"bad",
-      total>=85?"অবস্থা ভালো":"সংশোধনের তালিকা (CAP) ধরে কাজ করো","Audit-এর অফিসিয়াল মানদণ্ড যাচাই বাকি"]],
-      note:"Score এই tool-এর নিজস্ব ধারণা — অফিসিয়াল audit (যেমন RSC ধাঁচে) আলাদা মানদণ্ডে হয়, যাচাই বাকি।",
+      total>=85?"অবস্থা ভালো":"সংশোধনের তালিকা (CAP) ধরে কাজ করো","Audit-এর অফিসিয়াল মানদণ্ড যাচাই করে নিবেন"]],
+      note:"Score এই tool-এর নিজস্ব ধারণা — অফিসিয়াল audit (যেমন RSC ধাঁচে) আলাদা মানদণ্ডে হয়, যাচাই করে নিবেন।",
       summary:{t:"Audit Checklist",lines:["Score "+total+"/100, CAP "+caps.length+"টি"]}};
   }});

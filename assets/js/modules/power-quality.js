@@ -18,9 +18,9 @@ WW.register({
       ["Neutral তার","THD বেশি হলে neutral-এ triplen harmonic জমে — neutral মোটা রাখো"]];
     var checks=[[thd>=15?"warn":"ok",
       thd>=15?"Harmonic-এ transformer/capacitor গরম হতে পারে":"THD সহনীয়",
-      "সীমা সাধারণ নির্দেশিকা — যাচাই বাকি (IEEE 519 মিলিয়ে দেখো)"],
+      "সীমা সাধারণ নির্দেশিকা — যাচাই করে নিবেন (IEEE 519 মিলিয়ে দেখো)"],
       ["warn","Capacitor bank থাকলে detuned reactor যাচাই করো","Resonance-এ harmonic বাড়তে পারে"]];
     return{stats:stats,checks:checks,
-      note:"THD মেপে নিতে হয় power quality analyzer দিয়ে। SPD type সাধারণ নির্দেশিকা, যাচাই বাকি।",
+      note:"THD মেপে নিতে হয় power quality analyzer দিয়ে। SPD type সাধারণ নির্দেশিকা, যাচাই করে নিবেন।",
       summary:{t:"Power Quality",lines:["THD "+thd+"% → "+verdict+", SPD "+spd]}};
   }});

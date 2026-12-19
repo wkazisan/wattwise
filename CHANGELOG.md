@@ -5,6 +5,18 @@
 
 ---
 
+## 20 December 2026
+
+### v0.27 (beta) — 39 → 25 calculator, Zisan-এর নির্দেশে
+- **বাদ (নাম ধরে বলা 14টি):** Generation/Plant Economics, CT/PT ও Metering, Audit Checklist, Earthing Grid, Overhead Sag, Distribution Line VD, Transformer Analysis, Power Quality (SPD Lightning/LPS-এর সঙ্গে থাকে), ABC Viva, EEE Study, Communication Study, DESCO sanctioned load, বাসা Layout/DB, PLC Analog Scaling। পুরনো URL Library-তে redirect। নাম না-বলা কোনো calculator বাদ হয়নি।
+- **যোগ/বড়:** Protection Device (MCB/MCCB/RCBO/RCCB/overload/SPD/fuse, BD-তে পাওয়া size, curve/category, breaking capacity), PF/PFI advanced (step, detuned, APFC, discharge, fuse/contactor), Transformer industry (%Z, fault, tap, vector, cooling, protection) + Short-Circuit, Motor type/torque/RPM-slip/VFD rating ও affinity, UPS/IPS+Battery (surge, series/parallel, DoD, C-rate, runtime, charging, waveform), Generator (fuel, derating, exhaust/ventilation/noise, sync), Solar all-in-one (inverter/MPPT, controller, cable, roof, net metering **90% credit**), Phase Balancing+Busbar ধারণা, Maintenance expanded (battery/boiler, PM schedule), LPS deeper (SPD coordination), Basic Tools (RMS, capacitor/resistor code, runtime, star-delta, load factor, series/parallel), earthing types, cable সর্বোচ্চ দৈর্ঘ্য ও derating, load/demand/diversity factor।
+- **ঠিক:** BNBC socket 250 mm, switch 1220 mm; prepaid recharge (প্রথম recharge-এ demand+rent, VAT 5%, rebate 0.5%, বাদ পড়া মাস); Wiring service cable kW অনুযায়ী বদলায়; “যাচাই বাকি” বদলে “যাচাই করে নিবেন”।
+- **UI/SEO:** হিসাব/রিসেট/উদাহরণ বোতাম input-এর নিচে, feedback/link-copy box বাদ, Load overlap ঠিক, Enter-এ পরের field ও শেষে auto-calc, Home/Library/title একই নাম, প্রতি calculator-এর নিচে গণিত/Formula page (`/<slug>-calculator/maths`), URL `/...-calculator` + পুরনো redirect, footer শুধু WattWise · Open Source (MIT) · Built with Muse AI · beta v0.27, Privacy/Use Policy (সরকারি reference, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই), About Me page `/about-me` (SEO/Person JSON-LD, sitemap-এ আছে, home/nav/footer-এ link নেই)।
+- **সংখ্যা:** 25 calculator, sitemap 58 URL, SW cache v16। বানানো সংখ্যা নেই।
+- **যাচাই:** tests 81/81; bill 180 unit/2 kW = ৳1,481.55 অপরিবর্তিত।
+
+---
+
 ## 17 December 2026
 
 ### Practical addition (বই + note থেকে, theory বাদ) — 36 → 39 calculator

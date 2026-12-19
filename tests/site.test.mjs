@@ -19,7 +19,7 @@ test("HTML sanity: title, manifest, css, load order", () => {
   assert.ok(order.every((i) => i > -1));
   assert.deepEqual([...order].sort((a, b) => a - b), order, "config→data→registry→app");
   const appIdx = html.indexOf("js/app.js");
-  for (const m of ["phase-balance", "lighting", "motor", "battery", "plc-scaling"])
+  for (const m of ["phase-balance", "lighting", "motor", "battery", "generator"])
     assert.ok(html.indexOf(m + ".js") > -1 && html.indexOf(m + ".js") < appIdx, m);
 });
 
@@ -54,11 +54,11 @@ test("registry: ৫টা Phase 2 module register হয়, calculate চলে
   for (const f of ["assets/js/site.config.js", "assets/js/modules/registry.js",
     "assets/js/modules/phase-balance.js", "assets/js/modules/lighting.js",
     "assets/js/modules/motor.js", "assets/js/modules/battery.js",
-    "assets/js/modules/plc-scaling.js"])
+    "assets/js/modules/generator.js"])
     vm.runInContext(read(f), sandbox);
   assert.equal(sandbox.WW.modules.length, 5);
   assert.deepEqual([...sandbox.WW.modules.map(m => m.moduleNo)].sort((a, b) => a - b),
-    [10, 11, 12, 14, 34]);
+    [10, 11, 12, 13, 14]);
   const h = { n: Number, has: v => v !== "" && v != null && isFinite(parseFloat(v)),
     f: (x, d = 2) => Number(x).toFixed(d), fi: x => String(Math.round(x)),
     pickBreaker: a => [6,10,16,20,25,32,40,50,63].find(r => r >= a) ?? 63 };
@@ -76,7 +76,7 @@ test("data.js-তে verified tariff আছে", () => {
   const d = read("assets/js/data.js");
   for (const rate of ["5.26", "8.50", "9.10", "9.62", "15.01", "17.35"])
     assert.ok(d.includes(rate), rate);
-  assert.match(d, /আয়রন',1500,'গড় মান · যাচাই বাকি'/);
+  assert.match(d, /আয়রন',1500,'গড় মান · যাচাই করে নিবেন'/);
 });
 
 let server, base;
@@ -101,7 +101,7 @@ test("local HTTP: সব asset 200", async () => {
     "/assets/js/data.js", "/assets/js/site.config.js", "/assets/js/modules/registry.js",
     "/assets/js/modules/phase-balance.js", "/assets/js/modules/lighting.js",
     "/assets/js/modules/motor.js", "/assets/js/modules/battery.js",
-    "/assets/js/modules/plc-scaling.js", "/manifest.webmanifest", "/sw.js",
+    "/assets/js/modules/generator.js", "/manifest.webmanifest", "/sw.js",
     "/icon.svg", "/docs/module-diagrams.html"];
   for (const p of paths) {
     const res = await fetch(base + p);

@@ -19,7 +19,7 @@ WW.register({
     var r=rho/4*Math.sqrt(Math.PI/area)+rho/lt;
     var stats=[["Grid resistance",h.f(r,2)+" Ω (আনুমানিক)",true],["Grid-এর ক্ষেত্রফল",h.f(area,0)+" m²"],
       ["Conductor মোট (আনুমানিক)",h.f(lt,0)+" মিটার"]];
-    var checks=[["warn","এটা প্রাথমিক ধারণা — IEEE 80 অনুযায়ী পূর্ণ নকশা লাগবে","Step/touch voltage এখানে হিসাব হয়নি, যাচাই বাকি"]];
+    var checks=[["warn","এটা প্রাথমিক ধারণা — IEEE 80 অনুযায়ী পূর্ণ নকশা লাগবে","Step/touch voltage এখানে হিসাব হয়নি, যাচাই করে নিবেন"]];
     if(h.has(v.fault)){
       var gpr=h.n(v.fault)*r;
       stats.push(["Grid potential rise (GPR)",h.f(gpr,0)+" V"]);

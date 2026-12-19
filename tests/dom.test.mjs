@@ -35,20 +35,20 @@ const go = (p) => {
 };
 const pageText = () => doc.querySelector("#page").textContent;
 
-test("Home render হয়, hero + সব 39 calculator card আছে", () => {
+test("Home render হয়, hero + সব 25 calculator card আছে", () => {
   assert.match(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
-  assert.match(pageText(), /258\+ calculation/);
+  assert.match(pageText(), /beta v0.27/);
   const side = doc.querySelector("#sidebar").textContent;
-  for (const name of ["WattWise", "হোম", "সব Calculator", "বিভাগ", "আরো", "যোগাযোগ"])
+  for (const name of ["WattWise", "হোম", "সব Calculator", "বিভাগ", "আরো"])
     assert.ok(side.includes(name), name);
   for (const name of ["Motor Calculator", "Phase Balancing",
-    "Lighting Calculator", "UPS/IPS", "PLC Analog Scaling", "Load Calculator"])
+    "Lighting Calculator", "UPS/IPS", "Load Calculator"])
     assert.ok(pageText().includes(name), name);
-  assert.equal(doc.querySelectorAll("#page .tool").length, 39);
+  assert.equal(doc.querySelectorAll("#page .tool").length, 25);
 });
-test("Library-তে 39 module, Phase 2 নতুনগুলো চলছে", () => {
+test("Library-তে 25 calculator, Phase 2 নতুনগুলো চলছে", () => {
   go("library");
-  assert.match(pageText(), /39টি module/);
+  assert.match(pageText(), /25টি calculator/);
   assert.ok(doc.querySelector('[data-go="motor"]'));
   assert.ok(doc.querySelector('[data-go="battery"]'));
 });
@@ -66,13 +66,11 @@ test("Battery: 400W 3 ঘণ্টা → 236 Ah", () => {
   assert.match(pageText(), /236 Ah/);
   assert.match(pageText(), /VA/);
 });
-test("Phase balance + Lighting + PLC উদাহরণ চলে", () => {
+test("Phase balance + Lighting উদাহরণ চলে", () => {
   go("phasebal"); doc.querySelector('[data-act="example"]').click();
   assert.match(pageText(), /Neutral current/);
   go("lighting"); doc.querySelector('[data-act="example"]').click();
   assert.match(pageText(), /4 টি/);
-  go("plcscale"); doc.querySelector('[data-act="example"]').click();
-  assert.match(pageText(), /13,824/); // 12 mA = অর্ধেক = 27648/2
 });
 test("পুরনো calculator অক্ষত: Bill উদাহরণে 350 unit-এর বিল", () => {
   go("bill");
@@ -100,7 +98,7 @@ test("Top nav: হোম, সব Calculator, বিভাগ dropdown, theme opt
   assert.ok(!side.includes("জনপ্রিয় বিভাগ"));
   // mobile bottom nav-এ প্রধান পেজই থাকে
   const bnText = doc.querySelector("#bottomnav").textContent;
-  for (const t of ["হোম", "হিসাব (৩৯)", "বিদ্যুৎ বিল", "আরো"]) assert.ok(bnText.includes(t), t);
+  for (const t of ["হোম", "হিসাব (25)", "বিদ্যুৎ বিল", "আরো"]) assert.ok(bnText.includes(t), t);
   assert.equal(doc.querySelectorAll("#bottomnav > button").length, 4);
   for (const t of ["Auto", "Light", "Dark"]) assert.ok(side.includes(t), t);
 });
@@ -167,16 +165,16 @@ test("Header ডানদিকে sun/moon theme button: click-এ Light/Dark �
   // Auto option আরো menu/Settings-এর জন্য রয়ে গেছে
   assert.ok(doc.querySelector('#sidebar [data-theme-choice="auto"]'));
 });
-test("Home chips: আসল category সংখ্যা 11/6/9/8/5", () => {
+test("Home chips: আসল category সংখ্যা 8/5/8/2/2", () => {
   go("home");
   const chips = [...doc.querySelectorAll(".catchips .chip")].map(c => c.textContent);
-  assert.deepEqual(chips, ["সব (39)", "বাসা ও বিল (11)", "Energy ও ব্যাকআপ (6)",
-    "শিল্প ও সেফটি (9)", "Line ও Power System (8)", "Study Tools (5)"]);
+  assert.deepEqual(chips, ["সব (25)", "বাসা ও বিল (8)", "Energy ও ব্যাকআপ (5)",
+    "শিল্প ও সেফটি (8)", "Line ও Power System (2)", "Study Tools (2)"]);
 });
-test("সব 39 calculator title-এ Calculator শব্দ duplicate নয়", () => {
+test("সব 25 calculator title-এ Calculator শব্দ duplicate নয়", () => {
   go("home");
   const ids = [...new Set([...doc.querySelectorAll("#page .tool")].map((el) => el.dataset.go))];
-  assert.equal(ids.length, 39);
+  assert.equal(ids.length, 25);
   const titles = {};
   for (const id of ids) {
     go(id);

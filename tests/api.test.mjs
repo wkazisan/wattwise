@@ -32,9 +32,9 @@ function mockRes() {
   };
 }
 
-test("PAGES: 44টা page (home + 39 calculator + library/reference/report/settings)", () => {
-  assert.equal(PAGES.length, 44);
-  assert.equal(new Set(PAGES).size, 44);
+test("PAGES: 34টা page (home + 25 calculator + library/reference/report/settings/maths/policy/about)", () => {
+  assert.equal(PAGES.length, 34);
+  assert.equal(new Set(PAGES).size, 34);
   for (const p of ["home", "bill", "load", "solarpv", "library", "settings"]) assert.ok(isPage(p), p);
   assert.equal(isPage("../../etc/passwd"), false);
   assert.equal(isPage(""), false);
@@ -106,13 +106,13 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
   assert.match(a, /function abacusKey\(p\)\{return p\.length<3\?p\+'-page':p;\}/);
   // billসহ সব page-এ counter placeholder সঙ্গে সঙ্গে + একই countPageView(page)
   assert.match(a, /id="viewcount"[^>]*>👁 … বার দেখা<\/div>/);
-  assert.match(a, /countPageView\(page\)/);
+  assert.match(a, /countPageView\(/);
   assert.equal((a.match(/\/api\/views/g) || []).length, 1);
 });
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v15/);
+  assert.match(sw, /wattwise-v16/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
 });
 
@@ -172,7 +172,7 @@ test("cron weekly: Upstash থেকে count নিয়ে Sheet webhook-এ 
   assert.equal(sent.total, 18);
   assert.equal(sent.views.home, 10);
   assert.equal(sent.views.bill, 5);
-  assert.equal(Object.keys(sent.views).length, 44);
+  assert.equal(Object.keys(sent.views).length, 34);
 });
 
 test("cron weekly: SHEET_WEBHOOK_URL না থাকলে count ফেরত, ok:false (graceful)", async () => {
@@ -186,7 +186,7 @@ test("cron weekly: SHEET_WEBHOOK_URL না থাকলে count ফেরত, 
   assert.equal(res.statusCode, 200);
   assert.equal(res.json().ok, false);
   assert.equal(res.json().sheetConfigured, false);
-  assert.equal(res.json().total, 44);
+  assert.equal(res.json().total, 34);
 });
 
 test("vercel.json crons: শুক্র 03:00 UTC (09:00 Dhaka) weekly views", () => {

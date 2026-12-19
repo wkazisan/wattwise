@@ -3,17 +3,20 @@
 WW.register({
   id: "motor", moduleNo: 12, name: "Motor Calculator", icon: "gauge",
   category: "শিল্প ও Automation",
-  desc: "HP দিলে full-load current, starting current, starter আর overload relay setting।",
+  desc: "HP দিলে FLC, starting current, torque, RPM/slip, starter, contactor, overload আর VFD rating ও affinity saving।",
   inputs: [
     { k: "hp", label: "Motor-এর ক্ষমতা", unit: "HP", type: "number", ph: "যেমন 5" },
     { k: "phase", label: "Phase", unit: "", type: "select", def: "3",
-      options: [["3", "3-phase (400 V)"], ["1", "1-phase (230 V)"]] },
+      options: [["3", "AC 3-phase (400 V)"], ["1", "AC 1-phase (230 V)"], ["dc", "DC motor (230 V ধরা)"]] },
     { k: "pf", label: "Power factor", unit: "", type: "number", def: 0.85, step: "0.01" },
     { k: "eff", label: "Efficiency (η)", unit: "", type: "number", def: 0.88, step: "0.01" },
+    { k: "rpm", label: "Nameplate RPM", unit: "rpm", type: "number", ph: "যেমন 1440" },
+    { k: "poles", label: "Pole সংখ্যা", unit: "", type: "select", def: "4", options: [["2","2 pole (3000 sync)"],["4","4 pole (1500 sync)"],["6","6 pole (1000 sync)"]] },
+    { k: "speedpct", label: "VFD-তে speed কমাবেন", unit: "%", type: "number", def: 80 },
     { k: "starter", label: "Starter-এর ধরন", unit: "", type: "select", def: "dol",
       options: [["dol", "DOL (সরাসরি)"], ["sd", "Star-Delta"], ["soft", "Soft starter"], ["vfd", "VFD"]] }
   ],
-  example: { hp: 5, phase: "3", pf: 0.85, eff: 0.88, starter: "sd" },
+  example: { hp: 5, phase: "3", pf: 0.85, eff: 0.88, starter: "sd", rpm: 1440, poles: "4", speedpct: 80 },
   calculate: function (v, h) {
     if (!h.has(v.hp)) return null;
     var hp = h.n(v.hp), pf = h.has(v.pf) ? h.n(v.pf) : 0.85, eff = h.has(v.eff) ? h.n(v.eff) : 0.88;
