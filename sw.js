@@ -1,21 +1,21 @@
-const CACHE = "wattwise-v24";
+const CACHE = "wattwise-v25";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./llms.txt", "./icon.svg", "./assets/og-image.svg",
-  "./assets/css/app.css?v=24", "./assets/js/site.config.js", "./assets/js/data.js",
-  "./assets/js/modules/registry.js?v=24", "./assets/js/modules/phase-balance.js?v=24",
-"./assets/js/modules/motor.js?v=24", "./assets/js/modules/battery.js?v=24",
-  "./assets/js/modules/generator.js?v=24",
-  "./assets/js/modules/solar-pv.js?v=24",
-  "./assets/js/modules/ir-test.js?v=24",
-  "./assets/js/modules/maintenance.js?v=24",
-  "./assets/js/modules/short-circuit.js?v=24",
-  "./assets/js/modules/relay-coordination.js?v=24",
-  "./assets/js/modules/safety.js?v=24",
-  "./assets/js/modules/electronics-study.js?v=24",
-  "./assets/js/modules/lightning-lps.js?v=24",
-  "./assets/js/modules/busbar.js?v=24",
-  "./assets/js/modules/wiring-reference.js?v=24",
+  "./assets/css/app.css?v=25", "./assets/js/site.config.js", "./assets/js/data.js",
+  "./assets/js/modules/registry.js?v=25", "./assets/js/modules/phase-balance.js?v=25",
+"./assets/js/modules/motor.js?v=25", "./assets/js/modules/battery.js?v=25",
+  "./assets/js/modules/generator.js?v=25",
+  "./assets/js/modules/solar-pv.js?v=25",
+  "./assets/js/modules/ir-test.js?v=25",
+  "./assets/js/modules/maintenance.js?v=25",
+  "./assets/js/modules/short-circuit.js?v=25",
+  "./assets/js/modules/relay-coordination.js?v=25",
+  "./assets/js/modules/safety.js?v=25",
+  "./assets/js/modules/electronics-study.js?v=25",
+  "./assets/js/modules/lightning-lps.js?v=25",
+  "./assets/js/modules/busbar.js?v=25",
+  "./assets/js/modules/wiring-reference.js?v=25",
   "./assets/js/rust-engine.js",
-  "./assets/js/guides.js?v=24", "./assets/js/app.js?v=24", "./docs/module-diagrams.html"];
+  "./assets/js/guides.js?v=25", "./assets/js/app.js?v=25", "./docs/module-diagrams.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

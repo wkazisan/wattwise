@@ -629,21 +629,26 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
     grid-template-areas:"sel sel del" "qty watt watt" "tot tot tot"}
 }
 
-/* v0.30 interactive components */
-.compcard{max-width:900px}.compsvg{width:100%;height:auto;display:block}
-.compsvg text{fill:var(--text);font-size:15px;font-weight:600}
-.comp-tank,.comp-box{fill:var(--surface-muted,#eef3f0);stroke:var(--border);stroke-width:2}
+/* v0.30 interactive components — use site theme vars (--ink/--card/--line);
+   --text/--surface/--border do not exist and rendered labels black-on-black
+   (transformer SVG) and white-on-white (PLC box in dark theme) */
+.compcard{max-width:900px;overflow:hidden}.compsvg{width:100%;height:auto;display:block}
+.compsvg text{fill:var(--ink);font-size:15px;font-weight:600;pointer-events:none}
+.comp-tank,.comp-box{fill:var(--card2);stroke:var(--line);stroke-width:2}
 .comp-core{fill:#f3c969;stroke:#9a6b00;stroke-width:3}
-.comppart rect{fill:var(--surface);stroke:var(--border);stroke-width:2;cursor:pointer;transition:transform .25s}
-.comppart:hover rect,.comppart.on rect{stroke:#0B6E4F;stroke-width:3}
+.compsvg .comp-core-label{fill:#3a2a00}
+.comppart rect{fill:var(--card);stroke:var(--line);stroke-width:2;cursor:pointer;transition:transform .25s}
+.comppart:hover rect,.comppart.on rect{stroke:var(--green);stroke-width:3}
 .comppart.on{transform:translateY(-4px)}
 .compinfo,.compmsg{margin-top:14px}.wirebank,.compbtns,.quizopts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.wirechip,.terminal{min-height:48px;padding:12px 16px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;cursor:grab;touch-action:manipulation}
+.wirechip,.terminal{min-height:48px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:grab;touch-action:manipulation;min-width:0;max-width:100%;flex:1 1 150px;white-space:normal;overflow-wrap:anywhere}
 .wirechip.on{border-color:#B77900;background:#fff3d6;color:#111}.wirechip.done{border-color:#0B6E4F;background:#dff5ea;color:#111}
-.plcbox{border:3px solid #0B6E4F;border-radius:18px;padding:18px;text-align:center;background:var(--surface-muted,#eef3f0)}
+.plcbox{border:3px solid var(--green);border-radius:18px;padding:18px;text-align:center;background:var(--card2);color:var(--ink)}
 .terminals{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.compbtns .btn,.quizopts .btn{min-width:0;max-width:100%;flex:1 1 140px;white-space:normal;justify-content:center;text-align:center}
 .comp-motor{fill:#dbeafe;stroke:#2563eb;stroke-width:3}.comp-motor.spin{animation:compspin 1.2s linear infinite;transform-origin:520px 110px}
-.comp-wire{stroke:#888;stroke-width:5}.comp-wire.live{stroke:#0B6E4F}.comp-box.live{stroke:#0B6E4F;stroke-width:4}
+.compsvg .comp-motor-label{fill:#12325e}
+.comp-wire{stroke:var(--muted);stroke-width:5}.comp-wire.live{stroke:var(--green)}.comp-box.live{stroke:var(--green);stroke-width:4}
 @keyframes compspin{to{transform:rotate(360deg)}}
 .quizopt.correct{background:#0B6E4F;color:#fff}.quizopt.wrong{background:#b42318;color:#fff}
 @media (prefers-reduced-motion:reduce){.comp-motor.spin{animation:none}.comppart{transition:none}}

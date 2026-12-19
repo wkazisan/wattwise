@@ -1364,7 +1364,7 @@ function pgComponents(){
     return '<g class="comppart'+(COMP.part===k?' on':'')+'" data-act="comppart" data-part="'+k+'" tabindex="0" role="button" aria-label="'+esc(XFMR_PARTS[k][0])+'">'+
     '<rect x="'+x+'" y="'+y+'" width="105" height="52" rx="10"/><text x="'+(x+52)+'" y="'+(y+31)+'" text-anchor="middle">'+esc(XFMR_PARTS[k][0].split(' ')[0])+'</text></g>';
   }).join('')+
-  '<circle cx="320" cy="215" r="58" class="comp-core"/><text x="320" y="220" text-anchor="middle">Core + Winding</text></svg>'+
+  '<circle cx="320" cy="215" r="58" class="comp-core"/><text x="320" y="220" text-anchor="middle" class="comp-core-label">Core + Winding</text></svg>'+
   '<div class="compinfo"><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+
   '<a class="btn primary" href="'+pathFor(p[3])+'" data-go="'+p[3]+'">'+esc(p[2])+' →</a></div></div>';
  }else if(COMP.mode==='wiring'){
@@ -1387,7 +1387,7 @@ function pgComponents(){
   '<svg class="compsvg" viewBox="0 0 640 220" role="img" aria-label="DOL starter simulation">'+
   '<rect x="60" y="70" width="130" height="80" rx="12" class="comp-box"/><text x="125" y="115" text-anchor="middle">MCB</text>'+
   '<rect x="255" y="70" width="130" height="80" rx="12" class="comp-box '+(st==='run'?'live':'')+'"/><text x="320" y="115" text-anchor="middle">Contactor</text>'+
-  '<circle cx="520" cy="110" r="58" class="comp-motor '+(st==='run'?'spin':'')+'"/><text x="520" y="115" text-anchor="middle">Motor</text>'+
+  '<circle cx="520" cy="110" r="58" class="comp-motor '+(st==='run'?'spin':'')+'"/><text x="520" y="115" text-anchor="middle" class="comp-motor-label">Motor</text>'+
   '<path d="M190 110h65M385 110h77" class="comp-wire '+(st==='run'?'live':'')+'"/></svg>'+
   '<p class="compmsg" role="status">'+({off:'Motor বন্ধ। Start চাপুন।',run:'Motor চলছে — contactor ধরে আছে, current যাচ্ছে।',overload:'Overload relay trip করেছে — motor গরম/বেশি load, ঠান্ডা হলে reset করুন।',short:'MCB trip করেছে — short circuit! Fault সারিয়ে তবেই চালু করুন।',leakage:'RCBO trip করেছে — earth leakage! Insulation যাচাই করুন।'}[st])+'</p>'+
   '<div class="compbtns"><button class="btn primary" data-act="compdol" data-state="run">▶ Start</button>'+

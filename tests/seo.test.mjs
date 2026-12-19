@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=24"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=25"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v24/);
+  assert.match(sw, /wattwise-v25/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=24", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=25", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=24"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=24"/);
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=25"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=25"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=24/);
-  assert.match(sw, /app\.js\?v=24/);
+  assert.match(sw, /app\.css\?v=25/);
+  assert.match(sw, /app\.js\?v=25/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -129,4 +129,14 @@ test("guides + prerender static HTML + AI SEO", () => {
   assert.match(read("llms-full.txt"), /90%/);
   assert.match(read("README.md"), /guides\/electricity-bill-bangladesh/);
   assert.ok(read("docs/BACKLINKS.md").includes("no spam"));
+});
+
+test("components labels use defined theme vars, no black-on-black/white-on-white", () => {
+  const css = read("assets/css/app.css");
+  assert.ok(!/var\(--(text|surface|surface-muted|border)\)/.test(css), "undefined CSS vars");
+  assert.match(css, /\.compsvg text\{fill:var\(--ink\)/);
+  assert.match(css, /\.comppart rect\{fill:var\(--card\)/);
+  assert.match(css, /\.plcbox\{[^}]*background:var\(--card2\);color:var\(--ink\)/);
+  assert.match(css, /\.wirechip,\.terminal\{[^}]*background:var\(--card\);color:var\(--ink\)/);
+  assert.match(css, /\.compbtns \.btn[^{]*\{[^}]*min-width:0/);
 });

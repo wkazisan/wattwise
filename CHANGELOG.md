@@ -7,6 +7,8 @@
 
 ## 20 December 2026
 
+- **ঠিক (Components label):** Transformer SVG-র label কালো box-এ কালো লেখা আর PLC box dark theme-এ সাদা পটভূমিতে সাদা লেখা দেখাত — CSS-এ না-থাকা variable (`--text/--surface/--border`) ব্যবহার হয়েছিল। এখন site-এর আসল theme variable (`--ink/--card/--card2/--line`), core/motor label-এ গাঢ় লেখা, fault/wire বোতাম wrap হয়ে card-এর বাইরে যায় না। Cache v25।
+
 ### v0.30 (beta) — Interactive Components, cable standard, earthing types
 - **যোগ:** `/components` Interactive Components ও Tools — Transformer exploded view (core/HV/LV/oil/conservator/breather/bushing/radiator/tap/Buchholz part-এ tap করলে নাম, কাজ ও related calculator), PLC wiring drag/tap practice (sensor/push button input, lamp/contactor output; ঠিক হলে সবুজ, ভুল হলে hint), DOL simulate (start/stop, overload/short/earth-leakage fault-এ সঠিক device trip), ABC viva quiz, সব component catalogue। নিজের SVG, phone touch, offline।
 - **বদল (Cable):** তারের ধরন selector — BYA, BYA-FR/FRLS, LSZH, BYM/BYFY, flexible, NYY, XLPE 2XY/N2XY, armoured, MV XLPE 6/10(12) kV; প্রতিটার company standard label (BDS 900/BS 6004, BS 7211, BDS 899/BS 6500, VDE 0271/IEC 60502-1, IEC 60502-2), voltage grade U0/U(Um) ও peak voltage check, installation/ambient/grouping derating, resistance Ω/km ও I²R loss। Size শুধু ampere/table দিয়ে নয় — current, resistance, peak voltage, voltage drop একসঙ্গে বিবেচনা করে। Standard cable table-কে ব্যক্তিগত note বলা বন্ধ।
