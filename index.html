@@ -13,9 +13,9 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব</title>
-<meta name="description" content="WattWise: BNBC, DESCO ও BERC নিয়মে load, cable, MCB/MCCB/RCBO, voltage drop, earthing, bill, solarসহ ২২ calculator-এর electrical হিসাব।">
-<meta property="og:title" content="WattWise — বাংলাদেশের Electrical Calculation">
-<meta property="og:description" content="BNBC, DESCO ও BERC নিয়মে load, cable, MCB, voltage drop, earthing, বিলসহ ২২ calculator-এর electrical হিসাব।">
+<meta name="description" content="বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।">
+<meta property="og:title" content="WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব">
+<meta property="og:description" content="বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow">
@@ -32,12 +32,10 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WattWise — ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে; 22 calculator, beta v0.30">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WattWise — বাংলাদেশের Electrical Calculation">
+<meta name="twitter:title" content="WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব">
 <meta name="twitter:image" content="https://wattwise.asf.sale/assets/og-image.svg">
-<meta name="twitter:description" content="BNBC, DESCO ও BERC নিয়মে load, cable, MCB, voltage drop, earthing, বিলসহ electrical হিসাব — ফ্রি ও open source।">
-<script type="application/ld+json" id="ww-jsonld">
-{"@context":"https://schema.org","@type":"WebApplication","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","description":"বাংলাদেশের BNBC, DESCO ও BERC নিয়মে load, cable sizing, voltage drop, MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer, motor, UPS/battery ও motor, solar হিসাবের ফ্রি open-source calculator।","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true}
-</script>
+<meta name="twitter:description" content="বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।">
+<script type="application/ld+json" id="ww-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://wattwise.asf.sale/#website","name":"WattWise","url":"https://wattwise.asf.sale/","inLanguage":"bn","publisher":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan","url":"https://wattwise.asf.sale/about-me"}},{"@type":"WebApplication","@id":"https://wattwise.asf.sale/#app","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan","url":"https://wattwise.asf.sale/about-me"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"বিদ্যুৎ বিল হিসাব কোন রেটে হয়?","acceptedAnswer":{"@type":"Answer","text":"BERC-এর জুন 2026 জাতীয় রেটে — সব বিতরণ কোম্পানিতে unit rate একই, slab, demand charge, মিটার ভাড়া ও VATসহ।"}},{"@type":"Question","name":"WattWise কি ফ্রি?","acceptedAnswer":{"@type":"Answer","text":"হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT), রেজিস্ট্রেশন ছাড়াই, অফলাইনেও চলে।"}}]}]}</script>
 <meta name="theme-color" content="#0B6E4F">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -53,12 +51,13 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
  document.documentElement.setAttribute('data-theme-pref',pref);})();
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="stylesheet" href="/assets/css/app.css?v=23">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt">
+<link rel="stylesheet" href="/assets/css/app.css?v=24">
 </head>
 <body>
 <div class="shell">
   <nav class="sidebar" id="sidebar" aria-label="মূল মেনু"></nav>
-  <main id="page"></main>
+  <main id="page"><article><h1>WattWise — বাংলাদেশের Electrical Calculator</h1><p>BNBC, BERC ও DESCO-র যাচাই করা মানে load, cable, protection, earthing, বিদ্যুৎ বিল, PF/PFI, transformer, motor, solarসহ ২২টি calculator। হিসাব চূড়ান্ত নয় — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><nav aria-label="সব calculator ও guide"><ul><li><a href="/load-calculator">Load Calculator</a></li><li><a href="/cable-voltage-drop-calculator">Cable ও Voltage Drop</a></li><li><a href="/protection-device-calculator">Protection Device</a></li><li><a href="/earthing-calculator">Earthing</a></li><li><a href="/electricity-bill-calculator">বিদ্যুৎ বিল Calculator</a></li><li><a href="/pf-pfi-calculator">PF / PFI Calculator</a></li><li><a href="/transformer-calculator">Transformer</a></li><li><a href="/basic-tools-calculator">Basic Tools</a></li><li><a href="/phase-balancing-calculator">phasebal</a></li><li><a href="/motor-calculator">motor</a></li><li><a href="/ups-ips-battery-calculator">battery</a></li><li><a href="/generator-calculator">generator</a></li><li><a href="/solar-pv-calculator">solarpv</a></li><li><a href="/ir-test-calculator">irtest</a></li><li><a href="/maintenance-checklist-calculator">maintenance</a></li><li><a href="/short-circuit-calculator">shortcircuit</a></li><li><a href="/protection-coordination-relay-calculator">relay</a></li><li><a href="/safety-calculator">safety</a></li><li><a href="/electronics-study-tools-calculator">electronics</a></li><li><a href="/lightning-lps-calculator">lps</a></li><li><a href="/busbar-calculator">busbar</a></li><li><a href="/wiring-quick-reference-calculator">wiringref</a></li><li><a href="/guides/electricity-bill-bangladesh">বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab, demand charge ও VAT</a></li><li><a href="/guides/cable-size-selection">কত mm² তার লাগবে — current, voltage drop ও derating একসঙ্গে</a></li><li><a href="/guides/mcb-rccb-selection">MCB, MCCB, RCCB, RCBO — কোনটা কখন, কত ampere</a></li><li><a href="/guides/earthing-system">Earthing system — rod, pipe, plate ও chemical, কত ohm লাগবে</a></li><li><a href="/guides/load-calculation-home">বাসার load calculation — connected load থেকে sanctioned load</a></li><li><a href="/guides/solar-net-metering-bangladesh">Rooftop solar ও net metering — 90% export credit কীভাবে কাজ করে</a></li><li><a href="/guides/power-factor-pfi">Power factor ও PFI — kVAr capacitor, step ও surcharge</a></li><li><a href="/guides/motor-starter-vfd">Motor starter ও VFD — FLC, DOL, star-delta, overload setting</a></li></ul></nav></article></main>
 </div>
 <footer class="sitefoot"><div class="inner">⚡ <b>WattWise</b> · Open Source (MIT) · Built with Muse AI · beta v0.30</div></footer>
 <nav class="bottomnav" id="bottomnav" aria-label="মূল মেনু"></nav>
@@ -67,26 +66,27 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
      নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
 <script src="/assets/js/site.config.js"></script>
 <script src="/assets/js/data.js"></script>
-<script src="/assets/js/modules/registry.js?v=23"></script>
-<script src="/assets/js/modules/phase-balance.js?v=23"></script>
-<script src="/assets/js/modules/motor.js?v=23"></script>
-<script src="/assets/js/modules/battery.js?v=23"></script>
-<script src="/assets/js/modules/generator.js?v=23"></script>
-<script src="/assets/js/modules/solar-pv.js?v=23"></script>
-<script src="/assets/js/modules/ir-test.js?v=23"></script>
-<script src="/assets/js/modules/maintenance.js?v=23"></script>
-<script src="/assets/js/modules/short-circuit.js?v=23"></script>
-<script src="/assets/js/modules/relay-coordination.js?v=23"></script>
-<script src="/assets/js/modules/safety.js?v=23"></script>
-<script src="/assets/js/modules/electronics-study.js?v=23"></script>
-<script src="/assets/js/modules/lightning-lps.js?v=23"></script>
-<script src="/assets/js/modules/busbar.js?v=23"></script>
-<script src="/assets/js/modules/wiring-reference.js?v=23"></script>
+<script src="/assets/js/modules/registry.js?v=24"></script>
+<script src="/assets/js/modules/phase-balance.js?v=24"></script>
+<script src="/assets/js/modules/motor.js?v=24"></script>
+<script src="/assets/js/modules/battery.js?v=24"></script>
+<script src="/assets/js/modules/generator.js?v=24"></script>
+<script src="/assets/js/modules/solar-pv.js?v=24"></script>
+<script src="/assets/js/modules/ir-test.js?v=24"></script>
+<script src="/assets/js/modules/maintenance.js?v=24"></script>
+<script src="/assets/js/modules/short-circuit.js?v=24"></script>
+<script src="/assets/js/modules/relay-coordination.js?v=24"></script>
+<script src="/assets/js/modules/safety.js?v=24"></script>
+<script src="/assets/js/modules/electronics-study.js?v=24"></script>
+<script src="/assets/js/modules/lightning-lps.js?v=24"></script>
+<script src="/assets/js/modules/busbar.js?v=24"></script>
+<script src="/assets/js/modules/wiring-reference.js?v=24"></script>
+<script src="/assets/js/guides.js?v=24"></script>
 <script src="/assets/js/rust-engine.js"></script>
-<script src="/assets/js/app.js?v=23"></script>
+<script src="/assets/js/app.js?v=24"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<noscript><nav aria-label="সব calculator"><h2>WattWise — সব Calculator</h2><ul><li><a href="/">হোম</a></li><li><a href="/library">সব Calculator</a></li><li><a href="/load-calculator">load calculator</a></li><li><a href="/cable-voltage-drop-calculator">cable calculator</a></li><li><a href="/protection-device-calculator">protection calculator</a></li><li><a href="/earthing-calculator">earthing calculator</a></li><li><a href="/electricity-bill-calculator">bill calculator</a></li><li><a href="/pf-pfi-calculator">pf calculator</a></li><li><a href="/transformer-calculator">xfmr calculator</a></li><li><a href="/basic-tools-calculator">basic calculator</a></li><li><a href="/phase-balancing-calculator">phasebal calculator</a></li><li><a href="/motor-calculator">motor calculator</a></li><li><a href="/ups-ips-battery-calculator">battery calculator</a></li><li><a href="/generator-calculator">generator calculator</a></li><li><a href="/solar-pv-calculator">solarpv calculator</a></li><li><a href="/ir-test-calculator">irtest calculator</a></li><li><a href="/maintenance-checklist-calculator">maintenance calculator</a></li><li><a href="/short-circuit-calculator">shortcircuit calculator</a></li><li><a href="/protection-coordination-relay-calculator">relay calculator</a></li><li><a href="/safety-calculator">safety calculator</a></li><li><a href="/electronics-study-tools-calculator">electronics calculator</a></li><li><a href="/lightning-lps-calculator">lps calculator</a></li><li><a href="/busbar-calculator">busbar calculator</a></li><li><a href="/wiring-quick-reference-calculator">wiringref calculator</a></li><li><a href="/components">interactive components</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/use-policy">Use Policy</a></li></ul><p>হিসাব চালাতে JavaScript লাগবে।</p></nav></noscript>
+<noscript><nav aria-label="সব calculator"><h2>WattWise — সব Calculator</h2><ul><li><a href="/">হোম</a></li><li><a href="/library">সব Calculator</a></li><li><a href="/load-calculator">load calculator</a></li><li><a href="/cable-voltage-drop-calculator">cable calculator</a></li><li><a href="/protection-device-calculator">protection calculator</a></li><li><a href="/earthing-calculator">earthing calculator</a></li><li><a href="/electricity-bill-calculator">bill calculator</a></li><li><a href="/pf-pfi-calculator">pf calculator</a></li><li><a href="/transformer-calculator">xfmr calculator</a></li><li><a href="/basic-tools-calculator">basic calculator</a></li><li><a href="/phase-balancing-calculator">phasebal calculator</a></li><li><a href="/motor-calculator">motor calculator</a></li><li><a href="/ups-ips-battery-calculator">battery calculator</a></li><li><a href="/generator-calculator">generator calculator</a></li><li><a href="/solar-pv-calculator">solarpv calculator</a></li><li><a href="/ir-test-calculator">irtest calculator</a></li><li><a href="/maintenance-checklist-calculator">maintenance calculator</a></li><li><a href="/short-circuit-calculator">shortcircuit calculator</a></li><li><a href="/protection-coordination-relay-calculator">relay calculator</a></li><li><a href="/safety-calculator">safety calculator</a></li><li><a href="/electronics-study-tools-calculator">electronics calculator</a></li><li><a href="/lightning-lps-calculator">lps calculator</a></li><li><a href="/busbar-calculator">busbar calculator</a></li><li><a href="/wiring-quick-reference-calculator">wiringref calculator</a></li><li><a href="/components">interactive components</a></li><li><a href="/guides">guides</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/use-policy">Use Policy</a></li></ul><p>হিসাব চালাতে JavaScript লাগবে।</p></nav></noscript>
 </body>
 </html>

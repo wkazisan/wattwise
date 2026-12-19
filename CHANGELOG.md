@@ -12,6 +12,11 @@
 - **বদল (Cable):** তারের ধরন selector — BYA, BYA-FR/FRLS, LSZH, BYM/BYFY, flexible, NYY, XLPE 2XY/N2XY, armoured, MV XLPE 6/10(12) kV; প্রতিটার company standard label (BDS 900/BS 6004, BS 7211, BDS 899/BS 6500, VDE 0271/IEC 60502-1, IEC 60502-2), voltage grade U0/U(Um) ও peak voltage check, installation/ambient/grouping derating, resistance Ω/km ও I²R loss। Size শুধু ampere/table দিয়ে নয় — current, resistance, peak voltage, voltage drop একসঙ্গে বিবেচনা করে। Standard cable table-কে ব্যক্তিগত note বলা বন্ধ।
 - **যোগ (Earthing):** Pipe/chemical/plate/rod অনুযায়ী আলাদা input ও formula live (আগে local coded, এখন v0.30-তে push)।
 - **সংখ্যা:** footer beta v0.30, sitemap 53 URL, cache v23, tests 91/91।
+- **যোগ (Guide pages):** `/guides` + 8টি Bangla guide (বিদ্যুৎ বিল, cable size, MCB/RCCB, earthing, load, solar net metering 90%, PF/PFI, motor/VFD) — প্রতিটায় ব্যাখ্যা, FAQ ও calculator link; Article+FAQ schema।
+- **যোগ (Pre-render):** সব 62 route-এর static HTML (`scripts/prerender.mjs`) — আসল title/description/canonical/OG/H1/content/schema প্রথম HTML-এই, SPA তার ওপর hydrate হয়। Sitemap 62 URL।
+- **যোগ (AI SEO):** robots.txt-এ AI crawler allow (GPTBot/ClaudeBot/PerplexityBot/Google-Extended), `/api/` disallow; `llms.txt` হালনাগাদ + `llms-full.txt`; WebSite/WebApplication/Breadcrumb/Article/FAQ schema।
+- **যোগ (Backlink prep, no spam):** README-তে guide/calculator deep link, `docs/BACKLINKS.md` (legit জায়গা + ready copy), `docs/EMBED.md` badge snippet। Cache v24, tests 93/93।
+
 
 - **ঠিক (Earthing):** ধরন বদলালে এখন সেই ধরনের তথ্যই চায় — Pipe-এ pipe-এর ধরন/ব্যাস/wall/ছিদ্র/backfill, Chemical-এ compound-এর ধরন/bore ব্যাস/compound kg/রক্ষণাবেক্ষণ, Plate-এ ধরন/মাপ/পুরুত্ব/গভীরতা/backfill, Rod-এ rod-এর ধরন। প্রতিটার নিজস্ব সূত্রে ফল বদলায় (plate: R≈(ρ/4)√(π/A); chemical: bore ব্যাসের electrode); backfill/compound-এর কম ধরা আনুমানিক বলে লেখা, কাঠকয়লা+লবণের মরিচা/ধুয়ে যাওয়ার সতর্কতা আছে। Cache v22, tests 88/88।
 - **ঠিক (mobile view):** Load calculator-এ যন্ত্র select, সংখ্যা, Watt, মোট আর Phase field-এর লেখা কেটে যেত — appliance row এখন wrap হয় (select পুরো প্রস্থে, সংখ্যা/Watt/মোট পরের সারিতে), mobile-এ field এক কলামে full width। Cache v21।

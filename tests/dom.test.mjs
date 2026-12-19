@@ -293,3 +293,13 @@ test("v0.30 earthing type-specific fields", () => {
   set("method","pipe"); assert.match(pageText(), /Pipe-এর ধরন|pipe/i);
   set("method","chemical"); assert.match(pageText(), /compound|Chemical/i);
 });
+
+test("guides index + guide page render, calculator link", () => {
+  go("guides");
+  assert.match(pageText(), /Guide ও লেখা/);
+  assert.ok(doc.querySelector('[data-go="guide:earthing-system"]'));
+  doc.querySelector('[data-go="guide:earthing-system"]').click();
+  assert.match(pageText(), /Earthing system/);
+  assert.match(pageText(), /সাধারণ প্রশ্ন/);
+  assert.ok(doc.querySelector('[data-go="earthing"]'));
+});

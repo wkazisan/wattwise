@@ -24,9 +24,9 @@ test("robots.txt: সব allow, sitemap link, JS/CSS block নয়", () => {
 test("sitemap.xml: home + 22 calculator + maths + policy/about + main page, কোনো # নয়", () => {
   const x = read("sitemap.xml");
   const locs = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 53);
+  assert.equal(locs.length, 62);
   assert.equal(locs[0], "https://wattwise.asf.sale/");
-  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "report", "settings", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "components", "privacy-policy", "use-policy"])
+  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "report", "settings", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "components", "guides", "guides/electricity-bill-bangladesh", "privacy-policy", "use-policy"])
     assert.ok(locs.includes("https://wattwise.asf.sale/" + p), p);
   assert.ok(locs.every((u) => !u.includes("#")));
   assert.equal(new Set(locs).size, locs.length);
@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=23"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=24"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v23/);
+  assert.match(sw, /wattwise-v24/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=23", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=24", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=23"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=23"/);
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=24"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=24"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=23/);
-  assert.match(sw, /app\.js\?v=23/);
+  assert.match(sw, /app\.css\?v=24/);
+  assert.match(sw, /app\.js\?v=24/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -99,7 +99,7 @@ test("llms.txt: summary + 22 calculator clean link", () => {
   for (const p of ["electricity-bill-calculator", "load-calculator", "pf-pfi-calculator", "solar-pv-calculator", "library", "reference", "about-me"])
     assert.ok(links.includes(p), p);
   assert.ok(!l.includes("#/"), "hash URL নয়");
-  const calc = links.filter((p) => !["library", "reference", "report", "privacy-policy", "use-policy", "about-me", "components"].includes(p));
+  const calc = links.filter((p) => !["library", "reference", "report", "privacy-policy", "use-policy", "about-me", "components", "guides"].includes(p));
   assert.equal(new Set(calc).size, 22);
 });
 
@@ -108,4 +108,25 @@ test("load appliance row wraps, fields never truncated", () => {
   assert.match(css, /grid-template-areas:"sel sel sel del" "qty watt tot tot"/);
   assert.match(css, /@media\(max-width:640px\)\{\s*\.frow\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(css, /\.field,\.frow>\*,\.frow3>\*\{min-width:0\}/);
+});
+
+test("guides + prerender static HTML + AI SEO", () => {
+  const g = read("assets/js/guides.js");
+  assert.equal((g.match(/slug:'/g) || []).length, 8);
+  for (const f of ["guides/index.html", "guides/earthing-system/index.html",
+                   "electricity-bill-calculator/index.html",
+                   "electricity-bill-calculator/maths/index.html", "components/index.html"]) {
+    const h = read(f);
+    assert.match(h, /<h1>/, f);
+    assert.match(h, /rel="canonical" href="https:\/\/wattwise\.asf\.sale\//, f);
+    assert.match(h, /application\/ld\+json/, f);
+  }
+  assert.match(read("guides/earthing-system/index.html"), /"@type":"Article"/);
+  assert.match(read("guides/earthing-system/index.html"), /"@type":"FAQPage"/);
+  const r = read("robots.txt");
+  for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) assert.ok(r.includes(bot), bot);
+  assert.match(r, /Disallow: \/api\//);
+  assert.match(read("llms-full.txt"), /90%/);
+  assert.match(read("README.md"), /guides\/electricity-bill-bangladesh/);
+  assert.ok(read("docs/BACKLINKS.md").includes("no spam"));
 });

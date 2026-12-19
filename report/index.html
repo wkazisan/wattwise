@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<script>
+/* পুরনো ঠিকানা wkazisan.pro.bd/wattwise থেকে নতুন domain-এ redirect */
+if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattwise") === 0) {
+  location.replace("https://wattwise.asf.sale/" + location.search + location.hash);
+}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Report — WattWise</title>
+<meta name="description" content="আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।">
+<meta property="og:title" content="Report — WattWise">
+<meta property="og:description" content="আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<link rel="canonical" href="https://wattwise.asf.sale/report">
+<link rel="alternate" hreflang="bn" href="https://wattwise.asf.sale/report">
+<link rel="alternate" hreflang="x-default" href="https://wattwise.asf.sale/report">
+<meta name="author" content="Waiz Kuruni Ahmed Zisan">
+<meta name="keywords" content="electrical calculator Bangladesh, load calculator, cable sizing, voltage drop, MCB calculator, earthing calculator, electricity bill calculator, BERC tariff, BNBC, DESCO, power factor correction, transformer sizing, solar PV calculator">
+<meta property="og:url" content="https://wattwise.asf.sale/report">
+<meta property="og:site_name" content="WattWise">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://wattwise.asf.sale/assets/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WattWise — ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে; 22 calculator, beta v0.30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report — WattWise">
+<meta name="twitter:image" content="https://wattwise.asf.sale/assets/og-image.svg">
+<meta name="twitter:description" content="আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।">
+<script type="application/ld+json" id="ww-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://wattwise.asf.sale/#website","name":"WattWise","url":"https://wattwise.asf.sale/","inLanguage":"bn","publisher":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan","url":"https://wattwise.asf.sale/about-me"}},{"@type":"WebApplication","@id":"https://wattwise.asf.sale/#app","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"Waiz Kuruni Ahmed Zisan","url":"https://wattwise.asf.sale/about-me"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://wattwise.asf.sale/"},{"@type":"ListItem","position":2,"name":"Report","item":"https://wattwise.asf.sale/report"}]}]}</script>
+<meta name="theme-color" content="#0B6E4F">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* Theme: Auto = device অনুযায়ী, manual Light/Dark localStorage-এ থাকে; paint-এর আগেই বসে */
+(function(){var pref='auto';try{pref=localStorage.getItem('ww-theme')||'auto';}catch(e){}
+ if(['auto','light','dark'].indexOf(pref)<0)pref='auto';
+ var dark=pref==='dark'||(pref==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+ document.documentElement.setAttribute('data-theme-pref',pref);})();
+</script>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt">
+<link rel="stylesheet" href="/assets/css/app.css?v=24">
+</head>
+<body>
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="মূল মেনু"></nav>
+  <main id="page"><article><h1>Report</h1><p>আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।</p><nav aria-label="সব calculator ও guide"><ul><li><a href="/load-calculator">Load Calculator</a></li><li><a href="/cable-voltage-drop-calculator">Cable ও Voltage Drop</a></li><li><a href="/protection-device-calculator">Protection Device</a></li><li><a href="/earthing-calculator">Earthing</a></li><li><a href="/electricity-bill-calculator">বিদ্যুৎ বিল Calculator</a></li><li><a href="/pf-pfi-calculator">PF / PFI Calculator</a></li><li><a href="/transformer-calculator">Transformer</a></li><li><a href="/basic-tools-calculator">Basic Tools</a></li><li><a href="/phase-balancing-calculator">phasebal</a></li><li><a href="/motor-calculator">motor</a></li><li><a href="/ups-ips-battery-calculator">battery</a></li><li><a href="/generator-calculator">generator</a></li><li><a href="/solar-pv-calculator">solarpv</a></li><li><a href="/ir-test-calculator">irtest</a></li><li><a href="/maintenance-checklist-calculator">maintenance</a></li><li><a href="/short-circuit-calculator">shortcircuit</a></li><li><a href="/protection-coordination-relay-calculator">relay</a></li><li><a href="/safety-calculator">safety</a></li><li><a href="/electronics-study-tools-calculator">electronics</a></li><li><a href="/lightning-lps-calculator">lps</a></li><li><a href="/busbar-calculator">busbar</a></li><li><a href="/wiring-quick-reference-calculator">wiringref</a></li><li><a href="/guides/electricity-bill-bangladesh">বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab, demand charge ও VAT</a></li><li><a href="/guides/cable-size-selection">কত mm² তার লাগবে — current, voltage drop ও derating একসঙ্গে</a></li><li><a href="/guides/mcb-rccb-selection">MCB, MCCB, RCCB, RCBO — কোনটা কখন, কত ampere</a></li><li><a href="/guides/earthing-system">Earthing system — rod, pipe, plate ও chemical, কত ohm লাগবে</a></li><li><a href="/guides/load-calculation-home">বাসার load calculation — connected load থেকে sanctioned load</a></li><li><a href="/guides/solar-net-metering-bangladesh">Rooftop solar ও net metering — 90% export credit কীভাবে কাজ করে</a></li><li><a href="/guides/power-factor-pfi">Power factor ও PFI — kVAr capacitor, step ও surcharge</a></li><li><a href="/guides/motor-starter-vfd">Motor starter ও VFD — FLC, DOL, star-delta, overload setting</a></li></ul></nav></article></main>
+</div>
+<footer class="sitefoot"><div class="inner">⚡ <b>WattWise</b> · Open Source (MIT) · Built with Muse AI · beta v0.30</div></footer>
+<nav class="bottomnav" id="bottomnav" aria-label="মূল মেনু"></nav>
+<div class="toast" id="toast" role="status"></div>
+<!-- load order: config → data → registry → modules → app
+     নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
+<script src="/assets/js/site.config.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/modules/registry.js?v=24"></script>
+<script src="/assets/js/modules/phase-balance.js?v=24"></script>
+<script src="/assets/js/modules/motor.js?v=24"></script>
+<script src="/assets/js/modules/battery.js?v=24"></script>
+<script src="/assets/js/modules/generator.js?v=24"></script>
+<script src="/assets/js/modules/solar-pv.js?v=24"></script>
+<script src="/assets/js/modules/ir-test.js?v=24"></script>
+<script src="/assets/js/modules/maintenance.js?v=24"></script>
+<script src="/assets/js/modules/short-circuit.js?v=24"></script>
+<script src="/assets/js/modules/relay-coordination.js?v=24"></script>
+<script src="/assets/js/modules/safety.js?v=24"></script>
+<script src="/assets/js/modules/electronics-study.js?v=24"></script>
+<script src="/assets/js/modules/lightning-lps.js?v=24"></script>
+<script src="/assets/js/modules/busbar.js?v=24"></script>
+<script src="/assets/js/modules/wiring-reference.js?v=24"></script>
+<script src="/assets/js/guides.js?v=24"></script>
+<script src="/assets/js/rust-engine.js"></script>
+<script src="/assets/js/app.js?v=24"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<noscript><nav aria-label="সব calculator"><h2>WattWise — সব Calculator</h2><ul><li><a href="/">হোম</a></li><li><a href="/library">সব Calculator</a></li><li><a href="/load-calculator">load calculator</a></li><li><a href="/cable-voltage-drop-calculator">cable calculator</a></li><li><a href="/protection-device-calculator">protection calculator</a></li><li><a href="/earthing-calculator">earthing calculator</a></li><li><a href="/electricity-bill-calculator">bill calculator</a></li><li><a href="/pf-pfi-calculator">pf calculator</a></li><li><a href="/transformer-calculator">xfmr calculator</a></li><li><a href="/basic-tools-calculator">basic calculator</a></li><li><a href="/phase-balancing-calculator">phasebal calculator</a></li><li><a href="/motor-calculator">motor calculator</a></li><li><a href="/ups-ips-battery-calculator">battery calculator</a></li><li><a href="/generator-calculator">generator calculator</a></li><li><a href="/solar-pv-calculator">solarpv calculator</a></li><li><a href="/ir-test-calculator">irtest calculator</a></li><li><a href="/maintenance-checklist-calculator">maintenance calculator</a></li><li><a href="/short-circuit-calculator">shortcircuit calculator</a></li><li><a href="/protection-coordination-relay-calculator">relay calculator</a></li><li><a href="/safety-calculator">safety calculator</a></li><li><a href="/electronics-study-tools-calculator">electronics calculator</a></li><li><a href="/lightning-lps-calculator">lps calculator</a></li><li><a href="/busbar-calculator">busbar calculator</a></li><li><a href="/wiring-quick-reference-calculator">wiringref calculator</a></li><li><a href="/components">interactive components</a></li><li><a href="/guides">guides</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/use-policy">Use Policy</a></li></ul><p>হিসাব চালাতে JavaScript লাগবে।</p></nav></noscript>
+</body>
+</html>

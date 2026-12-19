@@ -1,32 +1,45 @@
 # WattWise
 
-> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators. Calculations are not final; verify with a licensed engineer.
+> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + 8 Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.
 
-- [load-calculator](https://wattwise.asf.sale/load-calculator)
-- [cable-voltage-drop-calculator](https://wattwise.asf.sale/cable-voltage-drop-calculator)
-- [protection-device-calculator](https://wattwise.asf.sale/protection-device-calculator)
-- [earthing-calculator](https://wattwise.asf.sale/earthing-calculator)
-- [electricity-bill-calculator](https://wattwise.asf.sale/electricity-bill-calculator)
-- [pf-pfi-calculator](https://wattwise.asf.sale/pf-pfi-calculator)
-- [transformer-calculator](https://wattwise.asf.sale/transformer-calculator)
-- [basic-tools-calculator](https://wattwise.asf.sale/basic-tools-calculator)
-- [phase-balancing-calculator](https://wattwise.asf.sale/phase-balancing-calculator)
-- [motor-calculator](https://wattwise.asf.sale/motor-calculator)
-- [ups-ips-battery-calculator](https://wattwise.asf.sale/ups-ips-battery-calculator)
-- [generator-calculator](https://wattwise.asf.sale/generator-calculator)
-- [solar-pv-calculator](https://wattwise.asf.sale/solar-pv-calculator)
-- [ir-test-calculator](https://wattwise.asf.sale/ir-test-calculator)
-- [maintenance-checklist-calculator](https://wattwise.asf.sale/maintenance-checklist-calculator)
-- [short-circuit-calculator](https://wattwise.asf.sale/short-circuit-calculator)
-- [protection-coordination-relay-calculator](https://wattwise.asf.sale/protection-coordination-relay-calculator)
-- [safety-calculator](https://wattwise.asf.sale/safety-calculator)
-- [electronics-study-tools-calculator](https://wattwise.asf.sale/electronics-study-tools-calculator)
-- [lightning-lps-calculator](https://wattwise.asf.sale/lightning-lps-calculator)
-- [busbar-calculator](https://wattwise.asf.sale/busbar-calculator)
-- [wiring-quick-reference-calculator](https://wattwise.asf.sale/wiring-quick-reference-calculator)
-- [library](https://wattwise.asf.sale/library)
-- [reference](https://wattwise.asf.sale/reference)
-- [privacy-policy](https://wattwise.asf.sale/privacy-policy)
-- [use-policy](https://wattwise.asf.sale/use-policy)
-- [about-me](https://wattwise.asf.sale/about-me)
-- Interactive Components: https://wattwise.asf.sale/components — transformer exploded view, PLC/DOL wiring practice, simulate and ABC viva quiz.
+## Calculators
+- [Load Calculator](https://wattwise.asf.sale/load-calculator): যন্ত্র select করলেই গড় watt আসবে — মোট load, তার, MCB, voltage drop সব একসঙ্গে।
+- [Cable ও Voltage Drop](https://wattwise.asf.sale/cable-voltage-drop-calculator): Load আর দৈর্ঘ্য দিলে কত mm² তার, drop কত %, সর্বোচ্চ কত মিটার।
+- [Protection Device](https://wattwise.asf.sale/protection-device-calculator): MCB, MCCB, RCBO, RCCB, overload relay, SPD — BD-তে পাওয়া size, curve/category আর Ib ≤ In ≤ Iz যাচাই।
+- [Earthing](https://wattwise.asf.sale/earthing-calculator): মাটির ধরন select করলে resistivity আসবে — কয়টা rod-এ কত ohm।
+- [বিদ্যুৎ বিল Calculator](https://wattwise.asf.sale/electricity-bill-calculator): Unit দিলে slab ভাগ, demand charge, VAT, prepaid rechargeসহ পুরো বিল।
+- [PF / PFI Calculator](https://wattwise.asf.sale/pf-pfi-calculator): Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।
+- [Transformer](https://wattwise.asf.sale/transformer-calculator): Load থেকে kVA, HT/LT current, loading আর substation লাগবে কিনা।
+- [Basic Tools](https://wattwise.asf.sale/basic-tools-calculator): kW → Ampere, HP → kW, Ohm-এর সূত্র, kWh — রোজকার ছোট হিসাব।
+- [phasebal](https://wattwise.asf.sale/phase-balancing-calculator): 
+- [motor](https://wattwise.asf.sale/motor-calculator): 
+- [battery](https://wattwise.asf.sale/ups-ips-battery-calculator): 
+- [generator](https://wattwise.asf.sale/generator-calculator): 
+- [solarpv](https://wattwise.asf.sale/solar-pv-calculator): 
+- [irtest](https://wattwise.asf.sale/ir-test-calculator): 
+- [maintenance](https://wattwise.asf.sale/maintenance-checklist-calculator): 
+- [shortcircuit](https://wattwise.asf.sale/short-circuit-calculator): 
+- [relay](https://wattwise.asf.sale/protection-coordination-relay-calculator): 
+- [safety](https://wattwise.asf.sale/safety-calculator): 
+- [electronics](https://wattwise.asf.sale/electronics-study-tools-calculator): 
+- [lps](https://wattwise.asf.sale/lightning-lps-calculator): 
+- [busbar](https://wattwise.asf.sale/busbar-calculator): 
+- [wiringref](https://wattwise.asf.sale/wiring-quick-reference-calculator): 
+
+## Guides (Bangla)
+- [বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab, demand charge ও VAT](https://wattwise.asf.sale/guides/electricity-bill-bangladesh): LT-A slab, lifeline, demand charge, মিটার ভাড়া, VAT ও prepaid recharge কীভাবে বিলে যোগ হয়।
+- [কত mm² তার লাগবে — current, voltage drop ও derating একসঙ্গে](https://wattwise.asf.sale/guides/cable-size-selection): শুধু ampere table নয়: load current, দৈর্ঘ্য, resistance, voltage grade, installation ও grouping মিলিয়ে cable size বাছাই।
+- [MCB, MCCB, RCCB, RCBO — কোনটা কখন, কত ampere](https://wattwise.asf.sale/guides/mcb-rccb-selection): Overload, short circuit আর earth leakage-এর জন্য আলাদা device; curve B/C/D ও BD-তে পাওয়া size।
+- [Earthing system — rod, pipe, plate ও chemical, কত ohm লাগবে](https://wattwise.asf.sale/guides/earthing-system): মাটির resistivity, electrode ধরন ও লক্ষ্য resistance অনুযায়ী earthing design-এর ধারণা।
+- [বাসার load calculation — connected load থেকে sanctioned load](https://wattwise.asf.sale/guides/load-calculation-home): যন্ত্রের watt, demand factor ও diversity দিয়ে মোট load, phase ও DB way বের করা।
+- [Rooftop solar ও net metering — 90% export credit কীভাবে কাজ করে](https://wattwise.asf.sale/guides/solar-net-metering-bangladesh): Panel sizing, inverter, sanctioned load সীমা ও Net Metering Guideline 2025-এর 90% credit।
+- [Power factor ও PFI — kVAr capacitor, step ও surcharge](https://wattwise.asf.sale/guides/power-factor-pfi): PF কম হলে কেন surcharge, কত kVAr লাগবে, step ও detuned reactor কখন।
+- [Motor starter ও VFD — FLC, DOL, star-delta, overload setting](https://wattwise.asf.sale/guides/motor-starter-vfd): Full-load current, starting current, contactor ও overload relay বাছাই, VFD-তে energy saving।
+
+## Other
+- [Interactive Components](https://wattwise.asf.sale/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz
+- [All calculators](https://wattwise.asf.sale/library)
+- [Guides](https://wattwise.asf.sale/guides)
+- [Reference](https://wattwise.asf.sale/reference)
+- [About the author](https://wattwise.asf.sale/about-me)
+- [Source code](https://github.com/wkazisan/wattwise)

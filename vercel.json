@@ -254,5 +254,6 @@
       "destination": "/library",
       "permanent": false
     }
-  ]
+  ],
+  "cleanUrls": true
 }

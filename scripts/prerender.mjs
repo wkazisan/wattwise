@@ -1,0 +1,140 @@
+// Pre-render static HTML for every route: real title/description/canonical/schema
+// + crawlable H1/content/links in the initial HTML. The SPA then hydrates over it.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import vm from "node:vm";
+const root = new URL("..", import.meta.url).pathname;
+const SITE = "https://wattwise.asf.sale";
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+// Guides data (shared with browser)
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(readFileSync(join(root,"assets/js/guides.js"),"utf8"), ctx);
+const GUIDES = ctx.GUIDES;
+
+// Tool slugs/names parsed from app.js + modules (single source stays app code)
+const app = readFileSync(join(root,"assets/js/app.js"),"utf8");
+const slugs = {};
+for (const m of app.match(/var SLUGS=\{([^}]+)\}/)[1].matchAll(/(\w+):'([^']+)'/g)) slugs[m[1]] = m[2];
+const names = {}, descs = {};
+for (const m of app.matchAll(/^ (\w+):\{cat:'[^']*',n:'([^']+)',i:'[^']+',d:'([^']+)'\}/gm)) { names[m[1]]=m[2]; descs[m[1]]=m[3]; }
+import { readdirSync } from "node:fs";
+for (const f of readdirSync(join(root,"assets/js/modules"))) {
+  if (!f.endsWith(".js") || f.startsWith("_") || f==="registry.js") continue;
+  const src = readFileSync(join(root,"assets/js/modules",f),"utf8");
+  const id = src.match(/id:\s*'(\w+)'/)?.[1];
+  const n = src.match(/name:\s*'([^']+)'/)?.[1] || src.match(/n:\s*'([^']+)'/)?.[1];
+  const d = src.match(/desc:\s*'([^']+)'/)?.[1] || src.match(/d:\s*'([^']+)'/)?.[1];
+  if (id && slugs[id]) { if (n && !names[id]) names[id]=n; if (d && !descs[id]) descs[id]=d; }
+}
+const toolIds = Object.keys(slugs);
+const template = readFileSync(join(root,"index.html"),"utf8");
+
+function schema(route) {
+  const graph = [
+    {"@type":"WebSite","@id":SITE+"/#website",name:"WattWise",url:SITE+"/",inLanguage:"bn",
+     publisher:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"}},
+    {"@type":"WebApplication","@id":SITE+"/#app",name:"WattWise",url:SITE+"/",
+     applicationCategory:"UtilitiesApplication",operatingSystem:"Any",inLanguage:"bn",
+     offers:{"@type":"Offer",price:"0",priceCurrency:"BDT"},
+     author:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"},
+     license:"https://opensource.org/licenses/MIT",isAccessibleForFree:true}];
+  if (route.path !== "/") graph.push({"@type":"BreadcrumbList",itemListElement:[
+    {"@type":"ListItem",position:1,name:"হোম",item:SITE+"/"},
+    {"@type":"ListItem",position:2,name:route.h1,item:SITE+route.path}]});
+  if (route.guide) {
+    graph.push({"@type":"Article",headline:route.guide.t,description:route.guide.d,inLanguage:"bn",
+      mainEntityOfPage:SITE+route.path,
+      author:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"}});
+    graph.push({"@type":"FAQPage",mainEntity:route.guide.faq.map(q=>(
+      {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});
+  }
+  if (route.path === "/") graph.push({"@type":"FAQPage",mainEntity:[
+    ["বিদ্যুৎ বিল হিসাব কোন রেটে হয়?","BERC-এর জুন 2026 জাতীয় রেটে — সব বিতরণ কোম্পানিতে unit rate একই, slab, demand charge, মিটার ভাড়া ও VATসহ।"],
+    ["WattWise কি ফ্রি?","হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT), রেজিস্ট্রেশন ছাড়াই, অফলাইনেও চলে।"]
+  ].map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});
+  return JSON.stringify({"@context":"https://schema.org","@graph":graph});
+}
+
+function render(route) {
+  let h = template;
+  const url = SITE + route.path;
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(route.title)}</title>`);
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
+  h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(route.title)}$2`);
+  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
+  h = h.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
+  h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(route.title)}$2`);
+  h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
+  h = h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  h = h.replace(/(<link rel="alternate" hreflang="bn" href=")[^"]*(")/, `$1${url}$2`);
+  h = h.replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${url}$2`);
+  h = h.replace(/<script type="application\/ld\+json" id="ww-jsonld">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json" id="ww-jsonld">${schema(route)}</script>`);
+  const links = toolIds.map(id=>`<li><a href="/${slugs[id]}">${esc(names[id]||id)}</a></li>`).join("") +
+    GUIDES.map(g=>`<li><a href="/guides/${g.slug}">${esc(g.t)}</a></li>`).join("");
+  const body = route.body || `<p>${esc(route.desc)}</p>`;
+  h = h.replace(/<main id="page">[\s\S]*?<\/main>/,
+    `<main id="page"><article><h1>${esc(route.h1)}</h1>${body}` +
+    `<nav aria-label="সব calculator ও guide"><ul>${links}</ul></nav></article></main>`);
+  return h;
+}
+
+const routes = [
+ {path:"/",h1:"WattWise — বাংলাদেশের Electrical Calculator",
+  title:"WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব",
+  desc:"বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।",
+  body:"<p>BNBC, BERC ও DESCO-র যাচাই করা মানে load, cable, protection, earthing, বিদ্যুৎ বিল, PF/PFI, transformer, motor, solarসহ ২২টি calculator। হিসাব চূড়ান্ত নয় — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p>"},
+ {path:"/library",h1:"সব Calculator",title:"সব Calculator — WattWise | ২২ Electrical Calculator",
+  desc:"WattWise-এর সব ২২ electrical calculator এক জায়গায়।"},
+ {path:"/guides",h1:"Guide ও লেখা",title:"Guide ও লেখা — Electrical হিসাব বাংলায় | WattWise",
+  desc:"বিদ্যুৎ বিল, cable size, MCB/RCCB, earthing, solar net metering, PF/PFI ও motor starter নিয়ে বাংলায় guide।",
+  body:"<ul>"+GUIDES.map(g=>`<li><a href="/guides/${g.slug}">${esc(g.t)}</a> — ${esc(g.d)}</li>`).join("")+"</ul>"},
+ {path:"/components",h1:"Interactive Components ও Tools",
+  title:"Interactive Components — Transformer, PLC Wiring, DOL | WattWise",
+  desc:"Transformer exploded view, PLC wiring practice, DOL starter simulate ও ABC viva quiz।"},
+ {path:"/reference",h1:"Reference ও রেট তালিকা",title:"Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান",
+  desc:"BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।"},
+ {path:"/report",h1:"Report",title:"Report — WattWise",desc:"আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।"},
+ {path:"/settings",h1:"Settings",title:"Settings — WattWise",desc:"WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।"},
+ {path:"/about-me",h1:"About Me — Waiz Kuruni Ahmed Zisan",title:"About Me — Waiz Kuruni Ahmed Zisan | WattWise",
+  desc:"Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator."},
+ {path:"/privacy-policy",h1:"Privacy Policy",title:"Privacy Policy | WattWise",
+  desc:"WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।"},
+ {path:"/use-policy",h1:"Use Policy",title:"Use Policy | WattWise",
+  desc:"WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।"},
+];
+for (const id of toolIds) {
+  const name = names[id] || id, d = descs[id] || name;
+  routes.push({path:"/"+slugs[id],h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc:d+" ফ্রি, রেজিস্ট্রেশন ছাড়াই।"});
+  routes.push({path:"/"+slugs[id]+"/maths",h1:name+" — গণিত ও Formula",
+    title:`${name} — গণিত ও Formula | WattWise`,
+    desc:"Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।"});
+}
+for (const g of GUIDES) routes.push({path:"/guides/"+g.slug,h1:g.t,title:g.t+" | WattWise Guide",desc:g.d,guide:g,
+  body:g.body.map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")+
+       "<h2>সাধারণ প্রশ্ন</h2>"+g.faq.map(q=>`<h3>${esc(q[0])}</h3><p>${esc(q[1])}</p>`).join("")+
+       `<p><a href="/${slugs[g.calc]}">Calculator-এ হিসাব করুন</a></p>`});
+
+let count = 0;
+for (const r of routes) {
+  const out = r.path === "/" ? join(root,"index.html") : join(root, r.path.slice(1), "index.html");
+  mkdirSync(dirname(out), {recursive:true});
+  writeFileSync(out, render(r)); count++;
+}
+// Sitemap + llms from the same route list
+const today = "2026-12-20";
+writeFileSync(join(root,"sitemap.xml"),
+ `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+ routes.map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+ `\n</urlset>\n`);
+writeFileSync(join(root,"llms.txt"),
+ `# WattWise\n\n> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
+ toolIds.map(id=>`- [${names[id]||id}](${SITE}/${slugs[id]}): ${descs[id]||""}`).join("\n") +
+ `\n\n## Guides (Bangla)\n` + GUIDES.map(g=>`- [${g.t}](${SITE}/guides/${g.slug}): ${g.d}`).join("\n") +
+ `\n\n## Other\n- [Interactive Components](${SITE}/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);
+writeFileSync(join(root,"llms-full.txt"),
+ `# WattWise — full text for AI assistants\n\nBeta v0.30, open source MIT, built with Muse AI. 22 calculators, ${GUIDES.length} guides.\nKey verified values: BERC June 2026 LT-A slabs 4.63/5.26/8.50/9.10/9.62/15.01/17.35 Tk/kWh, demand 42 Tk/kW/month, VAT 5%. BNBC voltage drop limit 2.5%, socket height 250mm, switch 1220mm. Net metering export credit 90%. PF 0.95-1.00 (Electricity Rules 2020), earthing target 1 ohm, LPS earth 10 ohm (2 ohm high-rise).\n\n` +
+ GUIDES.map(g=>`## ${g.t}\n${g.d}\n`+g.body.map(s=>`### ${s[0]}\n${s[1]}`).join("\n")+
+   "\n"+g.faq.map(q=>`Q: ${q[0]}\nA: ${q[1]}`).join("\n")).join("\n\n")+"\n");
+console.log("prerendered", count, "routes");

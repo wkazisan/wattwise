@@ -28,7 +28,7 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 - **২২ calculator, beta v0.30**
 - **১৫টা সচল calculator:** Load, Cable + Voltage Drop, MCB/MCCB/RCBO, Earthing, বিদ্যুৎ বিল, PF/PFI, Transformer, DESCO Sanctioned Load, বাসা Layout ও DB, Basic Tools + Phase Balancing, Lighting, Motor, UPS/IPS ও Battery, PLC Analog Scaling
 - যন্ত্র **select** করলেই BNBC/DESCO গড় watt auto আসে (edit করা যায়) → সংখ্যা → row মোট → নিচে final মান + suggestion (কত mm² তার, কত A MCB, voltage drop %, সর্বোচ্চ দৈর্ঘ্য, earth wire, DB way)
-- দৈর্ঘ্য **মিটারে**, উচ্চতা **cm-এ** (switch 120, socket 30, kitchen 110, AC 200, DB 165, geyser 180)
+- দৈর্ঘ্য **মিটারে**, উচ্চতা **cm-এ** (switch 122, socket 25, kitchen 110, AC 200, DB 165, geyser 180)
 - প্রতিটা page-এ **Clear** button — শুধু বসানো তথ্য মুছবে, সূত্র/default নয়
 - **PWA:** ফোনে install করা যায়, offline-এও হিসাব চলে
 - **Data export/import:** Report থেকে JSON / CSV / TXT export, Print/PDF, আর JSON import করে আগের হিসাব ফিরিয়ে আনা
@@ -38,10 +38,28 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 
 - BNBC: 230/400 V, voltage drop সীমা 2.5%, ন্যূনতম তার 5A→1.5 / 10A→2.5 / 15A→4 / 20A→6 mm²
 - BERC LT-A tariff (জুন ২০২৬): lifeline 4.63, তারপর 5.26 / 8.50 / 9.10 / 9.62 / 15.01 / 17.35 ৳/kWh; demand charge 42 ৳/kW/মাস, VAT 5%
-- Net metering: sanctioned load-এর 100% পর্যন্ত (নেট মিটারিং নির্দেশিকা-২০২৫)
+- Net metering: export credit 90% (Net Metering Guideline 2025); inverter AC sanctioned load-এর বেশি নয়
 - MCB curve: B = 3–5×In, C = 5–10×In, D = 10–20×In (IEC 60898-1)
 
 যে মান এখনো অফিসিয়াল সূত্রে যাচাই হয়নি, সেগুলোতে **"যাচাই বাকি"** লেখা আছে — আইন হিসেবে ধরবেন না। চূড়ান্ত design লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করুন।
+
+## Guides (বাংলায়)
+
+- [বিদ্যুৎ বিল হিসাব — BERC slab ও demand charge](https://wattwise.asf.sale/guides/electricity-bill-bangladesh)
+- [কত mm² তার লাগবে](https://wattwise.asf.sale/guides/cable-size-selection)
+- [MCB, MCCB, RCCB, RCBO বাছাই](https://wattwise.asf.sale/guides/mcb-rccb-selection)
+- [Earthing system](https://wattwise.asf.sale/guides/earthing-system)
+- [বাসার load calculation](https://wattwise.asf.sale/guides/load-calculation-home)
+- [Rooftop solar ও net metering (90% credit)](https://wattwise.asf.sale/guides/solar-net-metering-bangladesh)
+- [Power factor ও PFI](https://wattwise.asf.sale/guides/power-factor-pfi)
+- [Motor starter ও VFD](https://wattwise.asf.sale/guides/motor-starter-vfd)
+- [Interactive Components — transformer/PLC/DOL](https://wattwise.asf.sale/components)
+
+জনপ্রিয় calculator: [বিদ্যুৎ বিল](https://wattwise.asf.sale/electricity-bill-calculator) ·
+[Cable ও Voltage Drop](https://wattwise.asf.sale/cable-voltage-drop-calculator) ·
+[Protection Device](https://wattwise.asf.sale/protection-device-calculator) ·
+[Earthing](https://wattwise.asf.sale/earthing-calculator) ·
+[Solar PV](https://wattwise.asf.sale/solar-pv-calculator)
 
 ## Docs
 
@@ -51,6 +69,7 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 - [UI বদলানো](docs/EDITING_UI.md) — নাম/রঙ/theme এক ফাইল থেকে (`assets/js/site.config.js`)
 - [প্রতিটা module-এর calculation system diagram](docs/module-diagrams.html)
 - [Test report](docs/TEST_REPORT.md)
+- [Backlink preparation (no spam)](docs/BACKLINKS.md) · [Embed badge](docs/EMBED.md)
 
 ## Tech
 
