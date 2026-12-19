@@ -44,7 +44,7 @@ var TOOLS={
  protection:{cat:'শিল্প ও সেফটি',n:'Protection Device',i:'shield',d:'MCB, MCCB, RCBO, RCCB, overload relay, SPD — BD-তে পাওয়া size, curve/category আর Ib ≤ In ≤ Iz যাচাই।'},
  earthing:{cat:'Line ও Safety',n:'Earthing',i:'earth',d:'মাটির ধরন select করলে resistivity আসবে — কয়টা rod-এ কত ohm।'},
  bill:{cat:'বাসা ও বিল',n:'বিদ্যুৎ বিল Calculator',i:'receipt',d:'Unit দিলে slab ভাগ, demand charge, VAT, prepaid rechargeসহ পুরো বিল।'},
- pf:{cat:'শিল্প ও Automation',n:'PF / PFI',i:'gauge',d:'Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।'},
+ pf:{cat:'শিল্প ও Automation',n:'PF / PFI Calculator',i:'gauge',d:'Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।'},
  xfmr:{cat:'শিল্প ও Automation',n:'Transformer',i:'xfmr',d:'Load থেকে kVA, HT/LT current, loading আর substation লাগবে কিনা।'},
  basic:{cat:'Study ও Viva',n:'Basic Tools',i:'calc',d:'kW → Ampere, HP → kW, Ohm-এর সূত্র, kWh — রোজকার ছোট হিসাব।'}
 };
@@ -1480,7 +1480,7 @@ function calcGeneric(m){
   var _defaults=defaults;
   defaults=function(){var d=_defaults();
     list.forEach(function(m){d[m.id]=moduleDefaults(m);});return d;};
-  var ORDER=['load','cable','protection','earthing','bill','lighting','conduit','loadschedule','wiringref','pf','xfmr','battery','generator','solarpv','phasebal','motor','irtest','maintenance','relay','safety','busbar','shortcircuit','lps','basic','electronics'];
+  var ORDER=['load','cable','protection','earthing','bill','lighting','conduit','loadschedule','pf','xfmr','battery','generator','solarpv','phasebal','motor','irtest','maintenance','relay','safety','busbar','shortcircuit','lps','basic','electronics','wiringref'];
   TOOL_ORDER.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
 })();
 

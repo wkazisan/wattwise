@@ -24,14 +24,15 @@ WW.register({
     if (!(w > 0) || !(hrs > 0) || !(eff > 0 && eff <= 1) || !(pf > 0 && pf <= 1))
       return { error: "Load/backup শূন্যের বেশি, efficiency/PF 0–1-এর মধ্যে হতে হবে।" };
     var va = w / pf;
+    var surgeW = h.has(v.surge) ? Math.max(0, h.n(v.surge)) : 0;
     var sizes = [600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 5000];
-    var ips = sizes.filter(function (s) { return s >= va * 1.25; })[0] || sizes[sizes.length - 1];
+    var ips = sizes.filter(function (s) { return s >= Math.max(va * 1.25, (w + surgeW) / pf); })[0] || sizes[sizes.length - 1];
     var ah = w * hrs / (volt * dod * eff);
     var stdAh = [40, 55, 80, 100, 120, 150, 200, 220, 250, 300];
     var pickAh = stdAh.filter(function (s) { return s >= ah; })[0];
     return {
       stats: [
-        ["Load", h.fi(w) + " W = " + h.fi(va) + " VA"],
+        ["Load", h.fi(w) + " W = " + h.fi(va) + " VA" + (surgeW ? " · surge সহ " + h.fi((w + surgeW) / pf) + " VA" : "")],
         ["IPS/UPS নিতে হবে", h.fi(ips) + " VA (25% বাড়তি ধরে)", true],
         ["Battery লাগবে কমপক্ষে", h.fi(Math.ceil(ah)) + " Ah (" + volt + " V)", true],
         ["বাজারের কাছাকাছি size", pickAh ? pickAh + " Ah" : "300 Ah-এর বেশি — parallel/বড় bank লাগবে"],

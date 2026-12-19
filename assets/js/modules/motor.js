@@ -33,6 +33,14 @@ WW.register({
        Manufacturer অনুযায়ী rating বদলায় — catalogue-ই চূড়ান্ত। */
     var CONTACTORS = [9,12,18,22,25,32,38,40,45,50,65,70,80,95,115,150,185,200,225,265,300,330,400,450,500,580,630,780,800,1215,2250];
     var contactor = CONTACTORS.filter(function (r) { return r >= flc; })[0] || 2250;
+    var poles = h.n(v.poles) || 4, sync = 120 * 50 / poles;
+    var rpm = h.has(v.rpm) && h.n(v.rpm) > 0 ? h.n(v.rpm) : sync * 0.96;
+    var slip = (sync - rpm) / sync * 100;
+    var torque = 9550 * kw / rpm;
+    var vfdSizes = [0.4,0.75,1.5,2.2,3.7,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
+    var vfd = vfdSizes.filter(function (r) { return r >= kw; })[0] || kw;
+    var speedPct = h.has(v.speedpct) ? Math.min(100, Math.max(0, h.n(v.speedpct))) : 80;
+    var affinity = Math.pow(speedPct / 100, 3) * 100;
     return {
       stats: [
         ["Shaft power", h.f(kw) + " kW"],
@@ -40,7 +48,11 @@ WW.register({
         ["Starting current (" + names[v.starter] + ")", h.f(flc * f[0], 0) + "–" + h.f(flc * f[1], 0) + " A", true],
         ["Overload relay setting", h.f(flc, 1) + " A (FLC অনুযায়ী)"],
         ["Magnetic Contactor (note-এর standard list)", contactor + " A — FLC-র পরের সাইজ", true],
-        ["MPCB / breaker rating", h.pickBreaker(flc) + " A বা তার উপরে"]
+        ["MPCB / breaker rating", h.pickBreaker(flc) + " A বা তার উপরে"],
+        ["Synchronous speed / slip", sync + " rpm · slip " + h.f(slip, 1) + "% (" + rpm + " rpm ধরে)"],
+        ["Shaft torque (আনুমানিক)", h.f(torque, 1) + " Nm"],
+        ["VFD rating", vfd + " kW শ্রেণি — output current FLC " + h.f(flc, 1) + " A-এর কম নয়", true],
+        ["VFD affinity saving", "Speed " + speedPct + "% হলে power প্রায় " + h.f(affinity, 1) + "% (সাশ্রয় " + h.f(100 - affinity, 1) + "%, fan/pump-এ)"]
       ],
       checks: [[v.starter === "dol" && hp >= 10 ? "warn" : "ok",
         v.starter === "dol" && hp >= 10
