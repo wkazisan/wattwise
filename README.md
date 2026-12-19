@@ -8,7 +8,7 @@ An open-source electrical calculation website: load, cable sizing, voltage drop,
 MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
 solar-ready modules — built for Bangladesh first, open to every country and language.
 
-🌐 **Live:** https://wattwise.asf.sale/ · https://wattwise-bd.netlify.app/ · https://wkazisan.github.io/wattwise/
+🌐 **Live:** https://wattwise.asf.sale/ · https://wkazisan.github.io/wattwise/
 
 > **Open Source (MIT) · Built with Muse AI**
 >
@@ -25,7 +25,7 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 
 ## কী আছে
 
-- **২৫ calculator, beta v0.27**
+- **২২ calculator, beta v0.27**
 - **১৫টা সচল calculator:** Load, Cable + Voltage Drop, MCB/MCCB/RCBO, Earthing, বিদ্যুৎ বিল, PF/PFI, Transformer, DESCO Sanctioned Load, বাসা Layout ও DB, Basic Tools + Phase Balancing, Lighting, Motor, UPS/IPS ও Battery, PLC Analog Scaling
 - যন্ত্র **select** করলেই BNBC/DESCO গড় watt auto আসে (edit করা যায়) → সংখ্যা → row মোট → নিচে final মান + suggestion (কত mm² তার, কত A MCB, voltage drop %, সর্বোচ্চ দৈর্ঘ্য, earth wire, DB way)
 - দৈর্ঘ্য **মিটারে**, উচ্চতা **cm-এ** (switch 120, socket 30, kitchen 110, AC 200, DB 165, geyser 180)

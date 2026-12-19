@@ -50,15 +50,15 @@ var TOOLS={
 };
 var TOOL_ORDER=['load','cable','protection','earthing','bill','pf','xfmr','basic'];
 /* v0.27 SEO URL: /<slug>-calculator, পুরনো /bill জাতীয় link redirect হয়ে আসবে */
-var SLUGS={load:'load-calculator',cable:'cable-voltage-drop-calculator',protection:'protection-device-calculator',earthing:'earthing-calculator',bill:'electricity-bill-calculator',pf:'pf-pfi-calculator',xfmr:'transformer-calculator',basic:'basic-tools-calculator',phasebal:'phase-balancing-calculator',lighting:'lighting-calculator',motor:'motor-calculator',battery:'ups-ips-battery-calculator',generator:'generator-calculator',solarpv:'solar-pv-calculator',conduit:'conduit-boq-calculator',irtest:'ir-test-calculator',loadschedule:'load-schedule-calculator',maintenance:'maintenance-checklist-calculator',shortcircuit:'short-circuit-calculator',relay:'protection-coordination-relay-calculator',safety:'safety-calculator',electronics:'electronics-study-tools-calculator',lps:'lightning-lps-calculator',busbar:'busbar-calculator',wiringref:'wiring-quick-reference-calculator'};
+var SLUGS={load:'load-calculator',cable:'cable-voltage-drop-calculator',protection:'protection-device-calculator',earthing:'earthing-calculator',bill:'electricity-bill-calculator',pf:'pf-pfi-calculator',xfmr:'transformer-calculator',basic:'basic-tools-calculator',phasebal:'phase-balancing-calculator',motor:'motor-calculator',battery:'ups-ips-battery-calculator',generator:'generator-calculator',solarpv:'solar-pv-calculator',irtest:'ir-test-calculator',maintenance:'maintenance-checklist-calculator',shortcircuit:'short-circuit-calculator',relay:'protection-coordination-relay-calculator',safety:'safety-calculator',electronics:'electronics-study-tools-calculator',lps:'lightning-lps-calculator',busbar:'busbar-calculator',wiringref:'wiring-quick-reference-calculator'};
 var SLUG_TO_ID={};Object.keys(SLUGS).forEach(function(k){SLUG_TO_ID[SLUGS[k]]=k;});
-var REMOVED_PAGES=['desco','layout','plantecon','ctpt','audit','earthgrid','overhead','linevd','xfmrana','powerquality','abcviva','eeestudy','communication','plcscale'];
+var REMOVED_PAGES=['desco','layout','plantecon','ctpt','audit','earthgrid','overhead','linevd','xfmrana','powerquality','abcviva','eeestudy','communication','plcscale','lighting','conduit','loadschedule','lighting-calculator','conduit-boq-calculator','load-schedule-calculator'];
 /* অনুমোদিত design-এর ৫ বিভাগ (11+6+9+8+5=39, 17 Dec 2026 LPS/Busbar/Wiring যোগ) */
 var CATS=['বাসা ও বিল','Energy ও ব্যাকআপ','শিল্প ও সেফটি','Line ও Power System','Study Tools'];
 var CAT_ICON={'বাসা ও বিল':'🏠','Energy ও ব্যাকআপ':'⚡','শিল্প ও সেফটি':'🏭','Line ও Power System':'🔌','Study Tools':'📚'};
 var CAT_COLOR={'বাসা ও বিল':'#0B6E4F','Energy ও ব্যাকআপ':'#B77900','শিল্প ও সেফটি':'#5B5BD6','Line ও Power System':'#C73E54','Study Tools':'#147A5C'};
-var TOOL_SRC={load:'BNBC Table 8.1.16',cable:'IEC 60364',protection:'IEC 60898/60947',earthing:'BNBC',bill:'BERC জুন ২০২৬',lighting:'Lux method',conduit:'Fill %',loadschedule:'Demand',pf:'Rules 2020 · kVAr',xfmr:'BNBC · Rules 2020',battery:'Ah',generator:'ATS',solarpv:'Net Metering Guideline 2025',phasebal:'Neutral',motor:'FLC',irtest:'MΩ',maintenance:'Due',safety:'Arc flash/LPS',shortcircuit:'Fault kA',relay:'TMS',basic:'Ohm',electronics:'Op-amp',lps:'BNBC LPS · SPD',busbar:'A/mm²',wiringref:'BNBC Quick ref'};
-var CAT_OF={load:'বাসা ও বিল',cable:'বাসা ও বিল',earthing:'বাসা ও বিল',bill:'বাসা ও বিল',lighting:'বাসা ও বিল',conduit:'বাসা ও বিল',loadschedule:'বাসা ও বিল',wiringref:'বাসা ও বিল',pf:'Energy ও ব্যাকআপ',xfmr:'Energy ও ব্যাকআপ',battery:'Energy ও ব্যাকআপ',generator:'Energy ও ব্যাকআপ',solarpv:'Energy ও ব্যাকআপ',protection:'শিল্প ও সেফটি',phasebal:'শিল্প ও সেফটি',motor:'শিল্প ও সেফটি',irtest:'শিল্প ও সেফটি',maintenance:'শিল্প ও সেফটি',safety:'শিল্প ও সেফটি',busbar:'শিল্প ও সেফটি',relay:'শিল্প ও সেফটি',shortcircuit:'Line ও Power System',lps:'Line ও Power System',basic:'Study Tools',electronics:'Study Tools'};
+var TOOL_SRC={load:'BNBC Table 8.1.16',cable:'IEC 60364',protection:'IEC 60898/60947',earthing:'BNBC',bill:'BERC জুন ২০২৬',pf:'Rules 2020 · kVAr',xfmr:'BNBC · Rules 2020',battery:'Ah',generator:'ATS',solarpv:'Net Metering Guideline 2025',phasebal:'Neutral',motor:'FLC',irtest:'MΩ',maintenance:'Due',safety:'Arc flash/LPS',shortcircuit:'Fault kA',relay:'TMS',basic:'Ohm',electronics:'Op-amp',lps:'BNBC LPS · SPD',busbar:'A/mm²',wiringref:'BNBC Quick ref'};
+var CAT_OF={load:'বাসা ও বিল',cable:'বাসা ও বিল',earthing:'বাসা ও বিল',bill:'বাসা ও বিল',wiringref:'বাসা ও বিল',pf:'Energy ও ব্যাকআপ',xfmr:'Energy ও ব্যাকআপ',battery:'Energy ও ব্যাকআপ',generator:'Energy ও ব্যাকআপ',solarpv:'Energy ও ব্যাকআপ',protection:'শিল্প ও সেফটি',phasebal:'শিল্প ও সেফটি',motor:'শিল্প ও সেফটি',irtest:'শিল্প ও সেফটি',maintenance:'শিল্প ও সেফটি',safety:'শিল্প ও সেফটি',busbar:'শিল্প ও সেফটি',relay:'শিল্প ও সেফটি',shortcircuit:'Line ও Power System',lps:'Line ও Power System',basic:'Study Tools',electronics:'Study Tools'};
 function catOf(k){return CAT_OF[k]||(TOOLS[k]&&TOOLS[k].cat)||'অন্যান্য';}
 function catCount(c){return TOOL_ORDER.filter(function(k){return catOf(k)===c;}).length;}
 /* ৩৬ module — plan-এর ছক থেকে: [নং, নাম, phase, কাজ, input, output, page?] */
@@ -72,13 +72,10 @@ var MODULES=[
 [7,'PF / PFI','MVP','Capacitor kVAr, step, surcharge','kW, PF1 → PF2','kVAr, step, µF','pf'],
 [8,'Transformer','MVP','kVA sizing, substation, loading','Load kW, PF, margin','kVA, HT/LT A, loading %','xfmr'],
 [10,'Phase Balancing','Phase 2','R/Y/B load-এর imbalance ও neutral current','তিন phase-এর load','Imbalance %, neutral A'],
-[11,'Lighting Calculator','Phase 2','Lux/lumen method-এ fitting সংখ্যা','Room area, target lux','Fitting সংখ্যা, মোট watt'],
 [12,'Motor Calculator','Phase 2','FLC, starter, contactor, overload, slip','HP/kW, V, PF, η','FLC, starting A, relay setting'],
 [13,'Generator Sizing','Phase 2','Generator kVA, ATS, changeover','Load তালিকা, বড় motor','kVA, loading %, ATS A'],
 [14,'UPS/IPS ও Battery','Phase 2','IPS/battery backup ও charger','Load W, backup ঘণ্টা','VA, Ah, charger A'],
-[17,'Conduit/Trunking ও BOQ','Phase 2','Conduit size আর মালামালের পরিমাণ','Circuit, তারের size, room','Conduit size, item পরিমাণ'],
 [18,'IR Test Evaluator ও Report','Phase 2','IR, continuity, DAR — pass/fail report','Reading, cable/breaker তথ্য','Pass/fail, print-ready report'],
-[19,'Load Schedule ও SLD','Phase 2','Building load schedule ও single-line diagram','ভবনের বিবরণ, feeder','Schedule table, SLD'],
 [20,'Maintenance Checklist','Phase 2','Running-hour অনুযায়ী due কাজ','Generator/substation, ঘণ্টা','Due কাজের তালিকা'],
 [23,'Short-Circuit / Fault Level','Phase 3','Fault kA ও breaking capacity যাচাই','Transformer kVA, %Z','Fault kA, S mm²'],
 [24,'Protection Coordination ও Relay','Phase 3','Selectivity, relay TMS, pickup/PSM','Curve, pickup, fault A','Trip time, selectivity'],
@@ -1178,9 +1175,9 @@ if(window.matchMedia){
 var SITE='https://wattwise.asf.sale';
 var PAGE_META={
  home:{t:'WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব',
-       d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২৫ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
- library:{t:'সব Calculator — WattWise | ২৫ Electrical Calculator',
-       d:'WattWise-এর সব ২৫ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
+       d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
+ library:{t:'সব Calculator — WattWise | ২২ Electrical Calculator',
+       d:'WattWise-এর সব ২২ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
  report:{t:'Report — WattWise',d:'আপনার করা electrical হিসাবগুলো এক জায়গায় — JSON, CSV, TXT export ও print।'},
  reference:{t:'Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান',
        d:'BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।'},
@@ -1480,7 +1477,7 @@ function calcGeneric(m){
   var _defaults=defaults;
   defaults=function(){var d=_defaults();
     list.forEach(function(m){d[m.id]=moduleDefaults(m);});return d;};
-  var ORDER=['load','cable','protection','earthing','bill','lighting','conduit','loadschedule','pf','xfmr','battery','generator','solarpv','phasebal','motor','irtest','maintenance','relay','safety','busbar','shortcircuit','lps','basic','electronics','wiringref'];
+  var ORDER=['load','cable','protection','earthing','bill','pf','xfmr','battery','generator','solarpv','phasebal','motor','irtest','maintenance','relay','safety','busbar','shortcircuit','lps','basic','electronics','wiringref'];
   TOOL_ORDER.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
 })();
 

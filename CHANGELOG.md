@@ -14,6 +14,8 @@
 - **UI/SEO:** হিসাব/রিসেট/উদাহরণ বোতাম input-এর নিচে, feedback/link-copy box বাদ, Load overlap ঠিক, Enter-এ পরের field ও শেষে auto-calc, Home/Library/title একই নাম, প্রতি calculator-এর নিচে গণিত/Formula page (`/<slug>-calculator/maths`), URL `/...-calculator` + পুরনো redirect, footer শুধু WattWise · Open Source (MIT) · Built with Muse AI · beta v0.27, Privacy/Use Policy (সরকারি reference, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই), About Me page `/about-me` (SEO/Person JSON-LD, sitemap-এ আছে, home/nav/footer-এ link নেই)।
 - **সংখ্যা:** 25 calculator, sitemap 58 URL, SW cache v18। বানানো সংখ্যা নেই।
 - **ঠিক (full audit, একই দিন):** Motor-এ torque/slip/VFD rating/affinity saving এখন ফলে দেখায় (আগে input থাকলেও ফলে আসত না); UPS/IPS-এ motor surge এখন VA বাছাইয়ে ধরা হয়; Wiring Quick Reference ক্রমে সবার শেষে; PF/PFI নাম সব জায়গায় এক; manifest/package-এ পুরনো “39 modules” বদলে 25 calculators।
+- **বাদ (একই দিন, AutoCAD-এর জন্য):** Lighting, Conduit/Trunking ও BOQ, Load Schedule ও SLD main থেকে সরানো (তথ্য Drive-এ parked); এখন **22 calculator**, sitemap 52 URL, SW cache v19। পুরনো URL Library-তে redirect।
+- **Hosting:** Netlify backup (wattwise-bd) সরানোর নির্দেশ — মূল site Vercel-এই (wattwise.asf.sale), domain অপরিবর্তিত।
 - **যাচাই:** tests 81/81; bill 180 unit/2 kW = ৳1,481.55 অপরিবর্তিত।
 - **ঠিক (একই দিন, live bug):** `/about-me` ও `/<slug>-calculator/maths` route-এ title ঠিক এলেও body home/আগের page থেকে যেত — router fallback (`isValidPage`) about/policy/maths চিনত না, আর maths page-এ undefined `NOTES` crash করত। দুটোই ঠিক; cache v17। Bill slab breakdown যাচাই: 75×৳5.26 + 105×৳8.50, মোট ৳1,481.55 — আগেই ঠিক ছিল, regression test যোগ। Tests 82/82।
 

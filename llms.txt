@@ -1,6 +1,6 @@
 # WattWise
 
-> Bangladesh electrical calculator, beta v0.27, open source MIT, built with Muse AI. 25 calculators. Calculations are not final; verify with a licensed engineer.
+> Bangladesh electrical calculator, beta v0.27, open source MIT, built with Muse AI. 22 calculators. Calculations are not final; verify with a licensed engineer.
 
 - [load-calculator](https://wattwise.asf.sale/load-calculator)
 - [cable-voltage-drop-calculator](https://wattwise.asf.sale/cable-voltage-drop-calculator)
@@ -11,14 +11,11 @@
 - [transformer-calculator](https://wattwise.asf.sale/transformer-calculator)
 - [basic-tools-calculator](https://wattwise.asf.sale/basic-tools-calculator)
 - [phase-balancing-calculator](https://wattwise.asf.sale/phase-balancing-calculator)
-- [lighting-calculator](https://wattwise.asf.sale/lighting-calculator)
 - [motor-calculator](https://wattwise.asf.sale/motor-calculator)
 - [ups-ips-battery-calculator](https://wattwise.asf.sale/ups-ips-battery-calculator)
 - [generator-calculator](https://wattwise.asf.sale/generator-calculator)
 - [solar-pv-calculator](https://wattwise.asf.sale/solar-pv-calculator)
-- [conduit-boq-calculator](https://wattwise.asf.sale/conduit-boq-calculator)
 - [ir-test-calculator](https://wattwise.asf.sale/ir-test-calculator)
-- [load-schedule-calculator](https://wattwise.asf.sale/load-schedule-calculator)
 - [maintenance-checklist-calculator](https://wattwise.asf.sale/maintenance-checklist-calculator)
 - [short-circuit-calculator](https://wattwise.asf.sale/short-circuit-calculator)
 - [protection-coordination-relay-calculator](https://wattwise.asf.sale/protection-coordination-relay-calculator)

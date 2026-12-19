@@ -81,8 +81,8 @@
     },
     {
       "source": "/lighting",
-      "destination": "/lighting-calculator",
-      "permanent": true
+      "destination": "/library",
+      "permanent": false
     },
     {
       "source": "/motor",
@@ -106,8 +106,8 @@
     },
     {
       "source": "/conduit",
-      "destination": "/conduit-boq-calculator",
-      "permanent": true
+      "destination": "/library",
+      "permanent": false
     },
     {
       "source": "/irtest",
@@ -116,8 +116,8 @@
     },
     {
       "source": "/loadschedule",
-      "destination": "/load-schedule-calculator",
-      "permanent": true
+      "destination": "/library",
+      "permanent": false
     },
     {
       "source": "/maintenance",
@@ -226,6 +226,21 @@
     },
     {
       "source": "/plcscale",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/lighting-calculator",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/conduit-boq-calculator",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/load-schedule-calculator",
       "destination": "/library",
       "permanent": false
     }

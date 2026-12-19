@@ -19,7 +19,7 @@ test("HTML sanity: title, manifest, css, load order", () => {
   assert.ok(order.every((i) => i > -1));
   assert.deepEqual([...order].sort((a, b) => a - b), order, "config→data→registry→app");
   const appIdx = html.indexOf("js/app.js");
-  for (const m of ["phase-balance", "lighting", "motor", "battery", "generator"])
+  for (const m of ["phase-balance", "motor", "battery", "generator"])
     assert.ok(html.indexOf(m + ".js") > -1 && html.indexOf(m + ".js") < appIdx, m);
 });
 
@@ -47,18 +47,18 @@ test("service worker: নতুন asset list + cache version", () => {
     assert.ok(sw.includes(a), a);
 });
 
-test("registry: ৫টা Phase 2 module register হয়, calculate চলে", () => {
+test("registry: ৪টা Phase 2 module register হয়, calculate চলে", () => {
   const sandbox = { window: {}, console };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
   for (const f of ["assets/js/site.config.js", "assets/js/modules/registry.js",
-    "assets/js/modules/phase-balance.js", "assets/js/modules/lighting.js",
+    "assets/js/modules/phase-balance.js",
     "assets/js/modules/motor.js", "assets/js/modules/battery.js",
     "assets/js/modules/generator.js"])
     vm.runInContext(read(f), sandbox);
-  assert.equal(sandbox.WW.modules.length, 5);
+  assert.equal(sandbox.WW.modules.length, 4);
   assert.deepEqual([...sandbox.WW.modules.map(m => m.moduleNo)].sort((a, b) => a - b),
-    [10, 11, 12, 13, 14]);
+    [10, 12, 13, 14]);
   const h = { n: Number, has: v => v !== "" && v != null && isFinite(parseFloat(v)),
     f: (x, d = 2) => Number(x).toFixed(d), fi: x => String(Math.round(x)),
     pickBreaker: a => [6,10,16,20,25,32,40,50,63].find(r => r >= a) ?? 63 };
@@ -99,7 +99,7 @@ after(() => server.close());
 test("local HTTP: সব asset 200", async () => {
   const paths = ["/", "/index.html", "/assets/css/app.css", "/assets/js/app.js",
     "/assets/js/data.js", "/assets/js/site.config.js", "/assets/js/modules/registry.js",
-    "/assets/js/modules/phase-balance.js", "/assets/js/modules/lighting.js",
+    "/assets/js/modules/phase-balance.js",
     "/assets/js/modules/motor.js", "/assets/js/modules/battery.js",
     "/assets/js/modules/generator.js", "/manifest.webmanifest", "/sw.js",
     "/icon.svg", "/docs/module-diagrams.html"];

@@ -10,7 +10,7 @@ const sandbox = { console };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(read("assets/js/modules/registry.js"), sandbox);
-const kept = ["phase-balance","lighting","motor","battery","generator","solar-pv","conduit-boq","ir-test","load-schedule","maintenance","short-circuit","relay-coordination","safety","electronics-study","lightning-lps","busbar","wiring-reference"];
+const kept = ["phase-balance","motor","battery","generator","solar-pv","ir-test","maintenance","short-circuit","relay-coordination","safety","electronics-study","lightning-lps","busbar","wiring-reference"];
 const files = kept.map(f => f + ".js");
 for (const f of files) vm.runInContext(read("assets/js/modules/" + f), sandbox);
 const mods = sandbox.WW.modules;
@@ -22,10 +22,10 @@ const h = { n: Number, has: v => v !== "" && v != null && isFinite(parseFloat(v)
 const run = (m, vals) => m.calculate({ ...Object.fromEntries(m.inputs.map(i => [i.k, i.def ?? ""])), ...vals }, h);
 const byId = Object.fromEntries(mods.map(m => [m.id, m]));
 
-test("registry: v0.27-তে 17 module load হয়, moduleNo ঠিক", () => {
-  assert.equal(mods.length, 17);
+test("registry: v0.27-তে 14 module load হয়, moduleNo ঠিক", () => {
+  assert.equal(mods.length, 14);
   assert.deepEqual([...mods.map(m => m.moduleNo)].sort((a,b)=>a-b),
-    [10,11,12,13,14,17,18,19,20,23,24,29,31,35,37,38,39]);
+    [10,12,13,14,18,20,23,24,29,31,35,37,38,39]);
 });
 
 test("সব module: example-এ ফল আসে, খালি input-এ ফাঁকা", () => {
