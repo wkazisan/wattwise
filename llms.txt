@@ -42,4 +42,6 @@
 - [Guides](https://wattwise.asf.sale/guides)
 - [Reference](https://wattwise.asf.sale/reference)
 - [About the author](https://wattwise.asf.sale/about-me)
+- [Privacy Policy](https://wattwise.asf.sale/privacy-policy)
+- [Use Policy](https://wattwise.asf.sale/use-policy)
 - [Source code](https://github.com/wkazisan/wattwise)

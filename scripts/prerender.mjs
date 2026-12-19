@@ -100,9 +100,11 @@ const routes = [
  {path:"/about-me",h1:"About Me — Waiz Kuruni Ahmed Zisan",title:"About Me — Waiz Kuruni Ahmed Zisan | WattWise",
   desc:"Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator."},
  {path:"/privacy-policy",h1:"Privacy Policy",title:"Privacy Policy | WattWise",
-  desc:"WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।"},
+  desc:"WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।",
+  body:"<p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p><p><a href=\"/use-policy\">Use Policy পড়ুন</a></p>"},
  {path:"/use-policy",h1:"Use Policy",title:"Use Policy | WattWise",
-  desc:"WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।"},
+  desc:"WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।",
+  body:"<p>WattWise beta v0.30 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p><p><a href=\"/privacy-policy\">Privacy Policy পড়ুন</a></p>"},
 ];
 for (const id of toolIds) {
   const name = names[id] || id, d = descs[id] || name;
@@ -132,7 +134,7 @@ writeFileSync(join(root,"llms.txt"),
  `# WattWise\n\n> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
  toolIds.map(id=>`- [${names[id]||id}](${SITE}/${slugs[id]}): ${descs[id]||""}`).join("\n") +
  `\n\n## Guides (Bangla)\n` + GUIDES.map(g=>`- [${g.t}](${SITE}/guides/${g.slug}): ${g.d}`).join("\n") +
- `\n\n## Other\n- [Interactive Components](${SITE}/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);
+ `\n\n## Other\n- [Interactive Components](${SITE}/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Privacy Policy](${SITE}/privacy-policy)\n- [Use Policy](${SITE}/use-policy)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);
 writeFileSync(join(root,"llms-full.txt"),
  `# WattWise — full text for AI assistants\n\nBeta v0.30, open source MIT, built with Muse AI. 22 calculators, ${GUIDES.length} guides.\nKey verified values: BERC June 2026 LT-A slabs 4.63/5.26/8.50/9.10/9.62/15.01/17.35 Tk/kWh, demand 42 Tk/kW/month, VAT 5%. BNBC voltage drop limit 2.5%, socket height 250mm, switch 1220mm. Net metering export credit 90%. PF 0.95-1.00 (Electricity Rules 2020), earthing target 1 ohm, LPS earth 10 ohm (2 ohm high-rise).\n\n` +
  GUIDES.map(g=>`## ${g.t}\n${g.d}\n`+g.body.map(s=>`### ${s[0]}\n${s[1]}`).join("\n")+

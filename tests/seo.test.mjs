@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=25"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=26"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v25/);
+  assert.match(sw, /wattwise-v26/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=25", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=26", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=25"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=25"/);
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=26"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=26"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=25/);
-  assert.match(sw, /app\.js\?v=25/);
+  assert.match(sw, /app\.css\?v=26/);
+  assert.match(sw, /app\.js\?v=26/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -139,4 +139,15 @@ test("components labels use defined theme vars, no black-on-black/white-on-white
   assert.match(css, /\.plcbox\{[^}]*background:var\(--card2\);color:var\(--ink\)/);
   assert.match(css, /\.wirechip,\.terminal\{[^}]*background:var\(--card\);color:var\(--ink\)/);
   assert.match(css, /\.compbtns \.btn[^{]*\{[^}]*min-width:0/);
+});
+
+test("policy pages: footer link from main + readable prerendered text", () => {
+  const h = read("index.html");
+  assert.match(h, /<footer class="sitefoot">[\s\S]*href="\/privacy-policy" data-go="privacy-policy">Privacy Policy<\/a>/);
+  assert.match(h, /<footer class="sitefoot">[\s\S]*href="\/use-policy" data-go="use-policy">Use Policy<\/a>/);
+  assert.match(read("privacy-policy/index.html"), /localStorage/);
+  assert.match(read("privacy-policy/index.html"), /tracking cookie নেই/);
+  assert.match(read("use-policy/index.html"), /লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন/);
+  assert.match(read("llms.txt"), /privacy-policy/);
+  assert.match(read("llms.txt"), /use-policy/);
 });
