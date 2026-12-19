@@ -123,6 +123,11 @@ test("Bill: সব category + late fee 5%", () => {
   set("type", "lta"); set("units", "180"); set("kw", "2"); set("meter", "1p");
   set("prepaid", "no"); set("late", "no");
   assert.match(pageText(), /1,481\.55/);
+  // Slab breakdown: 75×5.26=394.50, 105×8.50=892.50 (76-200 BERC), energy 1,287
+  assert.match(pageText(), /75 unit × ৳5\.26/);
+  assert.match(pageText(), /105 unit × ৳8\.50/);
+  assert.match(pageText(), /892\.50/);
+  assert.doesNotMatch(pageText(), /125 unit × ৳7\.20/);
   set("late", "yes");
   assert.match(pageText(), /Late fee/);
   assert.match(pageText(), /1,555\.63/);
@@ -186,4 +191,22 @@ test("সব 25 calculator title-এ Calculator শব্দ duplicate নয়
   assert.equal(titles.lighting, "Lighting Calculator — WattWise | বাংলায় হিসাব");
   assert.equal(titles.motor, "Motor Calculator — WattWise | বাংলায় হিসাব");
   assert.equal(titles.bill, "বিদ্যুৎ বিল Calculator — WattWise | বাংলায় হিসাব");
+});
+
+test("About Me ও maths route home নয়, নিজের content render হয়", () => {
+  go("bill");
+  const mathsLink = doc.querySelector('[data-go="maths:bill"]');
+  assert.ok(mathsLink, "maths link আছে");
+  mathsLink.click();
+  assert.match(doc.title, /গণিত ও Formula/);
+  assert.match(pageText(), /Slab ভাগ করে প্রতি unit-এর দাম/);
+  assert.doesNotMatch(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ/);
+  dom.window.go("about-me");
+  assert.match(doc.title, /About Me — Waiz Kuruni Ahmed Zisan/);
+  assert.match(pageText(), /Mymensingh Polytechnic Institute/);
+  assert.match(pageText(), /Uttara University/);
+  assert.doesNotMatch(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ/);
+  dom.window.go("privacy-policy");
+  assert.match(pageText(), /Privacy Policy/);
+  go("home");
 });

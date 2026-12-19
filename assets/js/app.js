@@ -259,15 +259,19 @@ function renderNav(){
     [['auto','Auto'],['light','Light'],['dark','Dark']].map(function(t){
       return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></div>';
 }
+function isValidPage(p){
+  return !!PAGES[p]||['about-me','privacy-policy','use-policy'].indexOf(p)>-1||
+    (p.indexOf('maths:')===0&&!!TOOLS[p.slice(6)]);
+}
 function pageFromHash(){
   var p=pageFromLocation();
-  return PAGES[p]?p:'home';
+  return isValidPage(p)?p:'home';
 }
 /* History: stack-এ সবসময় [Home, বর্তমান page] — calculator থেকে phone/browser
    back দিলে site থেকে বেরিয়ে না গিয়ে Home-এ যাবে। সরাসরি #/bill link-এ
    ঢুকলেও নিচে Home বসিয়ে দেওয়া হয় (seedHistory)। */
 function go(p){
-  if(!PAGES[p])p='home';
+  if(!isValidPage(p))p='home';
   if(p==='home'&&page!=='home'&&history.state&&history.state.ww&&history.state.ww!=='home'){
     history.back();return; /* popstate Home render করবে */
   }
@@ -282,7 +286,7 @@ function go(p){
   render();window.scrollTo(0,0);
 }
 function seedHistory(){
-  if(!PAGES[page]&&page.indexOf('maths:')!==0&&['about-me','privacy-policy','use-policy'].indexOf(page)<0)page='home';
+  if(!isValidPage(page))page='home';
   try{
     if(page==='home')history.replaceState({ww:'home'},'',pathFor('home'));
     else{
@@ -1125,7 +1129,7 @@ function pgMaths(id){
   var rows=MATHS[id]||['Given → Formula → Step → Recommended — result card-এ প্রতিটা ধাপ দেখানো হয়।','মান চূড়ান্ত ধরে নেবেন না; লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'];
   var h=head(t.n+' — গণিত ও Formula','Given → Formula → Step → Recommended','maths:'+id,{back:1});
   h+='<div class="card"><h2>Formula</h2><ol class="mathslist">'+rows.map(function(r){return '<li><code>'+esc(r)+'</code></li>';}).join('')+'</ol>'+
-   '<p style="color:var(--muted)">ধাপ: Given মান বসান, Formula-তে মান বসিয়ে Step অনুযায়ী হিসাব করুন, শেষে Recommended (BD-তে পাওয়া পরের size) বাছুন। '+(NOTES[id]||'')+'</p>'+
+   '<p style="color:var(--muted)">ধাপ: Given মান বসান, Formula-তে মান বসিয়ে Step অনুযায়ী হিসাব করুন, শেষে Recommended (BD-তে পাওয়া পরের size) বাছুন।</p>'+
    '<a class="btn primary" href="'+pathFor(id)+'" data-go="'+id+'">← '+t.n+'-এ ফিরুন</a></div>';
   return h;
 }
@@ -1233,8 +1237,8 @@ function updateMeta(){
   }
 }
 function render(){
+  if(!isValidPage(page))page='home';
   updateMeta();
-  if(!PAGES[page])page='home';
   /* Analytics: কোন calculator বেশি চলে — Vercel-এ pageview হিসেবে গোনা হয় */
   try{if(window.va)window.va('pageview',{route:pathFor(page)});}catch(e){}
   renderNav();
