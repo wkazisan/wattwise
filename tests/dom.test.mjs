@@ -37,7 +37,7 @@ const pageText = () => doc.querySelector("#page").textContent;
 
 test("Home render হয়, hero + সব 22 calculator card আছে", () => {
   assert.match(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
-  assert.match(pageText(), /beta v0.27/);
+  assert.match(pageText(), /beta v0.30/);
   const side = doc.querySelector("#sidebar").textContent;
   for (const name of ["WattWise", "হোম", "সব Calculator", "বিভাগ", "আরো"])
     assert.ok(side.includes(name), name);
@@ -224,4 +224,72 @@ test("সব 22 calculator: উদাহরণে ফলাফল আসে, ফ
   assert.match(pageText(), /60 kVA/); assert.match(pageText(), /Fuel/);
   go("solarpv"); doc.querySelector('[data-act="example"]').click();
   assert.match(pageText(), /4\.40 kWp/); assert.match(pageText(), /Inverter/);
+});
+
+test("Earthing: ধরন বদলালে সেই ধরনের field ও ফল আসে", () => {
+  go("earthing");
+  doc.querySelector('[data-act="example"]').click();
+  assert.match(pageText(), /Rod-এর ধরন/);
+  const setMethod = (v) => {
+    const el = doc.querySelector('[data-k="method"]');
+    el.value = v;
+    el.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  };
+  setMethod("pipe");
+  assert.match(pageText(), /Pipe-এর ধরন/);
+  assert.match(pageText(), /Pipe-এর ব্যাস/);
+  assert.match(pageText(), /backfill/);
+  assert.match(pageText(), /Pipe earthing/);
+  assert.doesNotMatch(pageText(), /NaN|undefined/);
+  setMethod("chemical");
+  assert.match(pageText(), /Chemical \/ compound-এর ধরন/);
+  assert.match(pageText(), /Bore \/ গর্তের ব্যাস/);
+  assert.match(pageText(), /Compound পরিমাণ/);
+  assert.match(pageText(), /Chemical earthing/);
+  setMethod("plate");
+  assert.match(pageText(), /Plate-এর ধরন/);
+  assert.match(pageText(), /Plate প্রস্থ/);
+  assert.match(pageText(), /পোঁতার গভীরতা/);
+  assert.doesNotMatch(pageText(), /NaN|undefined/);
+  setMethod("rod");
+});
+
+test("v0.30 components: transformer, PLC wiring, DOL, quiz", () => {
+  go("components");
+  assert.match(pageText(), /Transformer — part-এ tap করুন/);
+  doc.querySelector('[data-part="breather"]').dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.match(pageText(), /silica gel/i);
+  doc.querySelector('[data-mode="wiring"]').click();
+  doc.querySelector('[data-wire="sensor"]').click();
+  doc.querySelector('[data-term="output"]').click();
+  assert.match(pageText(), /ঠিক terminal নয়/);
+  doc.querySelector('[data-wire="sensor"]').click();
+  doc.querySelector('[data-term="input"]').click();
+  assert.match(pageText(), /ঠিক লেগেছে/);
+  doc.querySelector('[data-mode="simulate"]').click();
+  doc.querySelector('[data-state="run"]').click();
+  assert.match(pageText(), /Motor চলছে/);
+  doc.querySelector('[data-state="overload"]').click();
+  assert.match(pageText(), /Overload relay trip/);
+  doc.querySelector('[data-mode="quiz"]').click();
+  assert.match(pageText(), /ABC viva quiz/);
+});
+test("v0.30 cable: type, standard, derating, resistance, peak voltage", () => {
+  go("cable"); doc.querySelector('[data-act="example"]').click();
+  assert.match(pageText(), /BYA house wiring/);
+  assert.match(pageText(), /BDS 900/);
+  assert.match(pageText(), /Voltage grade \/ peak/);
+  assert.match(pageText(), /Resistance/);
+  assert.match(pageText(), /Derating factor/);
+  const set=(k,v)=>{const el=doc.querySelector(`[data-k="${k}"]`);el.value=v;
+    el.dispatchEvent(new dom.window.Event(el.tagName==="SELECT"?"change":"input",{bubbles:true}));};
+  set("type","xlpe"); assert.match(pageText(), /IEC 60502-1/);
+  set("sysv","11000"); assert.match(pageText(), /Voltage rating check — Fail/);
+});
+test("v0.30 earthing type-specific fields", () => {
+  go("earthing");
+  const set=(k,v)=>{const el=doc.querySelector(`[data-k="${k}"]`);el.value=v;
+    el.dispatchEvent(new dom.window.Event(el.tagName==="SELECT"?"change":"input",{bubbles:true}));};
+  set("method","pipe"); assert.match(pageText(), /Pipe-এর ধরন|pipe/i);
+  set("method","chemical"); assert.match(pageText(), /compound|Chemical/i);
 });

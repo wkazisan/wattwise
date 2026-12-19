@@ -7,6 +7,13 @@
 
 ## 20 December 2026
 
+### v0.30 (beta) — Interactive Components, cable standard, earthing types
+- **যোগ:** `/components` Interactive Components ও Tools — Transformer exploded view (core/HV/LV/oil/conservator/breather/bushing/radiator/tap/Buchholz part-এ tap করলে নাম, কাজ ও related calculator), PLC wiring drag/tap practice (sensor/push button input, lamp/contactor output; ঠিক হলে সবুজ, ভুল হলে hint), DOL simulate (start/stop, overload/short/earth-leakage fault-এ সঠিক device trip), ABC viva quiz, সব component catalogue। নিজের SVG, phone touch, offline।
+- **বদল (Cable):** তারের ধরন selector — BYA, BYA-FR/FRLS, LSZH, BYM/BYFY, flexible, NYY, XLPE 2XY/N2XY, armoured, MV XLPE 6/10(12) kV; প্রতিটার company standard label (BDS 900/BS 6004, BS 7211, BDS 899/BS 6500, VDE 0271/IEC 60502-1, IEC 60502-2), voltage grade U0/U(Um) ও peak voltage check, installation/ambient/grouping derating, resistance Ω/km ও I²R loss। Size শুধু ampere/table দিয়ে নয় — current, resistance, peak voltage, voltage drop একসঙ্গে বিবেচনা করে। Standard cable table-কে ব্যক্তিগত note বলা বন্ধ।
+- **যোগ (Earthing):** Pipe/chemical/plate/rod অনুযায়ী আলাদা input ও formula live (আগে local coded, এখন v0.30-তে push)।
+- **সংখ্যা:** footer beta v0.30, sitemap 53 URL, cache v23, tests 91/91।
+
+- **ঠিক (Earthing):** ধরন বদলালে এখন সেই ধরনের তথ্যই চায় — Pipe-এ pipe-এর ধরন/ব্যাস/wall/ছিদ্র/backfill, Chemical-এ compound-এর ধরন/bore ব্যাস/compound kg/রক্ষণাবেক্ষণ, Plate-এ ধরন/মাপ/পুরুত্ব/গভীরতা/backfill, Rod-এ rod-এর ধরন। প্রতিটার নিজস্ব সূত্রে ফল বদলায় (plate: R≈(ρ/4)√(π/A); chemical: bore ব্যাসের electrode); backfill/compound-এর কম ধরা আনুমানিক বলে লেখা, কাঠকয়লা+লবণের মরিচা/ধুয়ে যাওয়ার সতর্কতা আছে। Cache v22, tests 88/88।
 - **ঠিক (mobile view):** Load calculator-এ যন্ত্র select, সংখ্যা, Watt, মোট আর Phase field-এর লেখা কেটে যেত — appliance row এখন wrap হয় (select পুরো প্রস্থে, সংখ্যা/Watt/মোট পরের সারিতে), mobile-এ field এক কলামে full width। Cache v21।
 - **ঠিক (live bug, একই দিন):** Generator ও Solar PV calculator-এ ফল ফাঁকা আসত — stats তালিকায় comma বাদ থাকায় পরের row গুলো index হয়ে হারিয়ে যেত; comma ঠিক, Fuel/Inverterসহ সব row এখন দেখায়। সব 22 calculator-এর maths page-এ আসল formula (আগে generic 7+ page-এ শুধু সাধারণ লেখা ছিল — এখন সব generic module-এর নিজস্ব formula)। `/privacy` → `/privacy-policy` (আর `/use` → `/use-policy`) redirect। Settings-এর লেখা ঠিক + “সব খসড়া ও পছন্দ মুছুন” reset বোতাম সত্যিই যোগ (আগে লেখা ছিল, বোতাম ছিল না)। Home spacing (hero/search/chips/section) সমান করা। Cache v20, tests 86/86, সব 22 calculator উদাহরণে ফল যাচাই।
 

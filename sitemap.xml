@@ -52,4 +52,5 @@
 <url><loc>https://wattwise.asf.sale/privacy-policy</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://wattwise.asf.sale/use-policy</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://wattwise.asf.sale/about-me</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://wattwise.asf.sale/components</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

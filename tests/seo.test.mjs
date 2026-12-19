@@ -24,9 +24,9 @@ test("robots.txt: সব allow, sitemap link, JS/CSS block নয়", () => {
 test("sitemap.xml: home + 22 calculator + maths + policy/about + main page, কোনো # নয়", () => {
   const x = read("sitemap.xml");
   const locs = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 52);
+  assert.equal(locs.length, 53);
   assert.equal(locs[0], "https://wattwise.asf.sale/");
-  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "report", "settings", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "privacy-policy", "use-policy"])
+  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "report", "settings", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "components", "privacy-policy", "use-policy"])
     assert.ok(locs.includes("https://wattwise.asf.sale/" + p), p);
   assert.ok(locs.every((u) => !u.includes("#")));
   assert.equal(new Set(locs).size, locs.length);
@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=21"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=23"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -69,26 +69,26 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /#F2A900/);
   assert.match(svg, /WattWise/);
   assert.match(svg, /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
-  assert.match(svg, /22 calculator · beta v0.27/);
+  assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v21/);
+  assert.match(sw, /wattwise-v23/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=21", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=23", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=21"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=21"/);
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=23"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=23"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=21/);
-  assert.match(sw, /app\.js\?v=21/);
+  assert.match(sw, /app\.css\?v=23/);
+  assert.match(sw, /app\.js\?v=23/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -99,7 +99,7 @@ test("llms.txt: summary + 22 calculator clean link", () => {
   for (const p of ["electricity-bill-calculator", "load-calculator", "pf-pfi-calculator", "solar-pv-calculator", "library", "reference", "about-me"])
     assert.ok(links.includes(p), p);
   assert.ok(!l.includes("#/"), "hash URL নয়");
-  const calc = links.filter((p) => !["library", "reference", "report", "privacy-policy", "use-policy", "about-me"].includes(p));
+  const calc = links.filter((p) => !["library", "reference", "report", "privacy-policy", "use-policy", "about-me", "components"].includes(p));
   assert.equal(new Set(calc).size, 22);
 });
 

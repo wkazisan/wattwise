@@ -5,7 +5,7 @@
 //   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
 // No personal data is stored — only one integer counter per page id.
 
-export const PAGES = ["home", "load", "cable", "protection", "earthing", "bill", "pf", "xfmr", "basic", "phasebal", "motor", "battery", "generator", "solarpv", "irtest", "maintenance", "shortcircuit", "relay", "safety", "electronics", "lps", "busbar", "wiringref", "library", "reference", "report", "settings", "maths", "privacy-policy", "use-policy", "about-me"];
+export const PAGES = ["home", "load", "cable", "protection", "earthing", "bill", "pf", "xfmr", "basic", "phasebal", "motor", "battery", "generator", "solarpv", "irtest", "maintenance", "shortcircuit", "relay", "safety", "electronics", "lps", "busbar", "wiringref", "library", "reference", "report", "settings", "maths", "privacy-policy", "use-policy", "about-me", "components"];
 
 export const isPage = (p) => typeof p === "string" && PAGES.includes(p);
 export const keyFor = (p) => "ww:views:" + p;

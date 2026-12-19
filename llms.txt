@@ -1,6 +1,6 @@
 # WattWise
 
-> Bangladesh electrical calculator, beta v0.27, open source MIT, built with Muse AI. 22 calculators. Calculations are not final; verify with a licensed engineer.
+> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators. Calculations are not final; verify with a licensed engineer.
 
 - [load-calculator](https://wattwise.asf.sale/load-calculator)
 - [cable-voltage-drop-calculator](https://wattwise.asf.sale/cable-voltage-drop-calculator)
@@ -29,3 +29,4 @@
 - [privacy-policy](https://wattwise.asf.sale/privacy-policy)
 - [use-policy](https://wattwise.asf.sale/use-policy)
 - [about-me](https://wattwise.asf.sale/about-me)
+- Interactive Components: https://wattwise.asf.sale/components — transformer exploded view, PLC/DOL wiring practice, simulate and ABC viva quiz.

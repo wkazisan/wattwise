@@ -92,9 +92,9 @@ function defaults(){return {
  home:{q:'',cat:'সব'},
  library:{q:'',phase:'সব',open:null},
  load:{rows:[{item:'',qty:'',watt:''}],demand:0.8,pf:0.9,length:'',phase:'auto'},
- cable:{power:'',phase:'1',pf:0.9,length:'',size:'auto',mat:'cu',derate:100},
+ cable:{power:'',phase:'1',pf:0.9,length:'',size:'auto',mat:'cu',derate:100,type:'bya',install:'conduit',ambient:35,grouping:'1',sysv:'230'},
  protection:{type:'',device:'auto',power:'',phase:'1',pf:0.9,cable:'auto',fault:'',rcd:'30'},
- earthing:{soil:'',rho:'',length:3,dia:1.6,rods:'',target:10,method:'rod',rodtype:'gi'},
+ earthing:{soil:'',rho:'',length:3,dia:1.6,rods:'',target:10,method:'rod',rodtype:'gi',pipetype:'gi',pipedia:5,pipewall:3.2,perforated:'yes',backfill:'charcoal',platetype:'cu',platew:0.6,plateh:0.6,platethick:3,platedepth:3,chemtype:'compound',bore:20,compoundkg:25,watering:'6m'},
  bill:{provider:'desco',type:'lta',units:'',kw:'',meter:'1p',prepaid:'no',late:'no',recharge:'',first:'yes',missed:0},
  pf:{kw:'',pf1:'',target:'0.98',step:'10',harmonics:'no',monthly:''},
  xfmr:{kw:'',pf:0.9,margin:25,ht:'11',z:5,tap:0,vector:'Dyn11',cooling:'ONAN',type:'oil'},
@@ -153,8 +153,9 @@ function vdCalc(ib,len,size,phase,mat){
   var drop=(window.WW_RUST&&window.WW_RUST.ready)?window.WW_RUST.voltageDropV(ib,len,size,phase,mat==='al'?1:0)
     :k*ib*len*rho/size;
   return {v:drop,pct:drop/v*100,max:(VD_LIMIT/100*v*size)/(k*ib*rho)};}
-function pickCable(ib,inA,len,phase,mat){
-  var mn=minCable(inA),cand=CABLES.filter(function(c){return c[0]>=mn&&ampOf(c[0],mat)>=inA;});
+function pickCable(ib,inA,len,phase,mat,factor){
+  factor=factor||1;
+  var mn=minCable(inA),cand=CABLES.filter(function(c){return c[0]>=mn&&ampOf(c[0],mat)*factor>=inA;});
   if(!cand.length)cand=[CABLES[CABLES.length-1]];
   if(has(len)&&len>0){for(var i=0;i<cand.length;i++)if(vdCalc(ib,len,cand[i][0],phase,mat).pct<=VD_LIMIT)return cand[i][0];}
   return has(len)&&len>0?cand[cand.length-1][0]:cand[0][0];}
@@ -228,7 +229,7 @@ function renderNav(){
     '<span class="ddmenu" id="elecdd" hidden>'+CATS.map(function(c){
       return '<button data-homecat="'+c+'">'+CAT_ICON[c]+' '+c+' <b>'+catCount(c)+'</b></button>';}).join('')+'</span></span>'+
     '<span class="dd"><button class="tnav" data-act="toggledd2" aria-haspopup="true">আরো ▼</button>'+
-    '<span class="ddmenu" id="moredd" hidden>'+MAIN_NAV.filter(function(m){return ['report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
+    '<span class="ddmenu" id="moredd" hidden>'+MAIN_NAV.concat([['components','Interactive Components','grid']]).filter(function(m){return ['report','reference','settings','components'].indexOf(m[0])>-1;}).map(function(m){
       return '<button data-go="'+m[0]+'">'+m[1]+
         (m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+
       '<div class="themerow" role="group" aria-label="Theme"><span>Theme</span>'+
@@ -252,14 +253,14 @@ function renderNav(){
   '<button class="'+(['report','reference','settings'].indexOf(page)>-1?'on':'')+'" data-act="togglemore" aria-haspopup="true">'+ic('gear')+'আরো'+
     (report.length?'<span class="dotn">'+report.length+'</span>':'')+'</button>'+
   '<div class="moresheet" id="moresheet" hidden>'+
-    MAIN_NAV.filter(function(m){return ['report','reference','settings'].indexOf(m[0])>-1;}).map(function(m){
+    MAIN_NAV.concat([['components','Interactive Components','grid']]).filter(function(m){return ['report','reference','settings','components'].indexOf(m[0])>-1;}).map(function(m){
       return '<button data-go="'+m[0]+'">'+ic(m[2])+m[1]+(m[0]==='report'&&report.length?' <b>'+report.length+'</b>':'')+'</button>';}).join('')+
     '<div class="themerow" role="group" aria-label="Theme"><span>Theme</span>'+
     [['auto','Auto'],['light','Light'],['dark','Dark']].map(function(t){
       return '<button data-theme-choice="'+t[0]+'" class="'+(S.settings.theme===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></div>';
 }
 function isValidPage(p){
-  return !!PAGES[p]||['about-me','privacy-policy','use-policy'].indexOf(p)>-1||
+  return !!PAGES[p]||['about-me','privacy-policy','use-policy','components'].indexOf(p)>-1||
     (p.indexOf('maths:')===0&&!!TOOLS[p.slice(6)]);
 }
 function pageFromHash(){
@@ -391,7 +392,7 @@ function pgHome(){
   var found=TOOL_ORDER.filter(function(k){return !q||(TOOLS[k].n+' '+TOOLS[k].d+' '+catOf(k)).toLowerCase().indexOf(q)>-1;});
   var h='<section class="hero"><div class="eyebrow">BANGLADESH ELECTRICAL ENGINEERING SUITE · BNBC · DESCO/DPDC · BERC জুন ২০২৬</div>'+
     '<h1>ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে</h1>'+
-    '<p>'+TOOL_ORDER.length+'টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.27।</p>'+
+    '<p>'+TOOL_ORDER.length+'টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.30।</p>'+
     '<a class="btn primary herocta" href="/electricity-bill-calculator" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</a></section>';
   h+='<div class="searchbar bigsearch">'+ic('search')+'<input type="text" id="hq" placeholder="যেকোনো calculator খুঁজুন… যেমন: Load, Cable, MCB, Earthing, Bill, Motor, Solar" value="'+esc(S.home.q)+'" aria-label="Calculator খুঁজুন"></div>';
   h+='<div class="chips catchips" role="group" aria-label="বিভাগ">'+
@@ -433,6 +434,7 @@ function pgLibrary(){
   var st=S.library,q=st.q.trim().toLowerCase();
   var list=TOOL_ORDER.filter(function(k){return !q||(TOOLS[k].n+' '+TOOLS[k].d+' '+catOf(k)).toLowerCase().indexOf(q)>-1;});
   var h=head('Calculator Library',TOOL_ORDER.length+'টি calculator — Home-এর সঙ্গে একই নাম, একই ক্রম।','library');
+  h+='<div class="card"><h2>🧩 Interactive Components</h2><p class="hint">Transformer খুলে দেখুন, PLC-তে তার লাগান, DOL চালান, viva quiz দিন।</p><a class="btn primary" href="/components" data-go="components">Components খুলুন →</a></div>';
   h+='<div class="searchbar">'+ic('search')+'<input type="text" id="lq" placeholder="Calculator খুঁজুন…" value="'+esc(st.q)+'" aria-label="Calculator খুঁজুন"></div>';
   h+='<div class="chips">'+['সব'].concat(CATS).map(function(c){
     return '<button class="chip'+((st.phase===c||(c==='সব'&&!st.phase))?' on':'')+'" data-phase="'+c+'">'+c+(c==='সব'?' ('+TOOL_ORDER.length+')':' ('+catCount(c)+')')+'</button>';}).join('')+'</div>';
@@ -536,6 +538,36 @@ function calcLoad(){
 function cableOpts(autoLabel){
   return [['auto',autoLabel]].concat(CABLES.map(function(c){return [String(c[0]),c[0]+' mm² — ক্ষমতা '+c[1]+' A'];}));
 }
+
+var CABLE_TYPES={
+ bya:{n:'BYA house wiring (PVC single core)',std:'BDS 900 · BS 6004',u0:450,u:750,um:750,temp:70,factor:1},
+ frls:{n:'BYA-FR / FRLS skin coated',std:'BDS 900 · BS 6004 · IEC 60332/61034',u0:450,u:750,um:750,temp:70,factor:1},
+ lszh:{n:'BHA LSZH-FR',std:'BS 7211 · BS EN 50363-7',u0:450,u:750,um:750,temp:70,factor:1},
+ bym:{n:'BYM / BYFY sheathed flat',std:'BDS 900 (300/500V শ্রেণি)',u0:300,u:500,um:500,temp:70,factor:0.95},
+ flexible:{n:'Flexible cord / TT flexible',std:'BDS 899 · BS 6500',u0:300,u:500,um:500,temp:70,factor:0.9},
+ nyy:{n:'NYY / NAYY PVC power',std:'VDE 0271 · BDS IEC 60502-1',u0:600,u:1000,um:1200,temp:70,factor:1},
+ xlpe:{n:'2XY / N2XY XLPE power',std:'IEC 60502-1',u0:600,u:1000,um:1200,temp:90,factor:1.18},
+ armoured:{n:'Armoured NYFGbY / 2XRGY',std:'IEC 60502-1 · BS 5467',u0:600,u:1000,um:1200,temp:90,factor:1.1},
+ mv:{n:'MV XLPE screened 6/10(12) kV',std:'IEC 60502-2',u0:6000,u:10000,um:12000,temp:90,factor:1.18}
+};
+function cableAmbientFactor(type,amb){
+ var t=(CABLE_TYPES[type]||CABLE_TYPES.bya).temp;
+ var table=t>=90?[[20,1.07],[25,1.04],[30,1],[35,0.96],[40,0.91],[45,0.86],[50,0.83]]
+   :[[20,1.12],[25,1.06],[30,1],[35,0.94],[40,0.87],[45,0.79],[50,0.71]];
+ amb=isFinite(amb)?amb:35;
+ if(amb<=table[0][0])return table[0][1];
+ for(var i=1;i<table.length;i++){if(amb<=table[i][0]){var a=table[i-1],b=table[i];
+   return a[1]+(b[1]-a[1])*(amb-a[0])/(b[0]-a[0]);}}
+ return table[table.length-1][1];
+}
+function cableFactor(st){
+ var type=CABLE_TYPES[st.type]||CABLE_TYPES.bya;
+ var install={conduit:1,clipped:1.25,tray:1.15,buried:0.9}[st.install]||1;
+ var grouping={'1':1,'2':0.8,'3':0.7,'4':0.65}[String(st.grouping||'1')]||1;
+ var manual=(has(st.derate)?n(st.derate):100)/100;
+ return {type:type,install:install,grouping:grouping,ambient:cableAmbientFactor(st.type,n(st.ambient)),
+   manual:manual,total:type.factor*install*grouping*cableAmbientFactor(st.type,n(st.ambient))*manual};
+}
 function pgCable(){
   var st=S.cable;
   return head('Cable ও Voltage Drop','Load আর তারের দৈর্ঘ্য মিটারে দিন — size নিজে বাছাই হবে, চাইলে নিজেও select করতে পারবেন।','cable',{back:1})+
@@ -545,7 +577,12 @@ function pgCable(){
   field('Phase','',sel('phase',st.phase,[['1','1-phase (230 V)'],['3','3-phase (400 V)']]))+'</div>'+
   '<div class="frow">'+field('Power factor','',num('pf',st.pf,'0.9','0.01'))+
   field('তারের ধাতু','',sel('mat',st.mat,[['cu','তামা (Cu)'],['al','অ্যালুমিনিয়াম (Al)']]))+'</div>'+
-  field('তারের size','mm²',sel('size',st.size,cableOpts('Auto — হিসাব করে বাছাই করবে')))+field('Derating (grouping/তাপমাত্রা)','%',num('derate',st.derate,'100'))+
+  field('তারের ধরন (company standard অনুযায়ী)','',sel('type',st.type,Object.keys(CABLE_TYPES).map(function(k){return [k,CABLE_TYPES[k].n+' — '+CABLE_TYPES[k].u0+'/'+CABLE_TYPES[k].u+'V'];})))+
+  '<div class="frow">'+field('বসানোর ধরন','',sel('install',st.install,[['conduit','Conduit-এর ভিতরে'],['clipped','দেয়ালে clipped / খোলা'],['tray','Cable tray'],['buried','মাটির নিচে buried']]))+
+  field('আশপাশের তাপমাত্রা','°C',num('ambient',st.ambient,'35'))+'</div>'+
+  '<div class="frow">'+field('একসঙ্গে circuit (grouping)','টি',sel('grouping',st.grouping,[['1','1টি'],['2','2টি'],['3','3টি'],['4','4টি বা বেশি']]))+
+  field('System voltage যাচাই','V',sel('sysv',st.sysv,[['230','230 V (1-phase)'],['400','400 V (3-phase)'],['11000','11 kV (MV feeder)'],['33000','33 kV (MV feeder)']]))+'</div>'+
+  field('তারের size','mm²',sel('size',st.size,cableOpts('Auto — হিসাব করে বাছাই করবে')))+field('অতিরিক্ত derating','%',num('derate',st.derate,'100'))+
   '<p style="font-size:13.5px;color:var(--muted)">BNBC অনুযায়ী voltage drop সর্বোচ্চ 2.5% — তার বেশি হলে মোটা তার লাগবে।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
@@ -555,8 +592,12 @@ function calcCable(){
   var pf=n(st.pf);if(pfBad(pf)){$('#res').innerHTML='<div class="checks">'+check('bad','Power factor 0-এর বেশি, 1 বা তার কম হতে হবে।')+'</div>';return;}
   var phase=+st.phase,ib=current(n(st.power),phase,pf),inA=pickBreaker(ib);
   var len=has(st.length)?n(st.length):NaN;
-  var auto=pickCable(ib,inA,len,phase,st.mat);
-  var size=st.size==='auto'?auto:+st.size, der=(has(st.derate)?n(st.derate):100)/100, iz=Math.round(ampOf(size,st.mat)*der);
+  var cf=cableFactor(st);
+  var auto=pickCable(ib,inA,len,phase,st.mat,cf.total);
+  var size=st.size==='auto'?auto:+st.size, iz=Math.round(ampOf(size,st.mat)*cf.total);
+  var sysv=n(st.sysv)||(phase===3?400:230), phaseV=sysv>1000?sysv/Math.sqrt(3):230;
+  var peakV=phaseV*Math.sqrt(2), voltOk=cf.type.u0>=phaseV&&cf.type.u>=sysv;
+  var rKm=RHO[st.mat]*1000/size, lossW=(phase===3?3:2)*ib*ib*(rKm/1000)*(isFinite(len)&&len>0?len:0);
   var vd=isFinite(len)&&len>0?vdCalc(ib,len,size,phase,st.mat):null;
   var okAmp=iz>=inA, okVd=!vd||vd.pct<=VD_LIMIT;
   var h='<div class="rlabel">'+(st.size==='auto'?'হিসাব করে বাছাই করা তার':'আপনার select করা তার')+'</div>'+
@@ -566,6 +607,10 @@ function calcCable(){
     stat('Breaker (In)',inA+' <small>A</small>')+
     stat('তারের ক্ষমতা (Iz)',iz+' <small>A</small>')+
     stat('Earth wire',earthWire(size)+' <small>mm²</small>')+
+    stat('তারের ধরন ও standard','<small>'+esc(cf.type.n)+' · '+esc(cf.type.std)+'</small>')+
+    stat('Voltage grade / peak','<small>U0/U(Um) '+cf.type.u0+'/'+cf.type.u+'('+cf.type.um+') V · system peak প্রায় '+fi(peakV)+' V</small>')+
+    stat('Resistance','<small>'+f(rKm,3)+' Ω/km · I²R loss '+(isFinite(len)&&len>0?f(lossW,1)+' W':'দৈর্ঘ্য দিলে আসবে')+'</small>')+
+    stat('Derating factor','<small>type '+f(cf.type.factor)+' × install '+f(cf.install)+' × ambient '+f(cf.ambient)+' × grouping '+f(cf.grouping)+' × manual '+f(cf.manual)+' = '+f(cf.total,3)+'</small>')+
     (vd?stat('Voltage drop',f(vd.v)+' <small>V</small>',1)+stat('এই তারে সর্বোচ্চ',f(vd.max,1)+' <small>মিটার</small>',1)
        :stat('এই তারে সর্বোচ্চ',f(vdCalc(ib,1,size,phase,st.mat).max,1)+' <small>মিটার (2.5% drop-এ)</small>',1)+stat('BNBC সীমা','2.5 <small>%</small>'))+'</div>';
   if(vd)h+=gauge(vd.pct);
@@ -573,6 +618,9 @@ function calcCable(){
     check(okAmp?'ok':'bad','Ampacity — তার '+iz+' A, breaker '+inA+' A',okAmp?'Ib ≤ In ≤ Iz ঠিক আছে':'তার breaker-এর চেয়ে দুর্বল — অন্তত '+auto+' mm² নিন')+
     (vd?check(okVd?'ok':'bad','BNBC 2.5% check — '+(okVd?'Pass':'Fail'),
       okVd?f(len,1)+' মিটারে '+f(vd.v)+' V কমবে':'সর্বোচ্চ '+f(vd.max,1)+' মিটার চলবে — অন্তত '+auto+' mm² নিন'):'')+
+    check(voltOk?'ok':'bad','Voltage rating check — '+(voltOk?'Pass':'Fail'),
+      voltOk?cf.type.u0+'/'+cf.type.u+'V grade এই system-এর জন্য যথেষ্ট':'এই grade এই system voltage-এর জন্য নয় — বেশি grade-এর তার নিন (MV-তে 6/10(12), 8.7/15, 18/30(36) kV grade দেখুন)')+
+    (st.type==='mv'?check('warn','MV cable: ampacity মাটির তাপ, soil resistivity, গভীরতা ও grouping অনুযায়ী বদলায়','BRB catalogue শর্ত: conductor 90°C, মাটি 20°C, soil 100°C·cm/W, গভীরতা 900/1050 mm — manufacturer table যাচাই করে নিবেন'):'')+
     (st.size!=='auto'&&size!==auto?check('warn','হিসাব বলছে '+auto+' mm²','আপনি select করেছেন '+size+' mm²'):'')+'</div>';
   h+=racts('cable','<button class="btn primary" data-act="cable2prot">'+ic('shield')+'Protection-এ পাঠান</button>');
   $('#res').innerHTML=h;
@@ -583,7 +631,7 @@ function calcCable(){
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র ও ধাপ',
     '<span class="mono">I = '+(phase===3?'P / (√3 × 400 × PF)':'P / (230 × PF)')+' = '+f(ib)+' A</span>'+
     '<span class="mono">VD = '+(phase===3?'√3':'2')+' × I × L × ρ / A'+(vd?' = '+f(vd.v)+' V':'')+'</span>'+
-    'Size বাছাইয়ের নিয়ম: ampacity check → BNBC ন্যূনতম size (10A → 2.5, 15A → 4, 20A → 6 mm²) → 2.5% drop check; তিনটার মধ্যে বড়টাই final। Ampacity IEC 60364-5-52 ভিত্তিক; derating বসালে Iz কমে ধরা হয়।')+noticeBox();
+    'Size বাছাই শুধু ampere/table দিয়ে নয়: load current + তারের ধরন ও company standard ('+esc(cf.type.std)+') + installation/ambient/grouping derating + resistance ও I²R loss + voltage drop 2.5% + voltage grade/peak voltage — সব একসঙ্গে বিবেচনা করে। BNBC ন্যূনতম size-ও ধরা হয়। Catalogue ampacity শর্তসাপেক্ষ, manufacturer table যাচাই করে নিবেন।')+noticeBox();
 }
 
 /* ================= Protection ================= */
@@ -649,50 +697,116 @@ function calcProtection(){
 }
 
 /* ================= Earthing ================= */
+var EARTH_METHODS={rod:'Rod earthing',pipe:'Pipe earthing',plate:'Plate earthing',chemical:'Chemical earthing'};
+var EARTH_UNIT={rod:'rod',pipe:'pipe',plate:'plate',chemical:'pit'};
+function earthExtraFields(st){
+  if(st.method==='pipe')return '<div class="frow">'+
+    field('Pipe-এর ধরন','',sel('pipetype',st.pipetype,[['gi','GI pipe (সাধারণ)'],['ci','Cast iron pipe'],['cu','Copper pipe']]))+
+    field('Pipe-এর ব্যাস','cm',num('pipedia',st.pipedia,'5','0.1'))+'</div>'+
+    '<div class="frow3">'+field('Pipe-এর দৈর্ঘ্য','মিটার',num('length',st.length,'3','0.5'))+
+    field('Pipe wall পুরুত্ব','mm',num('pipewall',st.pipewall,'3.2','0.1'))+
+    field('গায়ে ছিদ্র (perforated)','',sel('perforated',st.perforated,[['yes','হ্যাঁ — ছিদ্র করা'],['no','না — ছিদ্র ছাড়া']]))+'</div>'+
+    field('Pipe-এর চারপাশে backfill','',sel('backfill',st.backfill,[['charcoal','কাঠকয়লা + লবণ (প্রচলিত)'],['bentonite','Bentonite'],['soil','শুধু মাটি']]));
+  if(st.method==='plate')return '<div class="frow">'+
+    field('Plate-এর ধরন','',sel('platetype',st.platetype,[['cu','Copper plate'],['gi','GI plate']]))+
+    field('Plate পুরুত্ব','mm',num('platethick',st.platethick,'3','0.5'))+'</div>'+
+    '<div class="frow3">'+field('Plate প্রস্থ','মিটার',num('platew',st.platew,'0.6','0.1'))+
+    field('Plate উচ্চতা','মিটার',num('plateh',st.plateh,'0.6','0.1'))+
+    field('পোঁতার গভীরতা','মিটার',num('platedepth',st.platedepth,'3','0.5'))+'</div>'+
+    field('Plate-এর চারপাশে backfill','',sel('backfill',st.backfill,[['charcoal','কাঠকয়লা + লবণ (প্রচলিত)'],['bentonite','Bentonite'],['soil','শুধু মাটি']]));
+  if(st.method==='chemical')return '<div class="frow">'+
+    field('Chemical / compound-এর ধরন','',sel('chemtype',st.chemtype,[['compound','Earthing compound (বস্তা)'],['bentonite','Bentonite'],['charcoal','কাঠকয়লা + লবণ (প্রচলিত)']]))+
+    field('ভিতরের rod-এর ধরন','',sel('rodtype',st.rodtype,[['cubond','Copper-bonded rod'],['gi','GI rod'],['cu','Copper rod']]))+'</div>'+
+    '<div class="frow3">'+field('Rod-এর দৈর্ঘ্য','মিটার',num('length',st.length,'3','0.5'))+
+    field('Rod কত মোটা','cm',num('dia',st.dia,'1.6','0.1'))+
+    field('Bore / গর্তের ব্যাস','cm',num('bore',st.bore,'20','1'))+'</div>'+
+    '<div class="frow">'+field('Compound পরিমাণ (প্রতি pit)','kg',num('compoundkg',st.compoundkg,'25','1'))+
+    field('পানি / রক্ষণাবেক্ষণ','',sel('watering',st.watering,[['6m','প্রতি ৬ মাসে মাপ + পানি'],['12m','বছরে একবার মাপ'],['none','নিয়মিত নয়']]))+'</div>';
+  return '<div class="frow3">'+field('Rod-এর দৈর্ঘ্য','মিটার',num('length',st.length,'3','0.5'))+
+    field('Rod কত মোটা','cm',num('dia',st.dia,'1.6','0.1'))+
+    field('Rod-এর ধরন','',sel('rodtype',st.rodtype,[['gi','GI rod'],['cubond','Copper-bonded rod'],['cu','Copper rod']]))+'</div>';
+}
 function pgEarthing(){
   var st=S.earthing;
   var opts=[['','— মাটির ধরন select করুন —']].concat(SOILS.map(function(s,i){return [String(i),s[0]];}));
-  return head('Earthing','মাটি select করলেই resistivity-র গড় মান আসবে — মাপা মান থাকলে বদলে নিন।','earthing',{back:1})+
-  legend()+'<div class="workspace"><div class="card"><h2>মাটি ও rod</h2><p class="hint">Rod-এর দৈর্ঘ্য মিটারে, মোটা cm-এ।</p>'+
+  var unit=EARTH_UNIT[st.method]||'rod';
+  return head('Earthing','মাটি select করলেই resistivity-র গড় মান আসবে — মাপা মান থাকলে বদলে নিন। ধরন বদলালে সেই ধরনের তথ্যই চাইবে।','earthing',{back:1})+
+  legend()+'<div class="workspace"><div class="card"><h2>মাটি ও '+EARTH_METHODS[st.method]+'</h2><p class="hint">দৈর্ঘ্য মিটারে, মোটা/ব্যাস cm-এ।</p>'+
+  field('Earthing-এর ধরন','',sel('method',st.method,[['rod','Rod earthing'],['pipe','Pipe earthing'],['plate','Plate earthing'],['chemical','Chemical earthing']]))+
   field('মাটির ধরন','',sel('soil',st.soil,opts))+
   '<div class="frow">'+field('Soil resistivity','Ω·m',num('rho',st.rho,'select করলেই আসবে'))+
-  field('Rod সংখ্যা','',num('rods',st.rods,'যেমন 5'))+'</div>'+
-  '<div class="frow3">'+field('Rod-এর দৈর্ঘ্য','মিটার',num('length',st.length,'3','0.5'))+
-  field('Rod কত মোটা','cm',num('dia',st.dia,'1.6','0.1'))+
-  field('লক্ষ্য','Ω',num('target',st.target,'10'))+'</div>'+
-  '<div class="frow">'+field('Earthing-এর ধরন','',sel('method',st.method,[['rod','Rod earthing'],['pipe','Pipe earthing'],['plate','Plate earthing'],['chemical','Chemical earthing']]))+
-  field('Rod-এর ধরন','',sel('rodtype',st.rodtype,[['gi','GI rod'],['cubond','Copper-bonded rod'],['cu','Copper rod']]))+'</div>'+
-  '<p style="font-size:13.5px;color:var(--muted)">Rod-গুলোর মাঝে দূরত্ব অন্তত rod-এর দৈর্ঘ্যের সমান রাখুন। BNBC অনুযায়ী earth rod অন্তত 1.25 cm মোটা। Chemical earthing-এ compound শুকিয়ে গেলে resistance বাড়তে পারে — নিয়মিত মেপে যাচাই করে নিবেন। Plate/pipe-এ একই সূত্র প্রাথমিক ধারণা মাত্র।</p></div>'+
+  field(unit.charAt(0).toUpperCase()+unit.slice(1)+' সংখ্যা','',num('rods',st.rods,'যেমন 5'))+'</div>'+
+  earthExtraFields(st)+
+  field('লক্ষ্য','Ω',num('target',st.target,'10'))+
+  '<p style="font-size:13.5px;color:var(--muted)">Electrode-গুলোর মাঝে দূরত্ব অন্তত দৈর্ঘ্যের সমান রাখুন। BNBC অনুযায়ী earth rod অন্তত 1.25 cm মোটা। কাঠকয়লা+লবণে প্রথমে resistance কমলেও লবণ ধুয়ে যায় ও ধাতুতে মরিচা ধরে — নিয়মিত মেপে যাচাই করে নিবেন।</p></div>'+
   '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
 }
 function rodR(rho,L,dCm){var d=dCm/100;return rho/(2*Math.PI*L)*(Math.log(8*L/d)-1);}
 function calcEarthing(){
   var st=S.earthing;summaries.earthing=null;
-  if(!has(st.rho)||!has(st.rods)||n(st.rods)<1){$('#res').innerHTML=emptyResult('মাটির ধরন select করে rod সংখ্যা লিখুন।');$('#extra').innerHTML=noticeBox();return;}
-  var rho=n(st.rho),L=n(st.length)||3,d=n(st.dia)||1.6,k=Math.round(n(st.rods)),target=n(st.target)||10;
-  var one=rodR(rho,L,d);
+  var unit=EARTH_UNIT[st.method]||'rod';
+  if(!has(st.rho)||!has(st.rods)||n(st.rods)<1){$('#res').innerHTML=emptyResult('মাটির ধরন select করে '+unit+' সংখ্যা লিখুন।');$('#extra').innerHTML=noticeBox();return;}
+  var rho=n(st.rho),k=Math.round(n(st.rods)),target=n(st.target)||10;
+  var one,spacing,detail='',formula='',warns='';
+  var backfillFactor={charcoal:0.85,bentonite:0.9,soil:1}[st.backfill]||1;
+  if(st.method==='pipe'){
+    var L=n(st.length)||3,d=n(st.pipedia)||5;
+    one=rodR(rho,L,d)*(st.perforated==='yes'?1:1.05)*backfillFactor;spacing=L;
+    var pipeName={gi:'GI pipe',ci:'Cast iron pipe',cu:'Copper pipe'}[st.pipetype];
+    detail=pipeName+' '+f(L,1)+' মিটার × ব্যাস '+d+' cm, wall '+(n(st.pipewall)||3.2)+' mm, '+(st.perforated==='yes'?'ছিদ্র করা':'ছিদ্র ছাড়া');
+    formula='Pipe ≈ মোটা rod ধরে: R = ρ/(2πL) × (ln(8L/d) − 1), d = pipe-এর ব্যাস';
+    if(st.backfill==='charcoal')warns+=check('warn','কাঠকয়লা+লবণ backfill — resistance সাময়িক কম ধরা হয়েছে (আনুমানিক)','লবণ ধুয়ে গেলে বাড়বে, pipe-এ মরিচাও ধরবে — নিয়মিত মাপুন');
+    if(st.perforated!=='yes')warns+=check('warn','ছিদ্র ছাড়া pipe-এ পানি/আর্দ্রতা ভিতরে পৌঁছায় না','প্রচলিত pipe earthing-এ গায়ে ছিদ্র করে পানি দেওয়ার ব্যবস্থা থাকে');
+  }else if(st.method==='plate'){
+    var w=n(st.platew)||0.6,hh=n(st.plateh)||0.6,A=w*hh,dep=n(st.platedepth)||3;
+    one=(rho/4)*Math.sqrt(Math.PI/A)*backfillFactor;spacing=Math.max(2,dep);
+    detail=(st.platetype==='cu'?'Copper':'GI')+' plate '+w+'×'+hh+' মিটার ('+f(A)+' m²), পুরুত্ব '+(n(st.platethick)||3)+' mm, গভীরতা '+dep+' মিটার';
+    formula='Plate: R ≈ (ρ/4) × √(π/A), A = plate-এর ক্ষেত্রফল (m²)';
+    if((n(st.platethick)||3)<3)warns+=check('warn','Plate পাতলা ('+(n(st.platethick)||3)+' mm) — মরিচায় তাড়াতাড়ি ক্ষয় হতে পারে','পুরুত্ব ও উপাদান যাচাই করে নিবেন');
+    if(st.backfill==='charcoal')warns+=check('warn','কাঠকয়লা+লবণ backfill — resistance সাময়িক কম ধরা হয়েছে (আনুমানিক)','লবণে plate-এর ক্ষয় বাড়ে — নিয়মিত মাপুন');
+  }else if(st.method==='chemical'){
+    var L2=n(st.length)||3,d2=n(st.dia)||1.6,bore=Math.max(n(st.bore)||20,d2+2);
+    var chemFactor={compound:0.9,bentonite:0.92,charcoal:0.85}[st.chemtype]||0.9;
+    one=rodR(rho,L2,bore)*chemFactor;spacing=L2;
+    var vol=Math.PI/4*(Math.pow(bore/100,2)-Math.pow(d2/100,2))*L2;
+    var needKg=vol*1200,givenKg=n(st.compoundkg)||0;
+    var chemName={compound:'Earthing compound',bentonite:'Bentonite',charcoal:'কাঠকয়লা + লবণ'}[st.chemtype];
+    detail=chemName+', rod '+f(L2,1)+' মিটার × '+d2+' cm, bore ব্যাস '+bore+' cm, compound '+givenKg+' kg/pit';
+    formula='Chemical pit ≈ bore ব্যাসের মোটা electrode ধরে rod সূত্র, compound-এ আনুমানিক কম ধরা';
+    if(givenKg<needKg*0.7)warns+=check('warn','Compound কম হতে পারে — bore ভরতে আনুমানিক '+fi(needKg)+' kg লাগতে পারে','বস্তার গায়ের নির্দেশনা যাচাই করে নিবেন');
+    if(st.chemtype==='charcoal')warns+=check('warn','কাঠকয়লা+লবণ প্রচলিত পদ্ধতি — লবণ ধুয়ে যায়, rod-এ মরিচা ধরে','compound/bentonite-এ আর্দ্রতা বেশি দিন থাকে');
+    if(st.watering==='none')warns+=check('warn','রক্ষণাবেক্ষণ না করলে compound শুকিয়ে resistance বাড়তে পারে','অন্তত বছরে একবার মেপে যাচাই করে নিবেন');
+    if(d2<1.25)warns+=check('bad','Rod '+d2+' cm — BNBC-র ন্যূনতম 1.25 cm-এর কম');
+  }else{
+    var L3=n(st.length)||3,d3=n(st.dia)||1.6;
+    one=rodR(rho,L3,d3);spacing=L3;
+    var rodName={gi:'GI rod',cubond:'Copper-bonded rod',cu:'Copper rod'}[st.rodtype];
+    detail=rodName+' '+f(L3,1)+' মিটার × '+d3+' cm';
+    formula='একটা rod: R = ρ/(2πL) × (ln(8L/d) − 1)';
+    if(d3<1.25)warns+=check('bad','Rod '+d3+' cm — BNBC-র ন্যূনতম 1.25 cm-এর কম');
+    warns+=check('ok','Rod-এর উপাদানে resistance প্রায় বদলায় না — মাটিই মূল','উপাদান বাছাই মরিচা/আয়ুর জন্য: copper-bonded সাধারণত বেশি দিন টেকে');
+  }
   function total(m){var eff=m===1?1:Math.max(.55,1-0.07*(m-1));return one/(m*eff);}
   var r=total(k),need=k;while(total(need)>target&&need<60)need++;
   var ok=r<=target;
-  var h='<div class="rlabel">'+k+'টি rod-এ earth resistance</div><div class="big"><span class="amber">'+f(r)+' Ω</span></div>'+
-    '<div class="bigsmall">লক্ষ্য '+target+' Ω — '+(ok?'Pass':'আরও rod লাগবে')+'</div>';
-  h+='<div class="statgrid">'+stat('একটা rod',f(one)+' <small>Ω</small>')+
-    stat(k+'টি rod একসঙ্গে',f(r)+' <small>Ω</small>',1)+
-    stat('লক্ষ্যে পৌঁছাতে',need+' <small>টি rod</small>')+
-    stat('Rod-এর মাঝে দূরত্ব',f(L,1)+' <small>মিটার অন্তত</small>')+'</div>';
-  h+='<div class="secttl">Rod বাড়ালে resistance</div>'+[1,2,3,5,8,12].map(function(m){
-    return '<div class="bar-row"><span class="nm">'+m+'টি rod'+(m===k?' — আপনারটা':'')+'</span><b>'+f(total(m))+' Ω</b>'+
+  var h='<div class="rlabel">'+k+'টি '+unit+'-এ earth resistance ('+EARTH_METHODS[st.method]+')</div><div class="big"><span class="amber">'+f(r)+' Ω</span></div>'+
+    '<div class="bigsmall">লক্ষ্য '+target+' Ω — '+(ok?'Pass':'আরও '+unit+' লাগবে')+'</div>';
+  h+='<div class="statgrid">'+stat('একটা '+unit,f(one)+' <small>Ω</small>')+
+    stat(k+'টি '+unit+' একসঙ্গে',f(r)+' <small>Ω</small>',1)+
+    stat('লক্ষ্যে পৌঁছাতে',need+' <small>টি '+unit+'</small>')+
+    stat('মাঝে দূরত্ব',f(spacing,1)+' <small>মিটার অন্তত</small>')+'</div>';
+  h+='<div class="secttl">'+unit+' বাড়ালে resistance</div>'+[1,2,3,5,8,12].map(function(m){
+    return '<div class="bar-row"><span class="nm">'+m+'টি '+unit+(m===k?' — আপনারটা':'')+'</span><b>'+f(total(m))+' Ω</b>'+
     '<span class="tr"><span class="fl" style="width:'+Math.min(100,total(m)/one*100)+'%"></span></span></div>';}).join('');
   h+='<div class="checks">'+check(ok?'ok':'bad',f(r)+' Ω '+(ok?'≤':'>')+' লক্ষ্য '+target+' Ω',
-      ok?'মেপে নিশ্চিত হয়ে নিন — হিসাব গড় resistivity-র ওপর':'অন্তত '+need+'টি rod, অথবা লম্বা rod / treatment লাগবে')+
-    (d<1.25?check('bad','Rod '+d+' cm — BNBC-র ন্যূনতম 1.25 cm-এর কম'):'')+'</div>';
+      ok?'মেপে নিশ্চিত হয়ে নিন — হিসাব গড় resistivity-র ওপর':'অন্তত '+need+'টি '+unit+', অথবা বড় electrode / treatment লাগবে')+warns+'</div>';
   h+=racts('earthing');
   $('#res').innerHTML=h;
-  summaries.earthing={t:'Earthing',lines:['Resistivity '+rho+' Ω·m, rod '+f(L,1)+' মিটার × '+d+' cm, '+k+'টি',
-    'Earth resistance প্রায় '+f(r)+' Ω (লক্ষ্য '+target+' Ω)']};
+  summaries.earthing={t:'Earthing',lines:[EARTH_METHODS[st.method]+': '+detail+', '+k+'টি',
+    'Resistivity '+rho+' Ω·m, earth resistance প্রায় '+f(r)+' Ω (লক্ষ্য '+target+' Ω)']};
   $('#extra').innerHTML=stepsBox('কেন এই ফল — সূত্র ও ধাপ',
-    '<span class="mono">একটা rod: R = ρ/(2πL) × (ln(8L/d) − 1) = '+f(one)+' Ω</span>'+
-    'একসঙ্গে অনেক rod-এ পারস্পরিক প্রভাবের জন্য কার্যকারিতা কম ধরা হয়েছে। মাটির resistivity গড় মান — জায়গায় মেপে যাচাই করে নিবেন। সাধারণ earthing লক্ষ্য প্রায় 1 Ω (বিদ্যুৎ বিধিমালা 2020), LPS earth BNBC অনুযায়ী ≤10/≤2 Ω।')+noticeBox();
+    '<span class="mono">'+formula+' = '+f(one)+' Ω (একটা)</span>'+
+    'Backfill/compound-এর কম ধরা আনুমানিক — আইন নয়, জায়গায় মেপে যাচাই করে নিবেন। একসঙ্গে অনেক electrode-এ পারস্পরিক প্রভাবের জন্য কার্যকারিতা কম ধরা হয়েছে। সাধারণ earthing লক্ষ্য প্রায় 1 Ω (বিদ্যুৎ বিধিমালা 2020), LPS earth BNBC অনুযায়ী ≤10/≤2 Ω।')+noticeBox();
 }
 
 /* ================= Bill ================= */
@@ -1058,7 +1172,7 @@ function pgReference(){
     '<div class="card"><h2>তারের ক্ষমতা (ampacity)</h2><p class="hint">তামা, conduit-এ PVC — <b>table যাচাই করে নিবেন</b>।</p>'+
     '<table class="tbl"><tr><th>Size</th><th class="num">তামা</th><th class="num">অ্যালুমিনিয়াম</th></tr>'+
     CABLES.map(function(c){return '<tr><td>'+c[0]+' mm²</td><td class="num">'+c[1]+' A</td><td class="num">'+ampOf(c[0],'al')+' A</td></tr>';}).join('')+'</table></div>'+
-    '<div class="card"><h2>Note-এর cable table (17 Dec 2026)</h2><p class="hint">Zisan-এর হাতে লেখা note থেকে হুবহু তোলা। <b>Installation condition লেখা নেই</b> বলে এই মান হিসাবের table-এ বসানো হয়নি — হিসাব উপরের IEC-ভিত্তিক মানেই হয়, যেটা রক্ষণশীল। 25 mm²-এর breaker 86 A standard rating নয় (লেখা যেমন আছে তেমনই রাখা), 128/156 mm²-ও note-এর লেখা অনুযায়ী।</p>'+
+    '<div class="card"><h2>Standard cable table (17 Dec 2026)</h2><p class="hint">এটি standard table, কারো ব্যক্তিগত note নয়। <b>Installation condition লেখা নেই</b> বলে এই মান হিসাবের table-এ বসানো হয়নি — হিসাব উপরের IEC-ভিত্তিক মানেই হয়, যেটা রক্ষণশীল। 25 mm²-এর breaker 86 A standard rating নয় (লেখা যেমন আছে তেমনই রাখা), 128/156 mm² standard size নয়, যাচাই করে নিবেন।</p>'+
     '<table class="tbl"><tr><th>Cable</th><th class="num">Note: max current</th><th class="num">Note: breaker</th><th class="num">WattWise হিসাব</th></tr>'+
     [[0.5,5,'—'],[0.75,7.5,'—'],[1,10,'—'],[1.5,14,10],[2,20,'—'],[2.5,22,20],[6,33,32],[10,58,50],[16,77,63],[25,102,86],[35,125,100],[50,150,125],[70,192,160],[95,230,200],[128,267,250],[156,290,250]]
     .map(function(r){var w=null;for(var i=0;i<CABLES.length;i++)if(CABLES[i][0]===r[0])w=CABLES[i][1];
@@ -1115,9 +1229,9 @@ function calcExtras(page){
 }
 var MATHS={
  load:['Connected load = Σ(watt × সংখ্যা)','Demand load = connected × demand factor','Diversity factor = 1 ÷ demand factor','I (1-phase) = W ÷ (230 × PF)','I (3-phase) = W ÷ (√3 × 400 × PF)'],
- cable:['VD (1-phase) = 2 × I × L × ρ ÷ A','VD (3-phase) = √3 × I × L × ρ ÷ A','VD% = VD ÷ V × 100 ≤ 2.5% (BNBC)','সর্বোচ্চ দৈর্ঘ্য = সীমার VD × A ÷ (k × I × ρ)','Iz = ampacity × derating factor'],
+ cable:['R (Ω/km) = ρ × 1000 ÷ A; I²R loss = n × I² × R × L','Peak voltage = phase voltage × √2; U0 ≥ phase V ও U ≥ system V হতে হবে','Iz = ampacity × type × installation × ambient × grouping factor','VD (1-phase) = 2 × I × L × ρ ÷ A','VD (3-phase) = √3 × I × L × ρ ÷ A','VD% = VD ÷ V × 100 ≤ 2.5% (BNBC)','সর্বোচ্চ দৈর্ঘ্য = সীমার VD × A ÷ (k × I × ρ)','Iz = ampacity × derating factor'],
  protection:['Ib ≤ In ≤ Iz','MCB curve: B 3–5×, C 5–10×, D 10–20× In','Breaking capacity ≥ fault level (kA)','RCD 30 mA = মানুষের সুরক্ষা (IEC)','Overload relay setting = motor FLC'],
- earthing:['R (এক rod) ≈ ρ/(2πL) × ln(4L/d)','n rod সমান্তরে: R ≈ R₁ ÷ (n × ব্যবহার factor)','সাধারণ earthing লক্ষ্য প্রায় 1 Ω; LPS ≤10/≤2 Ω (BNBC)'],
+ earthing:['Rod/Pipe: R ≈ ρ/(2πL) × (ln(8L/d) − 1), pipe-এ d = pipe-এর ব্যাস','Plate: R ≈ (ρ/4) × √(π/A), A = ক্ষেত্রফল','Chemical: bore ব্যাসের electrode ধরে rod সূত্র, compound-এ আনুমানিক কম','n electrode সমান্তরে: R ≈ R₁ ÷ (n × ব্যবহার factor)','সাধারণ earthing লক্ষ্য প্রায় 1 Ω; LPS ≤10/≤2 Ω (BNBC)'],
  bill:['Slab ভাগ করে প্রতি unit-এর দাম','Demand charge = sanctioned kW × হার','VAT 5%','Prepaid: meter-এ = (recharge ÷ 1.05 − demand − rent) × 1.005','Late fee এককালীন 5%'],
  pf:['Qc = P × (tanθ₁ − tanθ₂)','θ = cos⁻¹(PF)','kVA = kW ÷ PF','Capacitor current = kVAr × 1000 ÷ (√3 × 400)','কখনোই fixed 60% kVAr নয়'],
  xfmr:['kVA = kW ÷ PF, পরের standard size','LT current = kVA × 1000 ÷ (√3 × 400)','HT current = kVA × 1000 ÷ (√3 × HT voltage)','Fault kA ≈ LT current ÷ (%Z ÷ 100) ÷ 1000'],
@@ -1151,7 +1265,7 @@ function pgPolicy(kind){
   var h=head(priv?'Privacy Policy':'Use Policy',priv?'আপনার তথ্য কীভাবে থাকে':'WattWise ব্যবহারের শর্ত',priv?'privacy-policy':'use-policy');
   h+='<div class="card policy">'+(priv?
    '<h2>Privacy Policy</h2><p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p>':
-   '<h2>Use Policy</h2><p>WattWise beta v0.27 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p>')+
+   '<h2>Use Policy</h2><p>WattWise beta v0.30 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p>')+
    '<p><a href="/privacy-policy" data-go="privacy-policy">Privacy Policy</a> · <a href="/use-policy" data-go="use-policy">Use Policy</a></p></div>';
   return h;
 }
@@ -1164,10 +1278,120 @@ function pgAbout(){
   return h;
 }
 
+
+/* ================= Interactive Components (v0.30) ================= */
+var COMP={mode:'explore',part:'core',wire:'',connected:{},msg:'তার select করে সঠিক terminal-এ tap/drag করুন।',dol:'off',quiz:0,score:0,answered:{}};
+var XFMR_PARTS={
+ core:['Core (কোর)','Silicon steel lamination — magnetic flux-এর পথ, eddy loss কমাতে পাতলা sheet।','Transformer calculator','xfmr'],
+ hv:['HV winding','বেশি turn, পাতলা তার — 11 kV side। Insulation বেশি লাগে।','Transformer calculator','xfmr'],
+ lv:['LV winding','কম turn, মোটা তার — 400/230 V side, current বেশি।','Cable calculator','cable'],
+ oil:['Oil (তেল)','Cooling + insulation। Level কমলে temperature বাড়ে, moisture ঢুকলে BDV কমে।','Maintenance Checklist','maintenance'],
+ conservator:['Conservator','তেলের প্রসারণের জায়গা, main tank সবসময় তেলে ভরা রাখে।','Maintenance Checklist','maintenance'],
+ breather:['Breather (silica gel)','ভিতরে ঢোকা বাতাসের moisture শোষণ করে; রং বদলালে বদলাতে হয়।','Maintenance Checklist','maintenance'],
+ bushing:['Bushing','Tank থেকে terminal বাইরে আনে, insulationসহ। Crack/dirt-এ flashover হতে পারে।','Protection Device','protection'],
+ radiator:['Radiator','তেল ঠান্ডা করে — ONAN cooling-এর অংশ।','Transformer calculator','xfmr'],
+ tap:['Tap changer','Turn ratio বদলে voltage ঠিক রাখে (±5% প্রচলিত)।','Transformer calculator','xfmr'],
+ buchholz:['Buchholz relay','ভিতরের fault-এ gas/oil surge ধরে alarm/trip দেয়।','Protection Coordination','relay']
+};
+var COMP_CATALOG=[
+ ['Protection','MCB','B/C/D curve, 6–63 A BD size','protection'],['Protection','MCCB','Thermal-magnetic/electronic, বড় current','protection'],
+ ['Protection','RCCB / RCBO','Earth leakage 30 mA মানুষের সুরক্ষা','protection'],['Protection','Contactor','Motor switching, coil + main/aux contact','motor'],
+ ['Protection','Overload relay','Setting = motor FLC','motor'],['Protection','SPD','Surge থেকে রক্ষা, Type 2 প্রচলিত','lps'],
+ ['Substation','Transformer','Core, winding, oil, conservator, bushing','xfmr'],['Substation','CT / PT','Metering/protection-এর জন্য current/voltage কমায়','protection'],
+ ['Substation','Busbar','Panel-এর মূল conductor','busbar'],['Substation','Insulator','Pin/disc/shackle — creepage গুরুত্বপূর্ণ','lps'],
+ ['Metering/PFI','Energy meter','kWh মাপে, CT meter বড় load-এ','bill'],['Metering/PFI','PF controller + capacitor','kVAr step চালু/বন্ধ করে PF ঠিক রাখে','pf'],
+ ['Metering/PFI','ATS / changeover','Mains-generator বদল, interlock জরুরি','generator'],
+ ['Motor/control','DOL starter','Contactor + overload + push button','motor'],['Motor/control','Star-Delta starter','Starting current প্রায় ⅓','motor'],
+ ['Motor/control','VFD','Speed control, affinity law-এ saving','motor'],['Motor/control','PLC','Input পড়ে logic অনুযায়ী output চালায়','motor'],
+ ['Motor/control','Timer / floatless relay','সময়/পানির level অনুযায়ী control','maintenance'],
+ ['House wiring','Switch / socket','BNBC height: switch 1220 mm, socket 250 mm','wiringref'],['House wiring','DB board','MCB/RCBO সাজানো distribution board','protection'],
+ ['House wiring','Cable BYA/FRLS/XLPE','Type অনুযায়ী standard ও voltage grade','cable'],
+ ['Tools','Megger','Insulation resistance MΩ মাপে','irtest'],['Tools','Clamp meter','তার না খুলে current মাপে','basic'],
+ ['Tools','Multimeter','Voltage, resistance, continuity','basic']
+];
+var PLC_WIRES=[
+ ['sensor','Sensor (24V)','input','PLC input terminal I0.0'],
+ ['push','Push button','input2','PLC input terminal I0.1'],
+ ['lamp','Indicator lamp','output','PLC output terminal Q0.0'],
+ ['motorwire','Motor contactor coil','output2','PLC output terminal Q0.1']
+];
+var QUIZ=[
+ ['কোনটা earth leakage-এ trip করে?',['MCB','RCCB','Contactor','Timer'],1],
+ ['Transformer-এর breather-এ কী থাকে?',['বালি','Silica gel','লবণ','কয়লা'],1],
+ ['Star-Delta-তে starting current DOL-এর প্রায় কত?',['সমান','দ্বিগুণ','এক-তৃতীয়াংশ','দশ গুণ'],2],
+ ['Overload relay setting কার সমান?',['MCB rating','Motor FLC','Cable ampacity','Supply voltage'],1],
+ ['BYA তারের voltage grade কত?',['300/500 V','450/750 V','600/1000 V','6/10 kV'],1]
+];
+function compTabs(){
+ return '<div class="chips" role="group" aria-label="Components mode">'+
+ [['explore','🔍 Transformer খুলে দেখুন'],['wiring','🔌 PLC wiring practice'],['simulate','▶️ DOL simulate'],['quiz','❓ ABC viva quiz'],['catalog','🧩 সব component']]
+ .map(function(m){return '<button class="chip'+(COMP.mode===m[0]?' on':'')+'" data-act="compmode" data-mode="'+m[0]+'">'+m[1]+'</button>';}).join('')+'</div>';
+}
+function pgComponents(){
+ var h=head('Interactive Components ও Tools','ছবিতে tap/drag করে শিখুন — transformer খুলে part দেখুন, PLC-তে তার লাগান, DOL চালান, viva quiz দিন। নিজের আঁকা SVG, offline-এও চলে।','components',{back:1});
+ h+=compTabs();
+ if(COMP.mode==='explore'){
+  var p=XFMR_PARTS[COMP.part]||XFMR_PARTS.core;
+  var exploded=COMP.part!=='core';
+  h+='<div class="card compcard"><h2>Transformer — part-এ tap করুন</h2>'+
+  '<svg class="compsvg" viewBox="0 0 640 360" role="img" aria-label="Transformer exploded diagram">'+
+  '<rect x="190" y="120" width="260" height="190" rx="14" class="comp-tank"/><text x="320" y="335" text-anchor="middle">Tank + Oil</text>'+
+  Object.keys(XFMR_PARTS).map(function(k,i){
+    var x=70+(i%5)*125,y=i<5?45:255;
+    return '<g class="comppart'+(COMP.part===k?' on':'')+'" data-act="comppart" data-part="'+k+'" tabindex="0" role="button" aria-label="'+esc(XFMR_PARTS[k][0])+'">'+
+    '<rect x="'+x+'" y="'+y+'" width="105" height="52" rx="10"/><text x="'+(x+52)+'" y="'+(y+31)+'" text-anchor="middle">'+esc(XFMR_PARTS[k][0].split(' ')[0])+'</text></g>';
+  }).join('')+
+  '<circle cx="320" cy="215" r="58" class="comp-core"/><text x="320" y="220" text-anchor="middle">Core + Winding</text></svg>'+
+  '<div class="compinfo"><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+
+  '<a class="btn primary" href="'+pathFor(p[3])+'" data-go="'+p[3]+'">'+esc(p[2])+' →</a></div></div>';
+ }else if(COMP.mode==='wiring'){
+  var done=Object.keys(COMP.connected).length;
+  h+='<div class="card compcard"><h2>PLC wiring — তার drag/tap করে terminal-এ লাগান</h2>'+
+  '<p class="hint">আগে তার select করুন, তারপর সঠিক terminal-এ tap করুন। Drag করেও ছাড়তে পারবেন। ঠিক হলে সবুজ, ভুল হলে hint আসবে।</p>'+
+  '<div class="wirebank">'+PLC_WIRES.map(function(w){
+    var ok=COMP.connected[w[0]];
+    return '<button class="wirechip'+(COMP.wire===w[0]?' on':'')+(ok?' done':'')+'" draggable="true" data-act="compwire" data-wire="'+w[0]+'" data-dragwire="'+w[0]+'">'+(ok?'✓ ':'🔌 ')+esc(w[1])+'</button>';
+  }).join('')+'</div>'+
+  '<div class="plcbox"><b>PLC</b><div class="terminals">'+
+  [['input','I0.0 Input'],['input2','I0.1 Input'],['output','Q0.0 Output'],['output2','Q0.1 Output'],['power','L+ 24V'],['common','M Common']]
+  .map(function(t){return '<button class="terminal" data-act="compterm" data-term="'+t[0]+'" data-dropterm="'+t[0]+'">'+t[1]+'</button>';}).join('')+
+  '</div></div><p class="compmsg" role="status">'+esc(COMP.msg)+' ('+done+'/4 লেগেছে)</p>'+
+  (done===4?'<div class="checks">'+check('ok','সব wiring ঠিক লেগেছে!','Input sensor/push button, output lamp/contactor — এবার DOL simulate-এ চালিয়ে দেখুন')+'</div>':'')+
+  '<button class="btn clear" data-act="compreset">আবার শুরু করুন</button></div>';
+ }else if(COMP.mode==='simulate'){
+  var st=COMP.dol;
+  h+='<div class="card compcard"><h2>DOL starter simulate</h2>'+
+  '<svg class="compsvg" viewBox="0 0 640 220" role="img" aria-label="DOL starter simulation">'+
+  '<rect x="60" y="70" width="130" height="80" rx="12" class="comp-box"/><text x="125" y="115" text-anchor="middle">MCB</text>'+
+  '<rect x="255" y="70" width="130" height="80" rx="12" class="comp-box '+(st==='run'?'live':'')+'"/><text x="320" y="115" text-anchor="middle">Contactor</text>'+
+  '<circle cx="520" cy="110" r="58" class="comp-motor '+(st==='run'?'spin':'')+'"/><text x="520" y="115" text-anchor="middle">Motor</text>'+
+  '<path d="M190 110h65M385 110h77" class="comp-wire '+(st==='run'?'live':'')+'"/></svg>'+
+  '<p class="compmsg" role="status">'+({off:'Motor বন্ধ। Start চাপুন।',run:'Motor চলছে — contactor ধরে আছে, current যাচ্ছে।',overload:'Overload relay trip করেছে — motor গরম/বেশি load, ঠান্ডা হলে reset করুন।',short:'MCB trip করেছে — short circuit! Fault সারিয়ে তবেই চালু করুন।',leakage:'RCBO trip করেছে — earth leakage! Insulation যাচাই করুন।'}[st])+'</p>'+
+  '<div class="compbtns"><button class="btn primary" data-act="compdol" data-state="run">▶ Start</button>'+
+  '<button class="btn" data-act="compdol" data-state="off">■ Stop</button>'+
+  '<button class="btn" data-act="compdol" data-state="overload">Overload fault</button>'+
+  '<button class="btn" data-act="compdol" data-state="short">Short circuit</button>'+
+  '<button class="btn" data-act="compdol" data-state="leakage">Earth leakage</button></div>'+
+  '<p class="hint">Star-Delta হলে প্রথমে star-এ current প্রায় ⅓, timer শেষে delta-তে পুরো torque।</p></div>';
+ }else if(COMP.mode==='quiz'){
+  var q=QUIZ[COMP.quiz%QUIZ.length], ans=COMP.answered[COMP.quiz];
+  h+='<div class="card compcard"><h2>ABC viva quiz</h2><p class="hint">Score: '+COMP.score+' · প্রশ্ন '+(COMP.quiz+1)+'</p>'+
+  '<h3>'+esc(q[0])+'</h3><div class="quizopts">'+q[1].map(function(o,i){
+    var cls=ans==null?'':(i===q[2]?' correct':(i===ans?' wrong':''));
+    return '<button class="btn quizopt'+cls+'" data-act="compquiz" data-i="'+i+'">'+esc(o)+'</button>';}).join('')+'</div>'+
+  (ans!=null?'<p class="compmsg">'+(ans===q[2]?'✓ ঠিক!':'✗ ভুল — ঠিক উত্তর: '+esc(q[1][q[2]]))+'</p><button class="btn primary" data-act="compnext">পরের প্রশ্ন →</button>':'')+'</div>';
+ }else{
+  h+='<div class="card"><h2>সব component — tap করলে সম্পর্কিত calculator</h2><div class="toolgrid">'+
+  COMP_CATALOG.map(function(c){return '<a class="tool" href="'+pathFor(c[3])+'" data-go="'+c[3]+'"><span class="src">'+esc(c[0])+'</span><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></a>';}).join('')+
+  '</div></div>';
+ }
+ return h+noticeBox();
+}
+
 /* ================= render & events ================= */
 var PAGES={home:pgHome,library:pgLibrary,load:pgLoad,cable:pgCable,protection:pgProtection,earthing:pgEarthing,
   bill:pgBill,pf:pgPf,xfmr:pgXfmr,basic:pgBasic,report:pgReport,
-  reference:pgReference,settings:pgSettings};
+  reference:pgReference,settings:pgSettings,components:pgComponents};
 var CALC={load:calcLoad,cable:calcCable,protection:calcProtection,earthing:calcEarthing,bill:calcBill,
   pf:calcPf,xfmr:calcXfmr,basic:calcBasic};
 function applyTheme(){
@@ -1197,7 +1421,8 @@ var PAGE_META={
  report:{t:'Report — WattWise',d:'আপনার করা electrical হিসাবগুলো এক জায়গায় — JSON, CSV, TXT export ও print।'},
  reference:{t:'Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান',
        d:'BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।'},
- settings:{t:'Settings — WattWise',d:'WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।'}
+ settings:{t:'Settings — WattWise',d:'WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।'},
+ components:{t:'Interactive Components — Transformer, PLC Wiring, DOL | WattWise',d:'Transformer exploded view, PLC wiring practice, DOL starter simulate ও ABC viva quiz — tap/drag করে electrical component শিখুন।'}
 };
 var FAQ_HOME=[
  ['বিদ্যুৎ বিল হিসাব কোন রেটে হয়?','BERC-এর জুন ২০২৬ আদেশের জাতীয় রেটে — DESCO, DPDC, NESCO, BPDB, পল্লী বিদ্যুৎ ও WZPDCL সব সংস্থায় unit-এর রেট একই। Slab, demand charge, মিটার ভাড়া ও VATসহ পুরো বিল আসে।'],
@@ -1308,6 +1533,7 @@ function bind(){
         S.earthing.rho=SOILS[+el.value][1];
         var r=$('[data-k="rho"]');if(r)r.value=S.earthing.rho;
       }
+      if(page==='earthing'&&k==='method'){render();return;}
       if(page==='basic'&&k==='type'){S.basic.a='';S.basic.b=BASIC_B[el.value];render();return;}
       if(page==='layout'&&k==='room'){render();return;}
       if(page==='settings'){applyTheme();toast('বদলে দেওয়া হয়েছে');return;}
@@ -1315,6 +1541,16 @@ function bind(){
     });
   });
   if(page==='load')bindRows();
+  $$('[data-dragwire]').forEach(function(el){
+    el.addEventListener('dragstart',function(e){COMP.wire=el.dataset.dragwire;
+      if(e.dataTransfer)e.dataTransfer.setData('text/plain',COMP.wire);});
+  });
+  $$('[data-dropterm]').forEach(function(el){
+    el.addEventListener('dragover',function(e){e.preventDefault();});
+    el.addEventListener('drop',function(e){e.preventDefault();
+      if(e.dataTransfer)COMP.wire=e.dataTransfer.getData('text/plain')||COMP.wire;
+      el.click();});
+  });
   [['hq','home'],['lq','library'],['rq','reference']].forEach(function(x){
     var el=document.getElementById(x[0]);
     if(el)el.addEventListener('input',function(){S[x[1]].q=el.value;rerenderKeepFocus(x[0]);});
@@ -1362,6 +1598,23 @@ document.addEventListener('click',function(e){
     });
     b.setAttribute('aria-expanded',String(!document.getElementById(targetId).hidden));
     return;}
+
+  if(act==='compmode'){COMP.mode=b.dataset.mode;render();return;}
+  if(act==='comppart'){COMP.part=b.dataset.part;render();return;}
+  if(act==='compwire'){COMP.wire=b.dataset.wire;COMP.msg='এবার সঠিক terminal-এ tap করুন।';render();return;}
+  if(act==='compterm'){
+    var w=PLC_WIRES.filter(function(x){return x[0]===COMP.wire;})[0];
+    if(!w){COMP.msg='আগে একটা তার select করুন।';}
+    else if(w[2]===b.dataset.term){COMP.connected[w[0]]=1;COMP.msg='✓ ঠিক লেগেছে: '+w[1]+' → '+w[3];COMP.wire='';}
+    else{COMP.msg='✗ এটা ঠিক terminal নয়। Hint: '+w[1]+' যাবে '+w[3]+'-এ।';}
+    render();return;}
+  if(act==='compreset'){COMP.connected={};COMP.wire='';COMP.msg='তার select করে সঠিক terminal-এ tap/drag করুন।';render();return;}
+  if(act==='compdol'){COMP.dol=b.dataset.state;render();return;}
+  if(act==='compquiz'){
+    if(COMP.answered[COMP.quiz]==null){var qi=+b.dataset.i;COMP.answered[COMP.quiz]=qi;
+      if(qi===QUIZ[COMP.quiz%QUIZ.length][2])COMP.score++;}
+    render();return;}
+  if(act==='compnext'){COMP.quiz++;render();return;}
   if(act==='calcnow'){if(CALC[page])CALC[page]();
     var res=document.querySelector('.result');if(res)res.scrollIntoView({behavior:'smooth',block:'center'});return;}
   else if(act==='resetall'){try{Object.keys(localStorage).filter(function(k){return k.indexOf('ww')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){} S=defaults();summaries={};report=[];recent=[];applyTheme();render();toast('সব খসড়া ও পছন্দ মুছে ফেলা হয়েছে');}

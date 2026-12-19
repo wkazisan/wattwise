@@ -32,9 +32,9 @@ function mockRes() {
   };
 }
 
-test("PAGES: 31টা page (home + 22 calculator + library/reference/report/settings/maths/policy/about)", () => {
-  assert.equal(PAGES.length, 31);
-  assert.equal(new Set(PAGES).size, 31);
+test("PAGES: 32টা page (home + 22 calculator + library/reference/report/settings/maths/policy/about)", () => {
+  assert.equal(PAGES.length, 32);
+  assert.equal(new Set(PAGES).size, 32);
   for (const p of ["home", "bill", "load", "solarpv", "library", "settings"]) assert.ok(isPage(p), p);
   assert.equal(isPage("../../etc/passwd"), false);
   assert.equal(isPage(""), false);
@@ -112,7 +112,7 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v21/);
+  assert.match(sw, /wattwise-v23/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
 });
 
@@ -172,7 +172,7 @@ test("cron weekly: Upstash থেকে count নিয়ে Sheet webhook-এ 
   assert.equal(sent.total, 18);
   assert.equal(sent.views.home, 10);
   assert.equal(sent.views.bill, 5);
-  assert.equal(Object.keys(sent.views).length, 31);
+  assert.equal(Object.keys(sent.views).length, 32);
 });
 
 test("cron weekly: SHEET_WEBHOOK_URL না থাকলে count ফেরত, ok:false (graceful)", async () => {
@@ -186,7 +186,7 @@ test("cron weekly: SHEET_WEBHOOK_URL না থাকলে count ফেরত, 
   assert.equal(res.statusCode, 200);
   assert.equal(res.json().ok, false);
   assert.equal(res.json().sheetConfigured, false);
-  assert.equal(res.json().total, 31);
+  assert.equal(res.json().total, 32);
 });
 
 test("vercel.json crons: শুক্র 03:00 UTC (09:00 Dhaka) weekly views", () => {
