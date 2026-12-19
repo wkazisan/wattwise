@@ -605,3 +605,26 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .sect{margin:24px 0 12px}
 .toolgrid{gap:14px}
 @media(max-width:900px){.hero{padding:26px 20px;margin-bottom:14px}.bigsearch{margin-bottom:10px}.sect{margin:20px 0 10px}}
+
+/* Load calculator responsive fix (20 Dec 2026): appliance row wraps so
+   select / quantity / watt / total text is never truncated on mobile or
+   in the narrow desktop workspace column. */
+.field,.frow>*,.frow3>*{min-width:0}
+.frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frow3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.approw{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(92px,auto) 38px;
+  grid-template-areas:"sel sel sel del" "qty watt tot tot";align-items:end}
+.approw .c-sel{grid-area:sel;min-width:0}
+.approw .c-qty{grid-area:qty;min-width:0}
+.approw .c-watt{grid-area:watt;min-width:0}
+.approw .c-tot{grid-area:tot;min-width:0}
+.approw .c-del{grid-area:del;justify-self:end}
+.approw .mini{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.approw select,.approw input{width:100%;min-width:0}
+.approw .tot{align-items:center;white-space:nowrap}
+.rowhead{display:none}
+@media(max-width:640px){
+  .frow{grid-template-columns:minmax(0,1fr)}
+  .approw{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;
+    grid-template-areas:"sel sel del" "qty watt watt" "tot tot tot"}
+}

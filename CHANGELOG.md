@@ -7,6 +7,7 @@
 
 ## 20 December 2026
 
+- **ঠিক (mobile view):** Load calculator-এ যন্ত্র select, সংখ্যা, Watt, মোট আর Phase field-এর লেখা কেটে যেত — appliance row এখন wrap হয় (select পুরো প্রস্থে, সংখ্যা/Watt/মোট পরের সারিতে), mobile-এ field এক কলামে full width। Cache v21।
 - **ঠিক (live bug, একই দিন):** Generator ও Solar PV calculator-এ ফল ফাঁকা আসত — stats তালিকায় comma বাদ থাকায় পরের row গুলো index হয়ে হারিয়ে যেত; comma ঠিক, Fuel/Inverterসহ সব row এখন দেখায়। সব 22 calculator-এর maths page-এ আসল formula (আগে generic 7+ page-এ শুধু সাধারণ লেখা ছিল — এখন সব generic module-এর নিজস্ব formula)। `/privacy` → `/privacy-policy` (আর `/use` → `/use-policy`) redirect। Settings-এর লেখা ঠিক + “সব খসড়া ও পছন্দ মুছুন” reset বোতাম সত্যিই যোগ (আগে লেখা ছিল, বোতাম ছিল না)। Home spacing (hero/search/chips/section) সমান করা। Cache v20, tests 86/86, সব 22 calculator উদাহরণে ফল যাচাই।
 
 ### v0.27 (beta) — 39 → 25 calculator, Zisan-এর নির্দেশে
