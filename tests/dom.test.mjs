@@ -207,3 +207,21 @@ test("About Me ও maths route home নয়, নিজের content render �
   assert.match(pageText(), /Privacy Policy/);
   go("home");
 });
+
+test("সব 22 calculator: উদাহরণে ফলাফল আসে, ফাঁকা নয়", () => {
+  const ids = ["load","cable","protection","earthing","bill","pf","xfmr","battery","generator","solarpv","phasebal","motor","irtest","maintenance","relay","safety","busbar","shortcircuit","lps","basic","electronics","wiringref"];
+  for (const id of ids) {
+    go(id);
+    const ex = doc.querySelector('[data-act="example"]');
+    assert.ok(ex, id + " example button");
+    ex.click();
+    const t = pageText();
+    assert.ok(t.length > 200, id + " page text");
+    assert.doesNotMatch(t, /হিসাবে সমস্যা হয়েছে|undefined|NaN/, id);
+    assert.match(t, /ফলাফল|মোট|Calculator|Quick|Checklist|Reference/, id + " result");
+  }
+  go("generator"); doc.querySelector('[data-act="example"]').click();
+  assert.match(pageText(), /60 kVA/); assert.match(pageText(), /Fuel/);
+  go("solarpv"); doc.querySelector('[data-act="example"]').click();
+  assert.match(pageText(), /4\.40 kWp/); assert.match(pageText(), /Inverter/);
+});

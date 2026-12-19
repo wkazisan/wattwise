@@ -113,6 +113,8 @@ function pageFromLocation(){
   if(p.slice(-6)==='/maths'){var base=p.slice(0,-6);var id=SLUG_TO_ID[base]||base;return SLUGS[id]?'maths:'+id:'library';}
   if(SLUG_TO_ID[p])return SLUG_TO_ID[p];
   if(REMOVED_PAGES.indexOf(p)>-1)return 'library';
+  if(p==='privacy')return 'privacy-policy';
+  if(p==='use')return 'use-policy';
   return p;
 }
 var page=pageFromLocation(), report=[], recent=[], summaries={};
@@ -1086,14 +1088,14 @@ function pgReference(){
 function pgSettings(){
   var st=S.settings;
   return head('Settings','চেহারা আর সংখ্যার ধরন — বদলালেই সঙ্গে সঙ্গে সব পেজে কাজ করবে।','settings')+
-  '<div class="card" style="max-width:620px"><h2>পছন্দ</h2><p class="hint">মুছুন চাপলে সব আগের অবস্থায় ফিরবে।</p>'+
+   '<div class="card" style="max-width:620px"><h2>পছন্দ</h2><p class="hint">Theme, দশমিক ঘর আর সতর্কতা নোট এখান থেকে বদলান — বদলালেই সঙ্গে সঙ্গে কাজ করবে। নিচের বোতামে এই device-এ রাখা WattWise-এর খসড়া ও পছন্দ মুছে আগের অবস্থায় ফিরবে।</p>'+
   field('Theme','',sel('theme',st.theme,[['auto','Auto — device অনুযায়ী'],['light','Light — হালকা'],['dark','Dark — গাঢ়']]))+
   field('দশমিকের পর কয় ঘর','',sel('dec',st.dec,[['1','1 ঘর — 15.8 A'],['2','2 ঘর — 15.75 A'],['3','3 ঘর — 15.750 A']]))+
   field('সতর্কতা ও যাচাইয়ের নোট','',sel('notice',st.notice,[['yes','দেখাবেন'],['no','লুকিয়ে রাখুন']]))+
-  '<div class="pts" style="margin-top:6px">'+
+  '<button class="btn clear" data-act="resetall" style="margin:6px 0 14px">'+ic('eraser')+'সব খসড়া ও পছন্দ মুছুন (রিসেট)</button>'+'<div class="pts" style="margin-top:6px">'+
   '<div class="pt">'+ic('layout')+'<div><b>একক</b><small>দৈর্ঘ্য মিটারে, উচ্চতা cm-এ — সব পেজে একই</small></div><span class="h">মিটার · cm</span></div>'+
   '<div class="pt">'+ic('bolt')+'<div><b>Voltage</b><small>বাংলাদেশের সরবরাহ</small></div><span class="h">230 / 400 V</span></div>'+
-  '<div class="pt">'+ic('book')+'<div><b>নিয়ম</b><small>BNBC 2020 Part 8 · DESCO ২০২১ · BERC</small></div></div>'+
+  '<div class="pt">'+ic('book')+'<div><b>নিয়ম</b><small>BNBC 2020 Part 8 · BERC জুন ২০২৬ · বিদ্যুৎ বিধিমালা 2020</small></div></div>'+
   '</div></div>'+
   '<div class="card" style="max-width:620px;margin-top:16px"><h2>Open Source</h2>'+
   '<p class="hint">'+esc((window.WW_CONFIG||{}).credit||'Open Source (MIT) · Built with Muse AI')+
@@ -1119,7 +1121,21 @@ var MATHS={
  bill:['Slab ভাগ করে প্রতি unit-এর দাম','Demand charge = sanctioned kW × হার','VAT 5%','Prepaid: meter-এ = (recharge ÷ 1.05 − demand − rent) × 1.005','Late fee এককালীন 5%'],
  pf:['Qc = P × (tanθ₁ − tanθ₂)','θ = cos⁻¹(PF)','kVA = kW ÷ PF','Capacitor current = kVAr × 1000 ÷ (√3 × 400)','কখনোই fixed 60% kVAr নয়'],
  xfmr:['kVA = kW ÷ PF, পরের standard size','LT current = kVA × 1000 ÷ (√3 × 400)','HT current = kVA × 1000 ÷ (√3 × HT voltage)','Fault kA ≈ LT current ÷ (%Z ÷ 100) ÷ 1000'],
- basic:['V = I × R, P = V × I','Energy (kWh) = W × ঘণ্টা ÷ 1000','RMS = peak ÷ √2','Xc = 1 ÷ (2πfC), XL = 2πfL','RΔ = 3 × RY']
+ basic:['V = I × R, P = V × I','Energy (kWh) = W × ঘণ্টা ÷ 1000','RMS = peak ÷ √2','Xc = 1 ÷ (2πfC), XL = 2πfL','RΔ = 3 × RY'],
+ phasebal:['Imbalance % = (সর্বোচ্চ phase − গড়) ÷ গড় × 100','Neutral current = তিন phase current-এর vector যোগফল','প্রতি phase load কাছাকাছি রাখলে neutral current কমে'],
+ motor:['FLC (3-phase) = kW×1000 ÷ (√3 × V × PF × η)','HP × 0.746 = kW (shaft)','Ns = 120f ÷ P, slip s = (Ns − Nr) ÷ Ns','Torque (Nm) = 9550 × kW ÷ rpm','Star-Delta starting current ≈ DOL-এর ⅓, torque-ও ≈ ⅓','VFD affinity: flow ∝ N, pressure ∝ N², power ∝ N³'],
+ battery:['VA = W ÷ PF, inverter VA = load VA × surge factor','Battery Wh = V × Ah','Runtime (ঘণ্টা) = V × Ah × DoD × η ÷ W','Series-এ voltage যোগ, Ah একই; parallel-এ Ah যোগ, voltage একই','Charging time ≈ Ah ÷ charger A (taper-এর জন্য বেশি লাগতে পারে)'],
+ generator:['Running kVA = kW ÷ PF','Motor starting kVA ≈ running kVA × starter factor (DOL ~6.75, Star-Delta ~2.25, soft ~3, VFD ~1.25 — আনুমানিক)','দরকারি kVA = max(running × (1+margin), অন্য load + starting-এর ধরা অংশ)','Loading % = running kVA ÷ generator kVA × 100','Current (3-phase) = kVA×1000 ÷ (√3 × 400)'],
+ solarpv:['kWp = দৈনিক kWh ÷ (peak sun hour × system efficiency ~0.78)','Panel সংখ্যা = ceil(kWp×1000 ÷ panel W)','দৈনিক উৎপাদন = kWp × PSH × efficiency','Battery Ah = W × backup ঘণ্টা ÷ (V × DoD × η)','Net metering: export credit 90%, inverter AC ≤ sanctioned load-এর 100%'],
+ irtest:['IR লক্ষ্য (আনুমানিক): প্রতি point-এ প্রায় 50 MΩ-এর বেশি ভালো','DAR = 60s reading ÷ 30s reading','Reading কম হলে moisture/dirt/insulation damage সন্দেহ — যাচাই করে নিবেন'],
+ maintenance:['Due = শেষ service-এর পর running hour ≥ interval','Calendar due = শেষ তারিখ + interval দিন','IR/thermography/torque check নির্দিষ্ট ব্যবধানে — record রাখুন'],
+ shortcircuit:['Fault current ≈ full-load current ÷ (%Z ÷ 100)','Isc (kA) = kVA ÷ (√3 × kV × %Z ÷ 100) ÷ 1000','Breaker breaking capacity ≥ fault kA হতে হবে','Cable adiabatic: S ≥ I × √t ÷ k'],
+ relay:['PSM = fault current ÷ pickup current','IDMT time = TMS × 0.14 ÷ (PSM^0.02 − 1) (standard inverse, আনুমানিক)','Coordination: downstream আগে trip, upstream backup — grading margin রাখুন'],
+ safety:['Shock risk voltage, body resistance, path ও সময়ের ওপর নির্ভর করে','Arc flash PPE fault kA ও clearing time অনুযায়ী — study ছাড়া category ধরে নেবেন না','LOTO: isolate → lock → tag → test dead → earth'],
+ electronics:['Diode: V ≈ 0.7V (Si) forward-এ','BJT: Ic = β × Ib, Ie = Ic + Ib','Op-amp inverting gain = −Rf ÷ Rin','Resistor colour code: digit, digit, multiplier, tolerance'],
+ lps:['Down conductor সংখ্যা ≈ perimeter ÷ spacing (class অনুযায়ী)','Protection radius rolling sphere / protection angle দিয়ে — class অনুযায়ী','BNBC earth লক্ষ্য: ≤10 তলা 10 Ω, high-rise 2 Ω','SPD Type 2, Uc ও In/Imax nameplate দেখে বাছুন'],
+ busbar:['দরকারি mm² = current ÷ current density (Cu ~1.5, Al ~1 A/mm² thumb rule, আনুমানিক)','Marginসহ current = load A × (1 + margin%)','Size = width × thickness ≥ দরকারি mm², পরের available size','Temperature/enclosure/short-circuit withstand যাচাই করে নিবেন'],
+ wiringref:['Subcircuit: light/fan ও power circuit আলাদা রাখুন','Service cable load kW অনুযায়ী — Cable calculator-এ VD যাচাই করুন','BNBC height: socket 250 mm, switch board 1220 mm','RCD 30 mA (IEC সুপারিশ), earthing ছাড়া নয়']
 };
 function pgMaths(id){
   var t=TOOLS[id];if(!t)return pgLibrary();
@@ -1348,6 +1364,7 @@ document.addEventListener('click',function(e){
     return;}
   if(act==='calcnow'){if(CALC[page])CALC[page]();
     var res=document.querySelector('.result');if(res)res.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  else if(act==='resetall'){try{Object.keys(localStorage).filter(function(k){return k.indexOf('ww')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){} S=defaults();summaries={};report=[];recent=[];applyTheme();render();toast('সব খসড়া ও পছন্দ মুছে ফেলা হয়েছে');}
   else if(act==='clear'){S[pg]=defaults()[pg];summaries[pg]=null;render();toast('রিসেট হয়েছে');}
   else if(act==='example'){S[pg]=defaults()[pg];EXAMPLES[pg]();render();toast('উদাহরণ বসানো হয়েছে — মান বদলে দেখুন, ফল নিজে বদলাবে');}
   else if(act==='addrow'){

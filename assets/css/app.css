@@ -596,3 +596,12 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .approw{display:grid;grid-template-columns:minmax(0,2fr) minmax(70px,1fr) minmax(60px,.7fr) auto auto;gap:8px;align-items:end}
 .approw select,.approw input{min-width:0;width:100%}
 @media(max-width:640px){.approw{grid-template-columns:1fr 1fr}.approw .apitem{grid-column:1/-1}}
+
+/* home spacing (20 Dec 2026) */
+.hero{margin-bottom:18px}
+.bigsearch{margin:0 0 12px}
+.catchips{margin:0 0 6px}
+.countline{margin:10px 0 2px}
+.sect{margin:24px 0 12px}
+.toolgrid{gap:14px}
+@media(max-width:900px){.hero{padding:26px 20px;margin-bottom:14px}.bigsearch{margin-bottom:10px}.sect{margin:20px 0 10px}}

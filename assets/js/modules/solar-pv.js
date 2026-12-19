@@ -32,7 +32,7 @@ WW.register({
       ["Panel সংখ্যা", panels+" টি × "+pw+" W", true],
       ["দৈনিক উৎপাদন", h.f(daily,1)+" unit (আনুমানিক)"],
       ["মাসিক উৎপাদন", h.f(monthly,0)+" unit (আনুমানিক)"],
-      ["ছাদের জায়গা", "প্রায় "+h.f(roof,0)+" m² (আনুমানিক)"]
+      ["ছাদের জায়গা", "প্রায় "+h.f(roof,0)+" m² (আনুমানিক)"],
       ["Inverter / MPPT", h.f(actualKwp,1)+" kW শ্রেণি — AC output sanctioned load-এর 100%-এর বেশি নয়"],
       ["Charge controller (off-grid)", h.f(actualKwp*1000/48,0)+" A শ্রেণি (48 V ধরে, আনুমানিক)"],
       ["DC cable ধারণা", "Panel থেকে inverter যত ছোট, drop তত কম — Cable calculator-এ যাচাই করুন"],

@@ -44,7 +44,7 @@ WW.register({
         ["Loading", h.f(loading,1)+" %", true],
         ["সবচেয়ে বড় motor starting", mhp>0?h.f(startKva,1)+" kVA ("+names[v.starter]+")":"motor নেই"],
         ["Output current", h.f(amps,1)+" A"],
-        ["ATS / changeover", ats+" A বা তার উপরে", true]
+        ["ATS / changeover", ats+" A বা তার উপরে", true],
       ["Fuel (আনুমানিক)", h.f(kva*0.25,1)+" L/ঘণ্টা full load-এ"+(h.has(v.hours)?" · রোজ "+h.f(kva*0.25*h.n(v.hours),0)+" L":"")],
       ["Derating", "Altitude "+(h.has(v.alt)?h.n(v.alt):0)+" m, "+(h.has(v.temp)?h.n(v.temp):35)+"°C — manufacturer table দেখে যাচাই করে নিবেন"],
       ["Exhaust / ventilation / noise", "আলাদা room, exhaust বাইরে, ventilation ও silencer — BNBC/fire rules যাচাই করে নিবেন"],

@@ -32,6 +32,8 @@ test("সব module: example-এ ফল আসে, খালি input-এ ফা
   for (const m of mods) {
     const r = run(m, m.example || {});
     assert.ok(r && r.stats && r.stats.length >= 2, m.id + " stats");
+    for (const st of r.stats) assert.ok(Array.isArray(st) && st.length >= 2 && st[0] && st[1], m.id + " stat row " + JSON.stringify(st));
+    for (const c of r.checks || []) assert.ok(Array.isArray(c) && c.length >= 2, m.id + " check row");
     assert.ok(r.summary && r.summary.lines.length, m.id + " summary");
     assert.equal(run(m, {}), null, m.id + " খালি input");
   }
@@ -68,4 +70,21 @@ test("Motor contactor: note-এর standard list থেকে বাছে", () 
 });
 test("IR 50/point", () => {
   assert.match(JSON.stringify(run(byId.irtest, byId.irtest.example).stats), /50\/point/);
+});
+
+test("Generator/Solar: সব stat row দেখায় (missing comma regression)", () => {
+  assert.match(JSON.stringify(run(byId.generator, byId.generator.example).stats), /Fuel/);
+  assert.match(JSON.stringify(run(byId.solarpv, byId.solarpv.example).stats), /Inverter/);
+});
+test("সব 22 calculator-এর maths formula আছে, generic নয়", () => {
+  const a = read("assets/js/app.js");
+  for (const id of ["load","cable","protection","earthing","bill","pf","xfmr","basic","phasebal","motor","battery","generator","solarpv","irtest","maintenance","shortcircuit","relay","safety","electronics","lps","busbar","wiringref"])
+    assert.match(a, new RegExp("\\b" + id + ":\\["));
+});
+test("/privacy → /privacy-policy redirect + Settings reset", () => {
+  assert.match(read("vercel.json"), /"source": "\/privacy"[\s\S]*?"destination": "\/privacy-policy"/);
+  assert.match(read("_redirects"), /^\/privacy \/privacy-policy 301/m);
+  const a = read("assets/js/app.js");
+  assert.ok(a.includes('data-act="resetall"'));
+  assert.doesNotMatch(a, /মুছুন চাপলে সব আগের অবস্থায় ফিরবে/);
 });

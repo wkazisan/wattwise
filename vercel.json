@@ -35,6 +35,16 @@
   ],
   "redirects": [
     {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/use",
+      "destination": "/use-policy",
+      "permanent": true
+    },
+    {
       "source": "/load",
       "destination": "/load-calculator",
       "permanent": true
