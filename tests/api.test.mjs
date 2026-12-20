@@ -112,7 +112,7 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v29/);
+  assert.match(sw, /wattwise-v30/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
 });
 
@@ -195,4 +195,26 @@ test("vercel.json crons: শুক্র 03:00 UTC (09:00 Dhaka) weekly views", 
   const gs = read("docs/google-sheet-views.gs");
   assert.match(gs, /Weekly Views/);
   assert.match(gs, /data\.secret !== SECRET/);
+});
+
+test("APK download system: WattWise.apk, version in section/app, counts, update check", () => {
+  const dl = read("api/apk-download.js");
+  assert.match(dl, /filename="WattWise\.apk"/);
+  assert.doesNotMatch(dl, /WattWise-v/);
+  assert.match(dl, /ww:apk:downloads/);
+  const open = read("api/app-open.js");
+  assert.match(open, /ww:apk:opens/);
+  assert.match(open, /Access-Control-Allow-Origin/);
+  const app = read("assets/js/app.js");
+  assert.match(app, /Android APK/);
+  assert.match(app, /beta v0\.30/);
+  assert.match(app, /\/api\/apk-download/);
+  const ver = JSON.parse(read("app-version.json"));
+  assert.equal(ver.version, "0.30.0");
+  assert.equal(ver.versionCode, 30);
+  const cron = read("api/cron-weekly-views.js");
+  assert.match(cron, /apkCounts/);
+  const gs = read("docs/google-sheet-views.gs");
+  assert.match(gs, /apkDownloadsTotal/);
+  assert.match(gs, /apkOpens7d/);
 });

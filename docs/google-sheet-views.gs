@@ -59,7 +59,15 @@ function doPost(e) {
       return counts[i] - before;
     });
 
-    sheet.appendRow([date, total, total - prevTotal].concat(counts).concat(deltas));
+    // APK counts (Friday report-এ views-এর সঙ্গেই): header না থাকলে শেষে যোগ
+    var apkHeaders = ["APK Downloads Total", "APK Downloads 7d", "APK Opens Total", "APK Opens 7d"];
+    var headerRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    if (headerRow.indexOf(apkHeaders[0]) === -1) {
+      sheet.getRange(1, headerRow.length + 1, 1, apkHeaders.length).setValues([apkHeaders]).setFontWeight("bold");
+    }
+    sheet.appendRow([date, total, total - prevTotal].concat(counts).concat(deltas)
+      .concat([Number(data.apkDownloadsTotal) || 0, Number(data.apkDownloads7d) || 0,
+               Number(data.apkOpensTotal) || 0, Number(data.apkOpens7d) || 0]));
     return json_({ ok: true, date: date, total: total, row: sheet.getLastRow() });
   } catch (err) {
     return json_({ ok: false, error: String(err) });

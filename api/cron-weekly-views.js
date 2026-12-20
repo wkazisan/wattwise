@@ -10,7 +10,7 @@
 //   CRON_SECRET           if set, Vercel Cron sends it as
 //                         "Authorization: Bearer <CRON_SECRET>"; anything
 //                         else is rejected with 401.
-import { PAGES, keyFor, redisEnv, redis, sendJson } from "./_lib.js";
+import { PAGES, keyFor, redisEnv, redis, sendJson, apkCounts } from "./_lib.js";
 
 function dhakaDate(now = new Date()) {
   // YYYY-MM-DD in Asia/Dhaka, regardless of the server timezone (UTC).
@@ -66,10 +66,12 @@ export default async function handler(req, res, deps = {}) {
         views,
       });
 
+    const apk = await apkCounts(cfg, fetchImpl, deps.now ? deps.now() : new Date());
     const payload = {
       date,
       total,
       views,
+      ...apk,
       secret: env.SHEET_WEBHOOK_SECRET || "",
     };
     const r = await fetchImpl(env.SHEET_WEBHOOK_URL, {
@@ -102,6 +104,7 @@ export default async function handler(req, res, deps = {}) {
       date,
       total,
       pages: PAGES.length,
+      ...apk,
       sheet,
     });
   } catch (e) {

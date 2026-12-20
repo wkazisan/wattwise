@@ -335,6 +335,13 @@ function abacusCount(p,hit){
     .then(function(d){return d&&d.value!=null?d.value:null;});
 }
 function fillCardViews(){
+  var apkEl=document.getElementById('apkdlcount');
+  if(apkEl&&typeof fetch==='function')idleRun(function(){
+    fetch('/api/apk-download?count=1').then(function(r){return r.json();}).then(function(d){
+      var e=document.getElementById('apkdlcount');
+      if(e)e.textContent=(d&&d.configured&&d.downloads!=null)?('এখন পর্যন্ত '+d.downloads+' বার download হয়েছে'):'download count শীঘ্রই দেখা যাবে';
+    }).catch(function(){var e=document.getElementById('apkdlcount');if(e)e.textContent='';});
+  });
   var els=$$('[data-views]');
   if(!els.length)return;
   var cache=viewsCache();
@@ -419,6 +426,7 @@ function pgHome(){
       '<div class="s"><div class="n">90%</div><div class="l">net metering export credit (10% maintenance charge বাদ)</div></div>'+
       '<div class="s"><div class="n">2.5%</div><div class="l">BNBC voltage drop-এর সীমা</div></div></div>'+
       '<div style="margin-top:14px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব '+TOOL_ORDER.length+' calculator দেখুন</a></div>';
+    if(!window.WW_APP)h+='<div class="card" style="margin-top:26px"><h2>📱 Android APK — offline-এও চলবে</h2><p class="hint">APK install করে internet ছাড়াই সব 22 calculator আর guide ব্যবহার করুন। Version: <b>beta v0.30</b> · <span id="apkdlcount">download count আসতেছে…</span></p><a class="btn primary" href="/api/apk-download" download>'+ic('download')+'WattWise.apk download করুন</a><p class="hint" style="margin-top:8px">Install-এর সময় “unknown source” allow করতে হতে পারে (Play Store-এর বাইরে বলে)। নতুন update এলে app-এই জানিয়ে দেবে।</p></div>';
     h+='<h2 class="sect">সাধারণ প্রশ্ন</h2><div class="card">'+FAQ_HOME.map(function(q){
       return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('')+'</div>';
   }

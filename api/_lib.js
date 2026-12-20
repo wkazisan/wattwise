@@ -51,3 +51,21 @@ export async function readBody(req) {
   if (!raw) return {};
   try { return JSON.parse(raw); } catch { return {}; }
 }
+
+export function dhakaDate(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+export async function apkCounts(cfg, fetchImpl = fetch, now = new Date()) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(dhakaDate(new Date(now.getTime() - i * 864e5)));
+  const keys = ["ww:apk:downloads", "ww:apk:opens",
+    ...days.map(d => "ww:apk:downloads:" + d), ...days.map(d => "ww:apk:opens:" + d)];
+  const v = (await redis(cfg, ["MGET", ...keys], fetchImpl).catch(() => [])) || [];
+  const num = x => Number(x) || 0;
+  const dl = days.map((d, i) => ({ date: d, count: num(v[2 + i]) }));
+  const op = days.map((d, i) => ({ date: d, count: num(v[2 + days.length + i]) }));
+  return { apkDownloadsTotal: num(v[0]), apkOpensTotal: num(v[1]),
+    apkDownloads7d: dl.reduce((a, x) => a + x.count, 0),
+    apkOpens7d: op.reduce((a, x) => a + x.count, 0),
+    apkDownloadsByDay: dl, apkOpensByDay: op };
+}
