@@ -7,6 +7,7 @@
 
 ## 20 December 2026
 
+- **ঠিক (plain-text flash / FOUC):** page load-এর শুরুতে pre-rendered লেখা plain text হয়ে ভেসে উঠত, তারপর website আসত — inline critical CSS যোগ, pre-rendered content এখন site-এর card design-এই প্রথম paint থেকে দেখায়, static brand/bottom-nav shell ও loading bar, Google Fonts non-blocking। Cache v27, tests 96/96।
 - **যোগ (Policy):** Privacy Policy ও Use Policy আলাদা readable page (`/privacy-policy`, `/use-policy`) — pre-rendered HTML-এও পুরো লেখা থাকে (JS ছাড়াও পড়া যায়); main pageসহ সব page-এর footer থেকে ছোট করে দুটো link, যাতে যে কেউ ঢুকে পড়তে পারে। Cache v26।
 - **ঠিক (Components label):** Transformer SVG-র label কালো box-এ কালো লেখা আর PLC box dark theme-এ সাদা পটভূমিতে সাদা লেখা দেখাত — CSS-এ না-থাকা variable (`--text/--surface/--border`) ব্যবহার হয়েছিল। এখন site-এর আসল theme variable (`--ink/--card/--card2/--line`), core/motor label-এ গাঢ় লেখা, fault/wire বোতাম wrap হয়ে card-এর বাইরে যায় না। Cache v25।
 

@@ -75,7 +75,7 @@ function render(route) {
     GUIDES.map(g=>`<li><a href="/guides/${g.slug}">${esc(g.t)}</a></li>`).join("");
   const body = route.body || `<p>${esc(route.desc)}</p>`;
   h = h.replace(/<main id="page">[\s\S]*?<\/main>/,
-    `<main id="page"><article><h1>${esc(route.h1)}</h1>${body}` +
+    `<main id="page"><article class="ww-prerender"><h1>${esc(route.h1)}</h1>${body}` +
     `<nav aria-label="সব calculator ও guide"><ul>${links}</ul></nav></article></main>`);
   return h;
 }

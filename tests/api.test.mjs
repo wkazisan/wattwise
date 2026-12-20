@@ -112,7 +112,7 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v26/);
+  assert.match(sw, /wattwise-v27/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
 });
 

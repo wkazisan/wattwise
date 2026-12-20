@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=26"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=27"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v26/);
+  assert.match(sw, /wattwise-v27/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=26", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=27", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=26"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=26"/);
+  assert.match(h, /href="\/assets\/css\/app\.css\?v=27"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=27"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=26/);
-  assert.match(sw, /app\.js\?v=26/);
+  assert.match(sw, /app\.css\?v=27/);
+  assert.match(sw, /app\.js\?v=27/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -150,4 +150,17 @@ test("policy pages: footer link from main + readable prerendered text", () => {
   assert.match(read("use-policy/index.html"), /লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন/);
   assert.match(read("llms.txt"), /privacy-policy/);
   assert.match(read("llms.txt"), /use-policy/);
+});
+
+test("no plain-text flash: inline critical CSS + styled prerender shell", () => {
+  for (const f of ["index.html", "load-calculator/index.html", "guides/earthing-system/index.html"]) {
+    const h = read(f);
+    assert.match(h, /<style id="ww-critical">/, f);
+    assert.ok(h.indexOf('id="ww-critical"') < h.indexOf('/assets/css/app.css'), f + " critical before external css");
+    assert.match(h, /\.ww-prerender\{[^}]*background:var\(--card\)/, f);
+    assert.match(h, /<article class="ww-prerender"><h1>/, f);
+    assert.match(h, /class="brand" href="\/"/, f + " static brand shell");
+    assert.match(h, /rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com/, f + " fonts non-blocking");
+  }
+  assert.match(read("assets/js/app.js"), /classList\.add\('ww-ready'\)/);
 });

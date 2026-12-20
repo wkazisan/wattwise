@@ -1807,3 +1807,4 @@ window.addEventListener('ww-rust-ready',function(){if(CALC[page])CALC[page]();})
 applyTheme();
 seedHistory();
 render();
+document.body.classList.add('ww-ready');
