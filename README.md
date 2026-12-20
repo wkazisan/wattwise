@@ -9,7 +9,8 @@ MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
 solar-ready modules — built for Bangladesh first, open to every country and language.
 
 🌐 **Live:** https://wattwise.asf.sale/  
-📱 **Android APK (beta v0.30, offline):** https://wattwise.asf.sale/api/apk-download — file name `WattWise.apk` (no version in the file name; the version is shown inside the app and in the download section on the home page)
+📱 **Android APK (beta v0.30, offline):** https://wattwise.asf.sale/api/apk-download — file name `WattWise.apk` (no version in the file name; the version is shown inside the app and in the download section on the home page)  
+🏷️ **Releases:** https://github.com/wkazisan/wattwise/releases — current and past versions, each with its `WattWise.apk` attached
 
 > **Open Source (MIT) · Built with Muse AI**
 >
@@ -100,6 +101,22 @@ notification দেখায়। নতুন APK build হলে `_apk-data.j
 
 ```bash
 npm install && npm run check   # TypeScript build + সব test
+```
+
+## Repo structure / কাঠামো
+
+Website Vercel-এ repo root থেকে deploy হয় বলে website-এর file root-এই থাকে;
+app-এর অংশ `api/` + `app-version.json`-এ, documentation `docs/`-এ।
+পুরো map: [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md)
+
+```text
+index.html, <calculator>-calculator/, guides/, components/   # Website (pre-rendered page)
+assets/        # CSS, JS, calculator module, data, i18n, WASM
+src/engine/    # TypeScript calculation engine   rust-engine/  # Rust source
+api/           # Vercel function: view/APK download/open count, Sheet report
+app-version.json + api/_apk-data.js   # Android APK (base64) ও version
+docs/          # Documentation ও releases/ (প্রতি version-এর notes)
+scripts/ tests/ .github/              # Pre-render, test, CI ও template
 ```
 
 ## Keywords
