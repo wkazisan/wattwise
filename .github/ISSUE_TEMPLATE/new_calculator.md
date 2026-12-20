@@ -11,7 +11,7 @@ labels: enhancement, calculator
 **Input / Output:**
 
 **সূত্র ও source / Formula and source:**
-(Clause/document if it is a code rule; mark thumb rules as estimates / যাচাই বাকি)
+(Clause/document if it is a code rule; mark thumb rules as estimates / যাচাই করে নিবেন)
 
 **নিজে বানাতে চান? / Will you build it yourself?**
 See CONTRIBUTING.md — one file in assets/js/modules/ is enough.

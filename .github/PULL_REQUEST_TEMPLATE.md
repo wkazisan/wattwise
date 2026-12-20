@@ -8,7 +8,7 @@
 - [ ] Bug fix / docs / other
 
 ## Source (মান বদলালে অবশ্যই / required for value changes)
-Authority, document, clause/page, date. Unverified values marked "যাচাই বাকি / unverified".
+Authority, document, clause/page, date. Unverified values marked "যাচাই করে নিবেন / unverified".
 
 ## Checklist
 - [ ] `npm run check` pass (সব test সবুজ)

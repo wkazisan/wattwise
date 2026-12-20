@@ -8,7 +8,8 @@ An open-source electrical calculation website: load, cable sizing, voltage drop,
 MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
 solar-ready modules — built for Bangladesh first, open to every country and language.
 
-🌐 **Live:** https://wattwise.asf.sale/ · https://wkazisan.github.io/wattwise/
+🌐 **Live:** https://wattwise.asf.sale/  
+📱 **Android APK (beta v0.30, offline):** https://wattwise.asf.sale/api/apk-download — file name `WattWise.apk` (no version in the file name; the version is shown inside the app and in the download section on the home page)
 
 > **Open Source (MIT) · Built with Muse AI**
 >
@@ -20,13 +21,16 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 - 🧮 **New calculator** — one file in `assets/js/modules/` (template included), page auto-generated
 - 🌍 **New country** — copy `assets/js/data/countries/_template.js` (Bangladesh `bd.js` is the example): your voltage, code clauses, tariff slabs
 - 🗣️ **New language** — copy `assets/js/i18n/_template.js` (Bangla `bn.js` is the example)
-- ✅ Every value needs a **source/clause**; unverified values are marked **"যাচাই বাকি"** (unverified), never claimed as law
+- ✅ Every value needs a **source/clause**; unverified values are marked **"যাচাই করে নিবেন"** (please verify), never claimed as law
 - 🧪 `npm install && npm run check` — TypeScript build + all tests must pass
 
 ## কী আছে
 
-- **২২ calculator, beta v0.30**
-- **১৫টা সচল calculator:** Load, Cable + Voltage Drop, MCB/MCCB/RCBO, Earthing, বিদ্যুৎ বিল, PF/PFI, Transformer, DESCO Sanctioned Load, বাসা Layout ও DB, Basic Tools + Phase Balancing, Lighting, Motor, UPS/IPS ও Battery, PLC Analog Scaling
+- **২২ calculator, beta v0.30:** Load, Cable + Voltage Drop, Protection Device (MCB/MCCB/RCCB/RCBO/overload/SPD/fuse), Earthing (pipe/chemical/plate/rod), বিদ্যুৎ বিল, PF/PFI, Transformer, Short-Circuit, Motor, UPS/IPS ও Battery, Generator, Solar PV, Phase Balancing, Busbar, IR Test, Maintenance, Protection Coordination ও Relay, Safety, Lightning/LPS, Basic Tools, Wiring Quick Reference, Electronics Study Tools
+- **Interactive Components** (`/components`): transformer exploded view (part-এ tap করলে নাম/কাজ), PLC wiring drag/tap practice, DOL simulate (fault-এ সঠিক device trip), ABC viva quiz — নিজের SVG, phone touch, offline
+- **৮টি Bangla guide** (`/guides`): বিদ্যুৎ বিল, cable size, MCB/RCCB, earthing, load, solar net metering, PF/PFI, motor/VFD — প্রতিটায় ব্যাখ্যা, FAQ ও calculator link
+- **Android APK:** home page থেকে download, ২২ calculator + guides offline চলে (Components APK-তে নেই, website-এ আছে); নতুন version এলে app খুললেই update banner/notification
+- **Pre-render:** সব 62 route-এর static HTML — প্রথম HTML-এই title/H1/content/schema, তার ওপর app hydrate হয়; sitemap 62 URL
 - যন্ত্র **select** করলেই BNBC/DESCO গড় watt auto আসে (edit করা যায়) → সংখ্যা → row মোট → নিচে final মান + suggestion (কত mm² তার, কত A MCB, voltage drop %, সর্বোচ্চ দৈর্ঘ্য, earth wire, DB way)
 - দৈর্ঘ্য **মিটারে**, উচ্চতা **cm-এ** (switch 122, socket 25, kitchen 110, AC 200, DB 165, geyser 180)
 - প্রতিটা page-এ **Clear** button — শুধু বসানো তথ্য মুছবে, সূত্র/default নয়
@@ -41,7 +45,7 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 - Net metering: export credit 90% (Net Metering Guideline 2025); inverter AC sanctioned load-এর বেশি নয়
 - MCB curve: B = 3–5×In, C = 5–10×In, D = 10–20×In (IEC 60898-1)
 
-যে মান এখনো অফিসিয়াল সূত্রে যাচাই হয়নি, সেগুলোতে **"যাচাই বাকি"** লেখা আছে — আইন হিসেবে ধরবেন না। চূড়ান্ত design লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করুন।
+যে মান এখনো অফিসিয়াল সূত্রে যাচাই হয়নি, সেগুলোতে **"যাচাই করে নিবেন"** লেখা আছে — আইন হিসেবে ধরবেন না। চূড়ান্ত design লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করুন।
 
 ## Guides (বাংলায়)
 
@@ -82,6 +86,17 @@ Dynamic architecture, কিন্তু site দেখতে কোনো build
 - `src/engine/*.ts` — TypeScript calculation engine (Watt/Ampere branded type, সূত্র type-safe);
   compile করা `dist/engine/` repo-তেই আছে
 - `tests/` — engine-এর জানা-উত্তর test, DOM test, asset/HTTP test; push হলেই GitHub Actions-এ চলে
+- `scripts/prerender.mjs` — সব route-এর static HTML তৈরি (`npm run prerender`)
+- `api/` — Vercel functions: view count, APK download/open count, weekly Sheet report
+
+## Android APK — repo-তে কোথায় আছে
+
+APK binary file হিসেবে repo-তে নেই। Signed `WattWise.apk` (beta v0.30)
+base64 **text** হিসেবে [`api/_apk-data.js`](api/_apk-data.js)-এ রাখা আছে,
+আর [`api/apk-download.js`](api/apk-download.js) সেটা decode করে
+`WattWise.apk` নামে serve করে (সঙ্গে download count)। Version তথ্য
+[`app-version.json`](app-version.json)-এ — app এটা check করে update
+notification দেখায়। নতুন APK build হলে `_apk-data.js` regenerate করতে হয়।
 
 ```bash
 npm install && npm run check   # TypeScript build + সব test

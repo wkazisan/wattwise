@@ -13,6 +13,6 @@ labels: country-pack
 **Tariff authority + effective date + slabs:**
 
 **Sources:**
-Official documents/links for every value. Unverified values must be marked "unverified / যাচাই বাকি".
+Official documents/links for every value. Unverified values must be marked "unverified / যাচাই করে নিবেন".
 
 Copy assets/js/data/countries/_template.js to start (bd.js is the example).
