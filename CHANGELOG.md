@@ -7,6 +7,7 @@
 
 ## 20 December 2026
 
+- **ঠিক (CI test):** GitHub Actions-এর Test check fail হচ্ছিল — rust test আলাদা `assets/wasm/wattwise-engine.wasm` binary ফাইল খুঁজত, কিন্তু snapshot push text-only বলে binary repo-তে কখনো যায়নি (site-এ WASM loader-এর ভেতরে base64 embedded, তাই website ঠিকই চলত)। এখন test loader-এর embedded base64 decode করেই যাচাই করে — CI-তেও 98/98 pass।
 - **যোগ (GitHub Release):** v0.30 release notes `docs/releases/v0.30.md`-এ তৈরি, README-তে Releases link (github.com/wkazisan/wattwise/releases) — `WattWise.apk` assetসহ release, যাতে মানুষ current ও আগের সব release দেখতে পারে।
 - **যোগ (Repo structure):** `docs/REPO_STRUCTURE.md` map + README-তে কাঠামো — website root-এই (Vercel/pre-render URL না ভেঙে), app-এর অংশ `api/` + `app-version.json`, docs `docs/`-এ; Android app কোথায় আছে তাও লেখা।
 - **বদল (Docs):** README ও CONTRIBUTING v0.30 অনুযায়ী হালনাগাদ — ২২ calculator-এর আসল তালিকা, Interactive Components, ৮ guide, Android APK download ও repo-তে APK কোথায় আছে (`api/_apk-data.js`-এ base64 text, `api/apk-download.js` serve করে) লেখা; সব md/template-এ "যাচাই বাকি" বদলে "যাচাই করে নিবেন"।

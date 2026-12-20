@@ -5,12 +5,14 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 
-test("Rust WASM engine: ফাইল আছে, জানা-উত্তর মেলে", async () => {
-  const wasmPath = join(root, "assets/wasm/wattwise-engine.wasm");
-  assert.ok(existsSync(wasmPath), "wasm committed");
+test("Rust WASM engine: embedded, জানা-উত্তর মেলে", async () => {
   assert.ok(existsSync(join(root, "rust-engine/src/lib.rs")), "rust source");
-  assert.ok(existsSync(join(root, "assets/js/rust-engine.js")), "loader");
-  const { instance } = await WebAssembly.instantiate(readFileSync(wasmPath), {});
+  const loader = readFileSync(join(root, "assets/js/rust-engine.js"), "utf8");
+  // WASM binary repo-তে নেই (snapshot push text-only) — loader-এ base64 embedded,
+  // CI-তেও ওই embedded bytes-ই যাচাই হয়, আলাদা .wasm ফাইল লাগে না।
+  const b64 = loader.match(/var B64 = "([A-Za-z0-9+/=]+)";/)?.[1];
+  assert.ok(b64, "embedded wasm base64");
+  const { instance } = await WebAssembly.instantiate(Buffer.from(b64, "base64"), {});
   const e = instance.exports;
   // Bill vectors (BERC June 2026): 180u/2kW, 350u/6kW — JS-এর সঙ্গে হুবহু
   assert.equal(e.ww_bill_total(180, 2, 40, 0, 0, 42), 1481.55);
