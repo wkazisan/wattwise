@@ -7,6 +7,7 @@
 
 ## 20 December 2026
 
+- **ঠিক (load stability audit, একবারে সব):** video-তে দেখা লেখার চেহারা বদলানোর কারণ ছিল Google Fonts `display=swap` — প্রথমে system Bangla font, পরে Hind Siliguri এসে hero wrap/layout নড়ত। এখন আসল woff2 preload + `display=optional` (দেরি হলে মাঝপথে swap হয় না), view count-এর জায়গা fixed width (… থেকে সংখ্যা এলেও card নড়ে না), scrollbar-gutter stable। Cache v29, tests 97/97।
 - **ঠিক (load flash, পুরোপুরি):** pre-render এখন আসল app code jsdom-এ চালিয়ে তৈরি — প্রথম HTML-এই পুরো website structure (top nav, hero, search, category chip, 22 calculator card), মাঝখানের আলাদা card-list আর loading bar বাদ, পুরো CSS inline, fade dimming বাদ। JS ছাড়া first paint আর JS-সহ hydrated page screenshot-এ pixel-identical (desktop/mobile/Load, 0% diff)। Cache v28, tests 96/96।
 - **ঠিক (plain-text flash / FOUC):** page load-এর শুরুতে pre-rendered লেখা plain text হয়ে ভেসে উঠত, তারপর website আসত — inline critical CSS যোগ, pre-rendered content এখন site-এর card design-এই প্রথম paint থেকে দেখায়, static brand/bottom-nav shell ও loading bar, Google Fonts non-blocking। Cache v27, tests 96/96।
 - **যোগ (Policy):** Privacy Policy ও Use Policy আলাদা readable page (`/privacy-policy`, `/use-policy`) — pre-rendered HTML-এও পুরো লেখা থাকে (JS ছাড়াও পড়া যায়); main pageসহ সব page-এর footer থেকে ছোট করে দুটো link, যাতে যে কেউ ঢুকে পড়তে পারে। Cache v26।

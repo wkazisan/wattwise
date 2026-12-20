@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=28"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=29"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v28/);
+  assert.match(sw, /wattwise-v29/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=28", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=29", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
   assert.doesNotMatch(h, /<link rel="stylesheet" href="\/assets\/css\/app\.css/); // full CSS inline
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=28"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=29"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
-  assert.match(h, /display=swap/);
+  assert.match(h, /display=optional/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=28/);
-  assert.match(sw, /app\.js\?v=28/);
+  assert.match(sw, /app\.css\?v=29/);
+  assert.match(sw, /app\.js\?v=29/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -181,4 +181,15 @@ test("no load flash: prerender is the exact app structure + full CSS inline", ()
   assert.match(guide, /<h1>Earthing system/);
   assert.doesNotMatch(guide, /ww-prerender/);
   assert.match(read("assets/js/app.js"), /classList\.add\('ww-ready'\)/);
+});
+
+test("load stability: font preload + optional, reserved count width, scrollbar gutter", () => {
+  const h = read("index.html");
+  assert.match(h, /display=optional/);
+  assert.doesNotMatch(h, /display=swap/);
+  assert.equal((h.match(/rel="preload" as="font"/g) || []).length, 4);
+  const css = read("assets/css/app.css");
+  assert.match(css, /scrollbar-gutter:stable/);
+  assert.match(css, /\.views\{[^}]*min-width:96px/);
+  assert.match(css, /#viewcount\{min-width:120px/);
 });

@@ -41,8 +41,12 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
+<!-- Font: preload আসল woff2 + display=optional — font দেরি হলে মাঝপথে swap হয়ে লেখা নড়বে না (FOUT/CLS বন্ধ); cache হলে পরের load-এ সরাসরি Hind Siliguri -->
+<link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="high" href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwTs5juQtsyLLR5jN4cxBEoTI7ax9k0.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="high" href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0vQVKxGv.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwTs5juQtsyLLR5jN4cxBEoTJzaxw.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0uYVKw.woff2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=optional">
 <script>
 /* Theme: Auto = device অনুযায়ী, manual Light/Dark localStorage-এ থাকে; paint-এর আগেই বসে */
 (function(){var pref='auto';try{pref=localStorage.getItem('ww-theme')||'auto';}catch(e){}
@@ -78,7 +82,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit;text-decoration:none}
@@ -421,8 +425,8 @@ main{max-width:1400px;padding:26px 30px 60px}
 .tool:hover{border-color:var(--green)}
 .tool .ti{width:52px;height:52px;border-radius:14px;background:var(--green-bg);color:var(--green)}
 .tool b{font-size:18.5px}
-.cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
-.views{color:var(--muted);font-size:13px;white-space:nowrap}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;min-height:20px}
+.views{color:var(--muted);font-size:13px;white-space:nowrap;min-width:96px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .pill{background:var(--green-bg);color:var(--green)}
 .phead h1{font-size:34px}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
@@ -709,6 +713,11 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .quizopt.correct{background:#0B6E4F;color:#fff}.quizopt.wrong{background:#b42318;color:#fff}
 @media (prefers-reduced-motion:reduce){.comp-motor.spin{animation:none}.comppart{transition:none}}
 
+/* Load stability (20 Dec audit): no FOUT shift, no count/scrollbar shift */
+#viewcount{min-width:120px;font-variant-numeric:tabular-nums}
+.hero h1{text-wrap:balance}
+img,svg{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -723,24 +732,24 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
      নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
 <script src="/assets/js/site.config.js"></script>
 <script src="/assets/js/data.js"></script>
-<script src="/assets/js/modules/registry.js?v=28"></script>
-<script src="/assets/js/modules/phase-balance.js?v=28"></script>
-<script src="/assets/js/modules/motor.js?v=28"></script>
-<script src="/assets/js/modules/battery.js?v=28"></script>
-<script src="/assets/js/modules/generator.js?v=28"></script>
-<script src="/assets/js/modules/solar-pv.js?v=28"></script>
-<script src="/assets/js/modules/ir-test.js?v=28"></script>
-<script src="/assets/js/modules/maintenance.js?v=28"></script>
-<script src="/assets/js/modules/short-circuit.js?v=28"></script>
-<script src="/assets/js/modules/relay-coordination.js?v=28"></script>
-<script src="/assets/js/modules/safety.js?v=28"></script>
-<script src="/assets/js/modules/electronics-study.js?v=28"></script>
-<script src="/assets/js/modules/lightning-lps.js?v=28"></script>
-<script src="/assets/js/modules/busbar.js?v=28"></script>
-<script src="/assets/js/modules/wiring-reference.js?v=28"></script>
-<script src="/assets/js/guides.js?v=28"></script>
+<script src="/assets/js/modules/registry.js?v=29"></script>
+<script src="/assets/js/modules/phase-balance.js?v=29"></script>
+<script src="/assets/js/modules/motor.js?v=29"></script>
+<script src="/assets/js/modules/battery.js?v=29"></script>
+<script src="/assets/js/modules/generator.js?v=29"></script>
+<script src="/assets/js/modules/solar-pv.js?v=29"></script>
+<script src="/assets/js/modules/ir-test.js?v=29"></script>
+<script src="/assets/js/modules/maintenance.js?v=29"></script>
+<script src="/assets/js/modules/short-circuit.js?v=29"></script>
+<script src="/assets/js/modules/relay-coordination.js?v=29"></script>
+<script src="/assets/js/modules/safety.js?v=29"></script>
+<script src="/assets/js/modules/electronics-study.js?v=29"></script>
+<script src="/assets/js/modules/lightning-lps.js?v=29"></script>
+<script src="/assets/js/modules/busbar.js?v=29"></script>
+<script src="/assets/js/modules/wiring-reference.js?v=29"></script>
+<script src="/assets/js/guides.js?v=29"></script>
 <script src="/assets/js/rust-engine.js"></script>
-<script src="/assets/js/app.js?v=28"></script>
+<script src="/assets/js/app.js?v=29"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
