@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=30"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=31"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v30/);
+  assert.match(sw, /wattwise-v31/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=30", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=31", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
   assert.doesNotMatch(h, /<link rel="stylesheet" href="\/assets\/css\/app\.css/); // full CSS inline
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=30"/);
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=31"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=optional/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=30/);
-  assert.match(sw, /app\.js\?v=30/);
+  assert.match(sw, /app\.css\?v=31/);
+  assert.match(sw, /app\.js\?v=31/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -145,6 +145,7 @@ test("policy pages: footer link from main + readable prerendered text", () => {
   const h = read("index.html");
   assert.match(h, /<footer class="sitefoot">[\s\S]*href="\/privacy-policy" data-go="privacy-policy">Privacy Policy<\/a>/);
   assert.match(h, /<footer class="sitefoot">[\s\S]*href="\/use-policy" data-go="use-policy">Use Policy<\/a>/);
+  assert.match(h, /<footer class="sitefoot">[\s\S]*href="https:\/\/github\.com\/wkazisan\/wattwise"[^>]*>Contribute<\/a>/);
   assert.match(read("privacy-policy/index.html"), /localStorage/);
   assert.match(read("privacy-policy/index.html"), /tracking cookie নেই/);
   assert.match(read("use-policy/index.html"), /লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন/);

@@ -7,6 +7,7 @@
 
 ## 20 December 2026
 
+- **যোগ (Contribute):** footer-এ Privacy Policy ও Use Policy-র পাশে Contribute link — GitHub repo (github.com/wkazisan/wattwise), নতুন tab-এ খুলবে। Cache v31।
 - **যোগ (APK download):** Home-এ Android APK download section — file-এর নাম শুধু `WattWise.apk` (version নামে নেই, app-এর ভেতরে footer-এ ও download section-এ beta v0.30)। `/api/apk-download` দিয়ে download count, app দিনে একবার `/api/app-open`-এ open count ping (কোনো personal তথ্য নয়), নতুন version এলে app খুললেই online check করে banner + Android notification (`app-version.json`)। Friday Sheet report-এ APK download/open count (মোট + 7 দিন) views-এর সঙ্গে যাবে। Cache v30, tests 98/98।
 - **ঠিক (load stability audit, একবারে সব):** video-তে দেখা লেখার চেহারা বদলানোর কারণ ছিল Google Fonts `display=swap` — প্রথমে system Bangla font, পরে Hind Siliguri এসে hero wrap/layout নড়ত। এখন আসল woff2 preload + `display=optional` (দেরি হলে মাঝপথে swap হয় না), view count-এর জায়গা fixed width (… থেকে সংখ্যা এলেও card নড়ে না), scrollbar-gutter stable। Cache v29, tests 97/97।
 - **ঠিক (load flash, পুরোপুরি):** pre-render এখন আসল app code jsdom-এ চালিয়ে তৈরি — প্রথম HTML-এই পুরো website structure (top nav, hero, search, category chip, 22 calculator card), মাঝখানের আলাদা card-list আর loading bar বাদ, পুরো CSS inline, fade dimming বাদ। JS ছাড়া first paint আর JS-সহ hydrated page screenshot-এ pixel-identical (desktop/mobile/Load, 0% diff)। Cache v28, tests 96/96।
