@@ -35,5 +35,5 @@ test("নতুন design: top nav, hero, dropdown, share icon নেই", () =>
   assert.ok(html.indexOf("rust-engine.js") < html.indexOf("js/app.js"));
   assert.ok(html.includes("Open Source (MIT)"));
   assert.ok(html.includes("ww-theme")); // paint-এর আগে theme
-  assert.ok(html.indexOf("ww-theme") < html.indexOf("assets/css/app.css"));
+  assert.ok(html.indexOf("ww-theme") < html.indexOf('id="ww-app-css"')) // theme before inline CSS paint;
 });

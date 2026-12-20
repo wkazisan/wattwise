@@ -230,9 +230,9 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
   background:var(--navy);color:#fff;border:1px solid var(--result-line);border-radius:13px;padding:12px 19px;font-weight:600;font-size:15px;
   opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.fade{animation:fade .28s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.fade{animation:none}.gauge .fill,.bar-row .fl{transition:none}}
+/* no fade: prerendered page and hydrated page must look identical, no dim flash */
+.fade{animation:none}
+@media (prefers-reduced-motion: reduce){.gauge .fill,.bar-row .fl{transition:none}}
 
 /* ---------- phone ---------- */
 @media (max-width:900px){

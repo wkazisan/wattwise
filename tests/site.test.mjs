@@ -13,7 +13,7 @@ const html = read("index.html");
 test("HTML sanity: title, manifest, css, load order", () => {
   assert.match(html, /<title>WattWise/);
   assert.match(html, /rel="manifest"/);
-  assert.match(html, /assets\/css\/app\.css/);
+  assert.match(html, /<style id="ww-app-css">/); // full CSS inline, no external stylesheet flash
   const order = ["js/site.config.js", "js/data.js", "modules/registry.js", "js/app.js"]
     .map((s) => html.indexOf(s));
   assert.ok(order.every((i) => i > -1));

@@ -39,7 +39,7 @@ test("index.html: canonical, hreflang bn, lang, JSON-LD, absolute asset", () => 
   assert.match(h, /hreflang="bn"/);
   assert.match(h, /hreflang="x-default"/);
   assert.match(h, /id="ww-jsonld"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=27"/); // cache-bust
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=28"/); // cache-bust
   assert.match(h, /href="\/electricity-bill-calculator"/); // noscript crawlable link
 });
 
@@ -72,23 +72,23 @@ test("og:image + twitter large card + SVG share image", () => {
   assert.match(svg, /22 calculator · beta v0.30/);
   assert.match(svg, /wattwise\.asf\.sale/);
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v27/);
+  assert.match(sw, /wattwise-v28/);
   assert.match(sw, /\.\/assets\/og-image\.svg/);
 });
 
-test("underline কোথাও নয় + asset cache-bust ?v=27", () => {
+test("underline কোথাও নয় + asset cache-bust ?v=28", () => {
   const css = read("assets/css/app.css");
   assert.match(css, /\.tool,\.tool \*/);
   assert.match(css, /\.rellink,\.rellink \*/);
   assert.match(css, /text-decoration:none!important/);
   const h = read("index.html");
-  assert.match(h, /href="\/assets\/css\/app\.css\?v=27"/);
-  assert.match(h, /src="\/assets\/js\/app\.js\?v=27"/);
+  assert.doesNotMatch(h, /<link rel="stylesheet" href="\/assets\/css\/app\.css/); // full CSS inline
+  assert.match(h, /src="\/assets\/js\/app\.js\?v=28"/);
   assert.match(h, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(h, /display=swap/);
   const sw = read("sw.js");
-  assert.match(sw, /app\.css\?v=27/);
-  assert.match(sw, /app\.js\?v=27/);
+  assert.match(sw, /app\.css\?v=28/);
+  assert.match(sw, /app\.js\?v=28/);
 });
 
 test("llms.txt: summary + 22 calculator clean link", () => {
@@ -152,15 +152,33 @@ test("policy pages: footer link from main + readable prerendered text", () => {
   assert.match(read("llms.txt"), /use-policy/);
 });
 
-test("no plain-text flash: inline critical CSS + styled prerender shell", () => {
-  for (const f of ["index.html", "load-calculator/index.html", "guides/earthing-system/index.html"]) {
-    const h = read(f);
-    assert.match(h, /<style id="ww-critical">/, f);
-    assert.ok(h.indexOf('id="ww-critical"') < h.indexOf('/assets/css/app.css'), f + " critical before external css");
-    assert.match(h, /\.ww-prerender\{[^}]*background:var\(--card\)/, f);
-    assert.match(h, /<article class="ww-prerender"><h1>/, f);
-    assert.match(h, /class="brand" href="\/"/, f + " static brand shell");
-    assert.match(h, /rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com/, f + " fonts non-blocking");
-  }
+test("no load flash: prerender is the exact app structure + full CSS inline", () => {
+  const h = read("index.html");
+  // full app CSS inline in head: first paint is the finished design
+  assert.match(h, /<style id="ww-app-css">/);
+  assert.ok(h.indexOf('id="ww-app-css"') < h.indexOf("</head>"));
+  assert.match(h, /\.hero\{/); assert.match(h, /\.toolgrid\{/); assert.match(h, /\.topnav/);
+  // exact website structure in initial HTML: nav, hero, search, chips, 22 cards
+  assert.match(h, /class="topbar"/); assert.match(h, /class="topnav"/);
+  assert.match(h, /<section class="hero">/);
+  assert.match(h, /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
+  assert.match(h, /class="searchbar bigsearch"/);
+  assert.match(h, /class="chips catchips"/);
+  assert.equal((h.match(/class="tool"/g) || []).length, 22);
+  assert.match(h, /Phase Balancing/); // real names, no raw module ids
+  // no intermediate prerender card list, no loading bar, no fade dimming
+  assert.doesNotMatch(h, /ww-prerender/);
+  assert.doesNotMatch(h, /wwload|ww-critical/);
+  const css = read("assets/css/app.css");
+  assert.match(css, /\.fade\{animation:none\}/);
+  assert.doesNotMatch(css, /@keyframes fade/);
+  // calculator + guide routes also carry their real structure
+  const load = read("load-calculator/index.html");
+  assert.match(load, /<h1>Load Calculator<\/h1>/);
+  assert.match(load, /class="topnav"/);
+  assert.doesNotMatch(load, /ww-prerender/);
+  const guide = read("guides/earthing-system/index.html");
+  assert.match(guide, /<h1>Earthing system/);
+  assert.doesNotMatch(guide, /ww-prerender/);
   assert.match(read("assets/js/app.js"), /classList\.add\('ww-ready'\)/);
 });

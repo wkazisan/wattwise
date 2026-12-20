@@ -1,8 +1,12 @@
-// Pre-render static HTML for every route: real title/description/canonical/schema
-// + crawlable H1/content/links in the initial HTML. The SPA then hydrates over it.
+// Pre-render static HTML for every route by running the REAL app in jsdom:
+// the initial HTML contains the exact same nav/hero/cards/layout the SPA
+// renders, with the full app CSS inline, so first paint already looks like
+// the finished website and hydration changes nothing visually (no flash,
+// no intermediate card list). Title/description/canonical/schema included.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { JSDOM } from "jsdom";
 const root = new URL("..", import.meta.url).pathname;
 const SITE = "https://wattwise.asf.sale";
 const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -56,6 +60,46 @@ function schema(route) {
   return JSON.stringify({"@context":"https://schema.org","@graph":graph});
 }
 
+// Run the real browser scripts for one route and capture the exact DOM
+// (sidebar nav, main page, bottom nav) the SPA would render.
+const APP_SCRIPTS = ["assets/js/site.config.js","assets/js/data.js",
+  "assets/js/modules/registry.js","assets/js/modules/phase-balance.js",
+  "assets/js/modules/motor.js","assets/js/modules/battery.js",
+  "assets/js/modules/generator.js","assets/js/modules/solar-pv.js",
+  "assets/js/modules/ir-test.js","assets/js/modules/maintenance.js",
+  "assets/js/modules/short-circuit.js","assets/js/modules/relay-coordination.js",
+  "assets/js/modules/safety.js","assets/js/modules/electronics-study.js",
+  "assets/js/modules/lightning-lps.js","assets/js/modules/busbar.js",
+  "assets/js/modules/wiring-reference.js","assets/js/guides.js",
+  "assets/js/app.js"];
+const scriptTexts = APP_SCRIPTS.map(f => readFileSync(join(root, f), "utf8"));
+function appDom(path) {
+  const dom = new JSDOM(
+    '<!doctype html><html lang="bn" data-theme="light"><head><title>x</title>' +
+    '<script type="application/ld+json" id="ww-jsonld">{}</script></head><body>' +
+    '<div class="shell"><nav class="sidebar" id="sidebar"></nav><main id="page"></main></div>' +
+    '<footer class="sitefoot"></footer><nav class="bottomnav" id="bottomnav"></nav>' +
+    '<div class="toast" id="toast"></div></body></html>',
+    { url: SITE + path, runScripts: "dangerously", pretendToBeVisual: true });
+  dom.window.fetch = () => Promise.reject(new Error("prerender offline"));
+  dom.window.scrollTo = () => {};
+  for (const text of scriptTexts) {
+    const el = dom.window.document.createElement("script");
+    el.textContent = text;
+    dom.window.document.body.appendChild(el);
+  }
+  const d = dom.window.document;
+  const out = {
+    sidebar: d.querySelector("#sidebar").innerHTML,
+    main: d.querySelector("#page").innerHTML,
+    bottomnav: d.querySelector("#bottomnav").innerHTML,
+  };
+  dom.window.close();
+  if (!out.main || !out.main.includes("<h1")) throw new Error("prerender empty main for " + path);
+  return out;
+}
+const APP_CSS = readFileSync(join(root, "assets/css/app.css"), "utf8");
+
 function render(route) {
   let h = template;
   const url = SITE + route.path;
@@ -71,12 +115,22 @@ function render(route) {
   h = h.replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${url}$2`);
   h = h.replace(/<script type="application\/ld\+json" id="ww-jsonld">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="ww-jsonld">${schema(route)}</script>`);
-  const links = toolIds.map(id=>`<li><a href="/${slugs[id]}">${esc(names[id]||id)}</a></li>`).join("") +
-    GUIDES.map(g=>`<li><a href="/guides/${g.slug}">${esc(g.t)}</a></li>`).join("");
-  const body = route.body || `<p>${esc(route.desc)}</p>`;
-  h = h.replace(/<main id="page">[\s\S]*?<\/main>/,
-    `<main id="page"><article class="ww-prerender"><h1>${esc(route.h1)}</h1>${body}` +
-    `<nav aria-label="সব calculator ও guide"><ul>${links}</ul></nav></article></main>`);
+  // Full app CSS inline (replaces critical CSS + external stylesheet link):
+  // first paint is already the finished design, nothing restyles on hydrate.
+  const styleTag = `<style id="ww-app-css">\n${APP_CSS}\n</style>`;
+  if (/<style id="ww-app-css">[\s\S]*?<\/style>/.test(h))
+    h = h.replace(/<style id="ww-app-css">[\s\S]*?<\/style>/, () => styleTag);
+  else
+    h = h.replace(/<style id="ww-critical">[\s\S]*?<\/style>\s*<link rel="stylesheet" href="\/assets\/css\/app\.css[^"]*">/,
+      () => styleTag);
+  // Exact app DOM for this route — same structure before and after hydration.
+  const dom = appDom(route.path);
+  h = h.replace(/(<nav class="sidebar" id="sidebar"[^>]*>)[\s\S]*?(<\/nav>\s*<main id="page">)/,
+    (m, a, b) => a + dom.sidebar + b);
+  h = h.replace(/(<main id="page">)[\s\S]*?(<\/main>\s*<\/div>\s*<footer)/,
+    (m, a, b) => a + dom.main + b);
+  h = h.replace(/(<nav class="bottomnav" id="bottomnav"[^>]*>)[\s\S]*?(<\/nav>\s*<div class="toast")/,
+    (m, a, b) => a + dom.bottomnav + b);
   return h;
 }
 
