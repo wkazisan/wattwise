@@ -5,6 +5,10 @@
 
 ---
 
+## 23 December 2026
+
+- **যোগ (SEO entity):** Person schema-তে স্থায়ী `@id` (wkazisan.pro.bd/#person), alternateName (Ahmed Zisan, Engineer Zisan, ইঞ্জিনিয়ার জিসান, আহম্মেদ জিসান, ওয়াইজ কুরুনি আহম্মেদ জিসান, wkazisan) ও sameAs (portfolio, blog wkazisan.ami.bd, WattWise, GitHub, LinkedIn, Facebook); WebSite/WebApplication-এর author/creator/publisher ওই Person-এর দিকে নির্দেশ করে। Footer-এ Portfolio ও Blog link, llms.txt-তে Author অংশ। Calculator/UI অপরিবর্তিত; Auto/Light/Dark theme আগের মতোই।
+
 ## 20 December 2026
 
 - **ঠিক (CI test):** GitHub Actions-এর Test check fail হচ্ছিল — rust test আলাদা `assets/wasm/wattwise-engine.wasm` binary ফাইল খুঁজত, কিন্তু snapshot push text-only বলে binary repo-তে কখনো যায়নি (site-এ WASM loader-এর ভেতরে base64 embedded, তাই website ঠিকই চলত)। এখন test loader-এর embedded base64 decode করেই যাচাই করে — CI-তেও 98/98 pass।

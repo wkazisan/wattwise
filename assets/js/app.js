@@ -1490,22 +1490,22 @@ function updateMeta(){
   var person=document.getElementById('ww-person');
   if(page==='about-me'){
     if(!person){person=document.createElement('script');person.type='application/ld+json';person.id='ww-person';document.head.appendChild(person);}
-    person.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Waiz Kuruni Ahmed Zisan',url:'https://wattwise.asf.sale/about-me',jobTitle:'Electrical & Automation Trainee',alumniOf:[{'@type':'CollegeOrUniversity',name:'Mymensingh Polytechnic Institute'},{'@type':'CollegeOrUniversity',name:'Uttara University'}],knowsAbout:['Industrial Automation','PLC','VFD','HMI','Electrical Calculation']});
+    person.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Person','@id':'https://wkazisan.pro.bd/#person',name:'Waiz Kuruni Ahmed Zisan',alternateName:['Ahmed Zisan','Engineer Zisan','ইঞ্জিনিয়ার জিসান','আহম্মেদ জিসান','ওয়াইজ কুরুনি আহম্মেদ জিসান','wkazisan'],url:'https://wkazisan.pro.bd',jobTitle:'Diploma Electrical Engineer',alumniOf:[{'@type':'CollegeOrUniversity',name:'Mymensingh Polytechnic Institute'},{'@type':'CollegeOrUniversity',name:'Uttara University'}],knowsAbout:['Industrial Automation','PLC','VFD','HMI','Motor Control','Electrical Calculation'],sameAs:['https://wkazisan.pro.bd','https://wkazisan.ami.bd','https://wattwise.asf.sale','https://github.com/wkazisan','https://www.linkedin.com/in/wkazisan','https://www.facebook.com/feo.y.hermoso']});
   }else if(person)person.remove();
   var ld=document.getElementById('ww-jsonld');
   if(ld){
-    var graph=[{'@type':'WebApplication','@id':SITE+'/#app',name:'WattWise',url:SITE+'/',
+    var graph=[{'@type':'Person','@id':'https://wkazisan.pro.bd/#person',name:'Waiz Kuruni Ahmed Zisan',alternateName:['Ahmed Zisan','Engineer Zisan','ইঞ্জিনিয়ার জিসান','আহম্মেদ জিসান','ওয়াইজ কুরুনি আহম্মেদ জিসান','wkazisan'],url:'https://wkazisan.pro.bd',sameAs:['https://wkazisan.pro.bd','https://wkazisan.ami.bd','https://wattwise.asf.sale','https://github.com/wkazisan','https://www.linkedin.com/in/wkazisan','https://www.facebook.com/feo.y.hermoso']},{'@type':'WebApplication','@id':SITE+'/#app',name:'WattWise',url:SITE+'/',
       applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:'bn',
       description:PAGE_META.home.d,offers:{'@type':'Offer',price:'0',priceCurrency:'BDT'},
-      author:{'@type':'Person',name:'Waiz Kuruni Ahmed Zisan'},
+      author:{'@id':'https://wkazisan.pro.bd/#person'},creator:{'@id':'https://wkazisan.pro.bd/#person'},
       license:'https://opensource.org/licenses/MIT',isAccessibleForFree:true}];
     if(page!=='home')graph.push({'@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:'হোম',item:SITE+'/'},
       {'@type':'ListItem',position:2,name:(TOOLS[page]?TOOLS[page].n:page),item:url}]});
-    graph.push({'@type':'WebSite','@id':SITE+'/#website',name:'WattWise',url:SITE+'/',inLanguage:'bn',publisher:{'@type':'Person',name:'Waiz Kuruni Ahmed Zisan',url:SITE+'/about-me'}});
+    graph.push({'@type':'WebSite','@id':SITE+'/#website',name:'WattWise',url:SITE+'/',inLanguage:'bn',publisher:{'@id':'https://wkazisan.pro.bd/#person'}});
     if(page.indexOf('guide:')===0){var g2=guideBySlug(page.slice(6));
       if(g2){graph.push({'@type':'Article',headline:g2.t,description:g2.d,inLanguage:'bn',mainEntityOfPage:url,
-        author:{'@type':'Person',name:'Waiz Kuruni Ahmed Zisan',url:SITE+'/about-me'}});
+        author:{'@id':'https://wkazisan.pro.bd/#person'}});
         graph.push({'@type':'FAQPage',mainEntity:g2.faq.map(function(q){
           return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});}}
     if(page==='home')graph.push({'@type':'FAQPage',mainEntity:FAQ_HOME.map(function(q){

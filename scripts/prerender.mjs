@@ -36,12 +36,13 @@ const template = readFileSync(join(root,"index.html"),"utf8");
 
 function schema(route) {
   const graph = [
+    {"@type":"Person","@id":"https://wkazisan.pro.bd/#person",name:"Waiz Kuruni Ahmed Zisan",alternateName:["Ahmed Zisan","Engineer Zisan","ইঞ্জিনিয়ার জিসান","আহম্মেদ জিসান","ওয়াইজ কুরুনি আহম্মেদ জিসান","wkazisan"],url:"https://wkazisan.pro.bd",sameAs:["https://wkazisan.pro.bd","https://wkazisan.ami.bd","https://wattwise.asf.sale","https://github.com/wkazisan","https://www.linkedin.com/in/wkazisan","https://www.facebook.com/feo.y.hermoso"]},
     {"@type":"WebSite","@id":SITE+"/#website",name:"WattWise",url:SITE+"/",inLanguage:"bn",
-     publisher:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"}},
+     publisher:{"@id":"https://wkazisan.pro.bd/#person"}},
     {"@type":"WebApplication","@id":SITE+"/#app",name:"WattWise",url:SITE+"/",
      applicationCategory:"UtilitiesApplication",operatingSystem:"Any",inLanguage:"bn",
      offers:{"@type":"Offer",price:"0",priceCurrency:"BDT"},
-     author:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"},
+     author:{"@id":"https://wkazisan.pro.bd/#person"},creator:{"@id":"https://wkazisan.pro.bd/#person"},
      license:"https://opensource.org/licenses/MIT",isAccessibleForFree:true}];
   if (route.path !== "/") graph.push({"@type":"BreadcrumbList",itemListElement:[
     {"@type":"ListItem",position:1,name:"হোম",item:SITE+"/"},
@@ -49,7 +50,7 @@ function schema(route) {
   if (route.guide) {
     graph.push({"@type":"Article",headline:route.guide.t,description:route.guide.d,inLanguage:"bn",
       mainEntityOfPage:SITE+route.path,
-      author:{"@type":"Person",name:"Waiz Kuruni Ahmed Zisan",url:SITE+"/about-me"}});
+      author:{"@id":"https://wkazisan.pro.bd/#person"}});
     graph.push({"@type":"FAQPage",mainEntity:route.guide.faq.map(q=>(
       {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});
   }
