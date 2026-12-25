@@ -194,3 +194,30 @@ test("load stability: font preload + optional, reserved count width, scrollbar g
   assert.match(css, /\.views\{[^}]*min-width:96px/);
   assert.match(css, /#viewcount\{min-width:120px/);
 });
+
+test("Old short slugs redirect to real calculator pages (vercel.json + _redirects)", () => {
+  const map = {
+    bill: "electricity-bill-calculator", load: "load-calculator",
+    cable: "cable-voltage-drop-calculator", protection: "protection-device-calculator",
+    motor: "motor-calculator", earthing: "earthing-calculator",
+    xfmr: "transformer-calculator", phasebal: "phase-balancing-calculator",
+    wiringref: "wiring-quick-reference-calculator", basic: "basic-tools-calculator",
+    maintenance: "maintenance-checklist-calculator", shortcircuit: "short-circuit-calculator",
+    safety: "safety-calculator", pf: "pf-pfi-calculator",
+    battery: "ups-ips-battery-calculator", generator: "generator-calculator",
+    solarpv: "solar-pv-calculator", irtest: "ir-test-calculator",
+    relay: "protection-coordination-relay-calculator",
+    electronics: "electronics-study-tools-calculator", lps: "lightning-lps-calculator",
+    busbar: "busbar-calculator", maths: "library",
+  };
+  const v = JSON.parse(read("vercel.json"));
+  const bySource = Object.fromEntries(v.redirects.map((r) => [r.source, r.destination]));
+  const netlify = read("_redirects");
+  for (const [slug, dest] of Object.entries(map)) {
+    assert.equal(bySource["/" + slug], "/" + dest, slug);
+    assert.match(netlify, new RegExp("^/" + slug + " /" + dest + " 30[12]$", "m"), slug);
+    assert.ok(existsSync(join(root, dest, "index.html")), dest + " page exists");
+  }
+  assert.equal(bySource["/home"], "/");
+  assert.match(netlify, /^\/home \/ 301$/m);
+});

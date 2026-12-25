@@ -279,6 +279,16 @@
       "source": "/load-schedule-calculator",
       "destination": "/library",
       "permanent": false
+    },
+    {
+      "source": "/maths",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "cleanUrls": true

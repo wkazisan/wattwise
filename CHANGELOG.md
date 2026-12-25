@@ -5,6 +5,10 @@
 
 ---
 
+## 25 December 2026
+
+- **ঠিক (Redirect):** পুরনো ছোট URL (`/bill`, `/load`, `/cable`, `/wiringref`সহ ২২ calculator-এর সব short slug) আসল calculator page-এ redirect আগেই ছিল — live যাচাইয়ে সব 308 ঠিক পাওয়া গেছে। বাকি ছিল `/maths` (404 আসত; maths page প্রতি calculator-এর নিচে, একক index নেই) → এখন `/library`-তে 302, আর `/home` → `/` 301। `vercel.json` ও `_redirects` দুটোতেই যোগ, regression testসহ।
+
 ## 23 December 2026
 
 - **যোগ (SEO entity):** Person schema-তে স্থায়ী `@id` (wkazisan.pro.bd/#person), alternateName (Ahmed Zisan, Engineer Zisan, ইঞ্জিনিয়ার জিসান, আহম্মেদ জিসান, ওয়াইজ কুরুনি আহম্মেদ জিসান, wkazisan) ও sameAs (portfolio, blog wkazisan.ami.bd, WattWise, GitHub, LinkedIn, Facebook); WebSite/WebApplication-এর author/creator/publisher ওই Person-এর দিকে নির্দেশ করে। Footer-এ Portfolio ও Blog link, llms.txt-তে Author অংশ। Calculator/UI অপরিবর্তিত; Auto/Light/Dark theme আগের মতোই।
