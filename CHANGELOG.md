@@ -7,7 +7,8 @@
 
 ## 25 December 2026
 
-- **যোগ (Analytics):** Google Analytics GA4 (G-HB11964CBE) যোগ — page load-এর পরে deferred load, UI/calculator অপরিবর্তিত।
+- **বদল (Analytics):** Google Analytics GA4 এখন WattWise-এর নিজস্ব আলাদা property (G-HRP9H85QVR) — আগের combined property বাদ, deferred load ও UI/calculator অপরিবর্তিত।
+- **যোগ (Analytics):** Google Analytics GA4 যোগ — page load-এর পরে deferred load, UI/calculator অপরিবর্তিত।
 
 - **ঠিক (Redirect):** পুরনো ছোট URL (`/bill`, `/load`, `/cable`, `/wiringref`সহ ২২ calculator-এর সব short slug) আসল calculator page-এ redirect আগেই ছিল — live যাচাইয়ে সব 308 ঠিক পাওয়া গেছে। বাকি ছিল `/maths` (404 আসত; maths page প্রতি calculator-এর নিচে, একক index নেই) → এখন `/library`-তে 302, আর `/home` → `/` 301। `vercel.json` ও `_redirects` দুটোতেই যোগ, regression testসহ।
 

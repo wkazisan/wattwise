@@ -1,6 +1,6 @@
 "use strict";
 /* Google Analytics (GA4) for prerendered route pages that predate the index.html snippet; index sets __wwGa so it never loads twice. Deferred until after load. */
-if(!window.__wwGa){window.__wwGa=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-HB11964CBE');window.addEventListener('load',function(){var load=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HB11964CBE';document.head.appendChild(s);};if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1000);});}
+if(!window.__wwGa){window.__wwGa=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-HRP9H85QVR');window.addEventListener('load',function(){var load=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HRP9H85QVR';document.head.appendChild(s);};if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1000);});}
 /* ================= icons ================= */
 var P={
  bolt:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>',
