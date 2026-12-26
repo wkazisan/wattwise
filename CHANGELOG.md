@@ -1,5 +1,9 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-27 — Verification files
+
+- Added Gridinsoft and Yandex site verification files.
+
 ## 2026-12-26 — SEO landing content and author credit
 
 - Added explanation, formula, worked example and FAQ sections to the electricity bill, cable/voltage-drop, IPS/battery and solar PV calculator pages (verified maths; unverified values marked যাচাই করে নিবেন).
