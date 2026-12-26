@@ -1,5 +1,10 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-26 — SEO landing content and author credit
+
+- Added explanation, formula, worked example and FAQ sections to the electricity bill, cable/voltage-drop, IPS/battery and solar PV calculator pages (verified maths; unverified values marked যাচাই করে নিবেন).
+- Footer now credits: Built by Waiz Kuruni Ahmed Zisan (wkazisan) — Diploma Electrical Engineer, Bangladesh, linking to wkazisan.pro.bd.
+
 কবে কী কাজ হলো, তার তালিকা। নতুন কাজ হলে সবার ওপরে নতুন তারিখের entry যোগ হবে।
 ফরম্যাট: তারিখ — কী যোগ/বদল হলো (যোগ / বদল / ঠিক / যাচাই)
 

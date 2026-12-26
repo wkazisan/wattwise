@@ -1230,12 +1230,56 @@ function pgSettings(){
 }
 
 
+
+/* SEO landing content for top calculators: explanation, formula, worked
+   example, FAQ. Values verified by Muse; unverified items say যাচাই করে নিবেন. */
+var LANDING={
+bill:{h:'বাংলাদেশে বিদ্যুৎ বিল হিসাব — DPDC, DESCO, NESCO',
+ p:'মাসের বিদ্যুৎ বিল শুধু unit × rate নয়। Slab অনুযায়ী energy charge, sanctioned load অনুযায়ী demand charge, মিটার ভাড়া আর VAT মিলিয়ে মোট বিল হয়। উপরের calculator-এ unit দিলে slab ভাগসহ পুরো হিসাব পাবেন।',
+ f:['Energy (kWh) = Load (W) × ঘণ্টা ÷ 1000','Energy charge = Σ (slab-এর unit × slab rate)','মোট বিল = energy charge + demand charge + মিটার ভাড়া + VAT'],
+ e:'উদাহরণ (rate শুধু উদাহরণের জন্য, আসল rate যাচাই করে নিবেন): fan 75W×12h×30d = 27 kWh, fridge গড় 150W×24h×30d = 108 kWh, light 5×12W×6h×30d = 10.8 kWh — মোট প্রায় 146 kWh। Slab ভাগ করে হিসাব করলেই বোঝা যাবে কোন slab-এ কত unit পড়ল।',
+ q:[['1 unit মানে কত?','1 unit = 1 kWh — 1000W-এর যন্ত্র 1 ঘণ্টা চললে 1 unit।'],
+    ['গরমে বিল বেশি আসে কেন?','AC ও fridge বেশি সময় চলে, unit বাড়ে, আর বেশি unit মানে উপরের slab-এর বেশি rate।'],
+    ['এই হিসাব কি চূড়ান্ত?','না, প্রাথমিক ধারণা। আসল বিল বিতরণ কোম্পানির meter reading ও চলতি tariff অনুযায়ী হয় — যাচাই করে নিবেন।']]},
+cable:{h:'Cable size ও voltage drop হিসাব — কত mm² তার লাগবে',
+ p:'শুধু ampere দেখে তার বাছলে হবে না: load current, দৈর্ঘ্য, installation পদ্ধতি আর voltage drop — সব মিলিয়ে size ঠিক হয়। তার ছোট হলে গরম হবে, voltage কমবে, ঝুঁকি বাড়বে।',
+ f:['I (1-phase) = P ÷ (V × PF)','I (3-phase) = P ÷ (√3 × V × PF)','Voltage drop ΔV (1-phase) = 2 × I × L × ρ ÷ A (ρ তামা ≈ 0.0172 Ω·mm²/m, L একদিকের দৈর্ঘ্য m, A mm²)','%Drop = ΔV ÷ V × 100'],
+ e:'উদাহরণ 1 (cable): 5 kW, 400V 3-phase, PF 0.9 হলে I = 5000 ÷ (1.732 × 400 × 0.9) = 8.02 A। 50m দূরত্বে drop-এর হিসেবে দরকারি area প্রায় 0.69 mm² — অর্থাৎ এখানে drop নয়, ampacity (তার কত ampere নিতে পারে) ও ন্যূনতম size-ই size ঠিক করবে। Manufacturer-এর ampacity table যাচাই করে নিবেন। উদাহরণ 2 (voltage drop): 20 A, 30m (একদিক), 2.5 mm² তামা, 230V হলে ΔV = 2 × 20 × 30 × 0.0172 ÷ 2.5 = 8.26 V, অর্থাৎ 3.59% drop।',
+ q:[['AC-র জন্য 2.5 mm² চলবে?','AC-র tonnage, current আর দৈর্ঘ্যের ওপর নির্ভর করে — উপরে হিসাব করে দেখুন, অনুমানে বসাবেন না।'],
+    ['Voltage drop বেশি হলে কী হয়?','Motor/AC ঠিকমতো start নাও হতে পারে, light dim হতে পারে, তারে energy নষ্ট হয়। সমাধান বড় size-এর তার বা কম দৈর্ঘ্য।'],
+    ['তামা নাকি aluminium?','একই current-এ aluminium-এ বড় size লাগে। কোনটা ব্যবহার করবেন তা installation ও বাজেট দেখে, ampacity table যাচাই করে নিবেন।']]},
+battery:{h:'IPS / battery backup হিসাব — কত VA, কত Ah লাগবে',
+ p:'Load shedding-এ fan-light চালাতে IPS ছোট হলে trip করবে, বড় হলে টাকা নষ্ট। মোট load (W), backup কত ঘণ্টা চান, battery কত volt — এই তিনটা জানলেই VA আর Ah বের হয়।',
+ f:['IPS VA = মোট Load (W) ÷ PF','Battery Ah = Load (W) × backup (ঘণ্টা) ÷ (battery V × DoD × inverter efficiency)'],
+ e:'উদাহরণ: 4 fan (75W করে) 300W + 6 LED (12W) 72W + TV 80W + router 10W = 462W। PF 0.8 ধরলে VA = 462 ÷ 0.8 = 578 VA, তাই পরের পাওয়া size 800 VA class। 4 ঘণ্টা backup, 12V battery, DoD 0.5 (lead-acid-এর আয়ুর জন্য), efficiency 0.85 ধরলে Ah = 462 × 4 ÷ (12 × 0.5 × 0.85) = 362 Ah। বাজারে পাওয়া battery size যাচাই করে নিবেন।',
+ q:[['Fridge IPS-এ চলবে?','Fridge start-এর সময় surge current অনেক বেশি নেয় — IPS-এর surge VA যাচাই করে নিবেন, শুধু running watt দেখলে হবে না।'],
+    ['Ah বাড়ালে কী হয়?','একই load-এ backup ঘণ্টা বাড়ে। তবে charger-এর ক্ষমতা আর charging time-ও মিলিয়ে দেখতে হয়।'],
+    ['DoD 50% কেন?','Lead-acid battery প্রতিবার পুরো discharge করলে আয়ু কমে; অর্ধেক ব্যবহার ধরে হিসাব করলে battery বেশিদিন টেকে।']]},
+solarpv:{h:'Rooftop solar sizing — কত kW panel লাগবে',
+ p:'ছাদে solar বসানোর আগে দৈনিক কত unit (kWh) লাগে সেটা জানতে হয় — বিদ্যুৎ বিল থেকেই পাওয়া যায়। তারপর রোদের ঘণ্টা (peak sun hour) আর system efficiency দিয়ে panel-এর kW বের হয়।',
+ f:['Panel kW = দৈনিক kWh ÷ (peak sun hour × system efficiency)','Battery Ah = backup Wh ÷ (V × DoD × efficiency)','Payback (বছর) = মোট খরচ ÷ (বছরে উৎপাদন kWh × tariff)'],
+ e:'উদাহরণ: দৈনিক 10 kWh, peak sun hour 4.5 (জায়গা ও মৌসুম অনুযায়ী বদলায় — যাচাই করে নিবেন), efficiency 0.75 ধরলে kW = 10 ÷ (4.5 × 0.75) = 2.96, অর্থাৎ প্রায় 3 kW system। বাংলাদেশে সাধারণত দক্ষিণমুখী ছাদে panel ভালো কাজ করে, ছায়া আছে কিনা দেখে নিবেন।',
+ q:[['Net metering-এ কত credit পাওয়া যায়?','WattWise-এর হিসেবে export credit 90% ধরা হয়; চলতি নিয়ম বিতরণ কোম্পানি থেকে যাচাই করে নিবেন।'],
+    ['বর্ষায় generation কমে?','হ্যাঁ, মেঘলা দিনে উৎপাদন কমে — sizing-এর সময় মৌসুমের গড় ধরে হিসাব করা ভালো।'],
+    ['On-grid নাকি hybrid?','On-grid-এ battery নেই, load shedding-এ backup পাবেন না। Hybrid-এ battery থাকে বলে backup মেলে, খরচও বেশি।']]}
+};
+function landingHtml(page){
+  var L=LANDING[page];if(!L)return '';
+  var h='<section class="card" style="margin-top:16px"><h2>'+esc(L.h)+'</h2><p>'+esc(L.p)+'</p>';
+  h+='<h3>Formula</h3><ol class="mathslist">'+L.f.map(function(x){return '<li><code>'+esc(x)+'</code></li>';}).join('')+'</ol>';
+  h+='<h3>উদাহরণ</h3><p>'+esc(L.e)+'</p>';
+  h+='<h3>সাধারণ প্রশ্ন</h3>'+L.q.map(function(q){return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('');
+  h+='<p style="color:var(--muted)">হিসাব প্রাথমিক ধারণার জন্য — বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p></section>';
+  return h;
+}
+
 function calcExtras(page){
   var idx=TOOL_ORDER.indexOf(page);
   var prev=TOOL_ORDER[idx-1],next=TOOL_ORDER[idx+1];
   var h='<nav class="prevnext" aria-label="আগের পরের calculator">'+
     (prev?'<a class="pn" href="'+pathFor(prev)+'" data-go="'+prev+'">← আগের: '+TOOLS[prev].n+'</a>':'<span></span>')+
     (next?'<a class="pn" href="'+pathFor(next)+'" data-go="'+next+'">পরের: '+TOOLS[next].n+' →</a>':'<span></span>')+'</nav>';
+  h+=landingHtml(page);
   h+='<div class="mathsbar"><a class="btn primary" href="'+pathFor('maths:'+page)+'" data-go="maths:'+page+'">📐 এই হিসাবের গণিত / Formula দেখুন</a></div>';
   return h;
 }
@@ -1818,3 +1862,6 @@ applyTheme();
 seedHistory();
 render();
 document.body.classList.add('ww-ready');
+
+/* Footer author credit (all pages) */
+(function(){try{var f=document.querySelector('footer.sitefoot .inner');if(f&&f.innerHTML.indexOf('Built by Waiz')<0){var d=document.createElement('div');d.style.cssText='margin-top:8px;font-size:13px';d.innerHTML='Built by <a href="https://wkazisan.pro.bd" target="_blank" rel="noopener noreferrer">Waiz Kuruni Ahmed Zisan (wkazisan)</a> — Diploma Electrical Engineer, Bangladesh';f.appendChild(d);}}catch(e){}})();
