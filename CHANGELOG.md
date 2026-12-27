@@ -1,5 +1,12 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-27 — SEO fixes (codename titles, og PNG, schema, redirect)
+
+- Fixed prerender metadata parsing to accept double-quoted module metadata: 14 calculator pages (and their maths pages) no longer show codenames (phasebal, motor, solarpv…) in title/meta description; llms.txt names/descriptions fixed too.
+- Maths pages now have unique meta descriptions per calculator instead of one shared text.
+- Guide Article JSON-LD now includes datePublished, dateModified, image and publisher.
+- og:image/twitter:image now point to a real PNG (/assets/og-image.png, 1200×630, served via api/og-image.js) because social crawlers do not render SVG previews.
+- Old-domain redirect (wkazisan.pro.bd/wattwise/…) now keeps the path instead of sending every deep link to the homepage.
 ## 2026-12-27 — Verification files
 
 - Added Gridinsoft and Yandex site verification files.

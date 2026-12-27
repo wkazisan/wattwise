@@ -26,9 +26,12 @@ import { readdirSync } from "node:fs";
 for (const f of readdirSync(join(root,"assets/js/modules"))) {
   if (!f.endsWith(".js") || f.startsWith("_") || f==="registry.js") continue;
   const src = readFileSync(join(root,"assets/js/modules",f),"utf8");
-  const id = src.match(/id:\s*'(\w+)'/)?.[1];
-  const n = src.match(/name:\s*'([^']+)'/)?.[1] || src.match(/n:\s*'([^']+)'/)?.[1];
-  const d = src.match(/desc:\s*'([^']+)'/)?.[1] || src.match(/d:\s*'([^']+)'/)?.[1];
+  // Modules use single OR double quotes for metadata — accept both,
+  // otherwise name/desc fall back to the codename id (SEO title bug).
+  const q = (key) => src.match(new RegExp(key + ":\\s*(['\"])((?:(?!\\1).)+)\\1"))?.[2];
+  const id = q("id");
+  const n = q("name") || q("n");
+  const d = q("desc") || q("d");
   if (id && slugs[id]) { if (n && !names[id]) names[id]=n; if (d && !descs[id]) descs[id]=d; }
 }
 const toolIds = Object.keys(slugs);
@@ -50,6 +53,10 @@ function schema(route) {
   if (route.guide) {
     graph.push({"@type":"Article",headline:route.guide.t,description:route.guide.d,inLanguage:"bn",
       mainEntityOfPage:SITE+route.path,
+      datePublished:"2026-12-20",dateModified:"2026-12-27",
+      image:SITE+"/assets/og-image.png",
+      publisher:{"@type":"Organization",name:"WattWise",url:SITE+"/",
+        logo:{"@type":"ImageObject",url:SITE+"/assets/og-image.png"}},
       author:{"@id":"https://wkazisan.pro.bd/#person"}});
     graph.push({"@type":"FAQPage",mainEntity:route.guide.faq.map(q=>(
       {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});
@@ -166,7 +173,7 @@ for (const id of toolIds) {
   routes.push({path:"/"+slugs[id],h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc:d+" ফ্রি, রেজিস্ট্রেশন ছাড়াই।"});
   routes.push({path:"/"+slugs[id]+"/maths",h1:name+" — গণিত ও Formula",
     title:`${name} — গণিত ও Formula | WattWise`,
-    desc:"Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।"});
+    desc:`${name}-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। ${d}`});
 }
 for (const g of GUIDES) routes.push({path:"/guides/"+g.slug,h1:g.t,title:g.t+" | WattWise Guide",desc:g.d,guide:g,
   body:g.body.map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")+
@@ -180,7 +187,7 @@ for (const r of routes) {
   writeFileSync(out, render(r)); count++;
 }
 // Sitemap + llms from the same route list
-const today = "2026-12-20";
+const today = "2026-12-27";
 writeFileSync(join(root,"sitemap.xml"),
  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
  routes.map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") +

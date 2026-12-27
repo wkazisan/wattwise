@@ -5,17 +5,17 @@
 <script>
 /* পুরনো ঠিকানা wkazisan.pro.bd/wattwise থেকে নতুন domain-এ redirect */
 if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattwise") === 0) {
-  location.replace("https://wattwise.asf.sale/" + location.search + location.hash);
+  var p=location.pathname.replace(/^\/wattwise\/?/,"/");location.replace("https://wattwise.asf.sale"+p+location.search+location.hash);
 }
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>relay — গণিত ও Formula | WattWise</title>
-<meta name="description" content="Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।">
-<meta property="og:title" content="relay — গণিত ও Formula | WattWise">
-<meta property="og:description" content="Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।">
+<title>Protection Coordination ও Relay — গণিত ও Formula | WattWise</title>
+<meta name="description" content="Protection Coordination ও Relay-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।">
+<meta property="og:title" content="Protection Coordination ও Relay — গণিত ও Formula | WattWise">
+<meta property="og:description" content="Protection Coordination ও Relay-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow">
@@ -27,15 +27,15 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta property="og:url" content="https://wattwise.asf.sale/protection-coordination-relay-calculator/maths">
 <meta property="og:site_name" content="WattWise">
 <meta property="og:locale" content="bn_BD">
-<meta property="og:image" content="https://wattwise.asf.sale/assets/og-image.svg">
+<meta property="og:image" content="https://wattwise.asf.sale/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WattWise — ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে; 22 calculator, beta v0.30">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="relay — গণিত ও Formula | WattWise">
-<meta name="twitter:image" content="https://wattwise.asf.sale/assets/og-image.svg">
-<meta name="twitter:description" content="Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।">
-<script type="application/ld+json" id="ww-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wkazisan.pro.bd/#person","name":"Waiz Kuruni Ahmed Zisan","alternateName":["Ahmed Zisan","Engineer Zisan","ইঞ্জিনিয়ার জিসান","আহম্মেদ জিসান","ওয়াইজ কুরুনি আহম্মেদ জিসান","wkazisan"],"url":"https://wkazisan.pro.bd","sameAs":["https://wkazisan.pro.bd","https://wkazisan.ami.bd","https://wattwise.asf.sale","https://github.com/wkazisan","https://www.linkedin.com/in/wkazisan","https://www.facebook.com/feo.y.hermoso"]},{"@type":"WebSite","@id":"https://wattwise.asf.sale/#website","name":"WattWise","url":"https://wattwise.asf.sale/","inLanguage":"bn","publisher":{"@id":"https://wkazisan.pro.bd/#person"}},{"@type":"WebApplication","@id":"https://wattwise.asf.sale/#app","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@id":"https://wkazisan.pro.bd/#person"},"creator":{"@id":"https://wkazisan.pro.bd/#person"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://wattwise.asf.sale/"},{"@type":"ListItem","position":2,"name":"relay — গণিত ও Formula","item":"https://wattwise.asf.sale/protection-coordination-relay-calculator/maths"}]}]}</script>
+<meta name="twitter:title" content="Protection Coordination ও Relay — গণিত ও Formula | WattWise">
+<meta name="twitter:image" content="https://wattwise.asf.sale/assets/og-image.png">
+<meta name="twitter:description" content="Protection Coordination ও Relay-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।">
+<script type="application/ld+json" id="ww-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wkazisan.pro.bd/#person","name":"Waiz Kuruni Ahmed Zisan","alternateName":["Ahmed Zisan","Engineer Zisan","ইঞ্জিনিয়ার জিসান","আহম্মেদ জিসান","ওয়াইজ কুরুনি আহম্মেদ জিসান","wkazisan"],"url":"https://wkazisan.pro.bd","sameAs":["https://wkazisan.pro.bd","https://wkazisan.ami.bd","https://wattwise.asf.sale","https://github.com/wkazisan","https://www.linkedin.com/in/wkazisan","https://www.facebook.com/feo.y.hermoso"]},{"@type":"WebSite","@id":"https://wattwise.asf.sale/#website","name":"WattWise","url":"https://wattwise.asf.sale/","inLanguage":"bn","publisher":{"@id":"https://wkazisan.pro.bd/#person"}},{"@type":"WebApplication","@id":"https://wattwise.asf.sale/#app","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@id":"https://wkazisan.pro.bd/#person"},"creator":{"@id":"https://wkazisan.pro.bd/#person"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://wattwise.asf.sale/"},{"@type":"ListItem","position":2,"name":"Protection Coordination ও Relay — গণিত ও Formula","item":"https://wattwise.asf.sale/protection-coordination-relay-calculator/maths"}]}]}</script>
 <meta name="theme-color" content="#0B6E4F">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">

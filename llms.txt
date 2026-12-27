@@ -11,20 +11,20 @@
 - [PF / PFI Calculator](https://wattwise.asf.sale/pf-pfi-calculator): Power factor বাড়াতে কত kVAr capacitor, কয়টা step, surcharge কত।
 - [Transformer](https://wattwise.asf.sale/transformer-calculator): Load থেকে kVA, HT/LT current, loading আর substation লাগবে কিনা।
 - [Basic Tools](https://wattwise.asf.sale/basic-tools-calculator): kW → Ampere, HP → kW, Ohm-এর সূত্র, kWh — রোজকার ছোট হিসাব।
-- [phasebal](https://wattwise.asf.sale/phase-balancing-calculator): 
-- [motor](https://wattwise.asf.sale/motor-calculator): 
-- [battery](https://wattwise.asf.sale/ups-ips-battery-calculator): 
-- [generator](https://wattwise.asf.sale/generator-calculator): 
-- [solarpv](https://wattwise.asf.sale/solar-pv-calculator): 
-- [irtest](https://wattwise.asf.sale/ir-test-calculator): 
-- [maintenance](https://wattwise.asf.sale/maintenance-checklist-calculator): 
-- [shortcircuit](https://wattwise.asf.sale/short-circuit-calculator): 
-- [relay](https://wattwise.asf.sale/protection-coordination-relay-calculator): 
-- [safety](https://wattwise.asf.sale/safety-calculator): 
-- [electronics](https://wattwise.asf.sale/electronics-study-tools-calculator): 
-- [lps](https://wattwise.asf.sale/lightning-lps-calculator): 
-- [busbar](https://wattwise.asf.sale/busbar-calculator): 
-- [wiringref](https://wattwise.asf.sale/wiring-quick-reference-calculator): 
+- [Phase Balancing](https://wattwise.asf.sale/phase-balancing-calculator): R/Y/B তিন phase-এর load দিলে imbalance %, neutral current আর কোন phase থেকে load সরাতে হবে।
+- [Motor Calculator](https://wattwise.asf.sale/motor-calculator): HP দিলে FLC, starting current, torque, RPM/slip, starter, contactor, overload আর VFD rating ও affinity saving।
+- [UPS/IPS ও Battery](https://wattwise.asf.sale/ups-ips-battery-calculator): Load/backup থেকে IPS VA, motor surge, battery Ah, series/parallel, DoD, C-rate, runtime আর charging time।
+- [Generator Sizing](https://wattwise.asf.sale/generator-calculator): Load আর সবচেয়ে বড় motor থেকে generator kVA, ATS/changeover rating আর loading %।
+- [Solar PV Sizing](https://wattwise.asf.sale/solar-pv-calculator): দৈনিক unit থেকে panel kWp, panel সংখ্যা, battery, net metering আর payback-এর ধারণা।
+- [IR Test Evaluator](https://wattwise.asf.sale/ir-test-calculator): Insulation resistance (MΩ) reading থেকে pass/fail, DAR, 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।
+- [Maintenance Checklist](https://wattwise.asf.sale/maintenance-checklist-calculator): Generator/substation-এর running hour থেকে কোন কাজ due, তার তালিকা।
+- [Short-Circuit / Fault Level](https://wattwise.asf.sale/short-circuit-calculator): Transformer kVA আর %Z থেকে fault kA, breaker breaking capacity আর তারের adiabatic size।
+- [Protection Coordination ও Relay](https://wattwise.asf.sale/protection-coordination-relay-calculator): Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।
+- [Safety — Arc Flash / LPS / Fire](https://wattwise.asf.sale/safety-calculator): Fault level থেকে arc-flash ঝুঁকির ধারণা, বজ্র সুরক্ষা আর আগুনের প্রাথমিক যাচাই।
+- [Electronics Study Tools](https://wattwise.asf.sale/electronics-study-tools-calculator): Diode, BJT bias, op-amp gain আর resistor colour code।
+- [Lightning / LPS](https://wattwise.asf.sale/lightning-lps-calculator): Risk assessment, rolling sphere, mesh, down conductor, SPD coordination আর BNBC earth লক্ষ্য।
+- [Busbar Sizing](https://wattwise.asf.sale/busbar-calculator): Current থেকে panel-এর busbar কত mm × কত mm লাগবে — তামা/অ্যালুমিনিয়াম, প্রতি phase-এ কয়টা bar।
+- [Wiring Quick Reference](https://wattwise.asf.sale/wiring-quick-reference-calculator): Subcircuit limit, service cable, সুইচ-সকেটের উচ্চতা, fan capacitor, pole burial — বাসা wiring-এর রোজকার মান এক page-এ।
 
 ## Guides (Bangla)
 - [বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab, demand charge ও VAT](https://wattwise.asf.sale/guides/electricity-bill-bangladesh): LT-A slab, lifeline, demand charge, মিটার ভাড়া, VAT ও prepaid recharge কীভাবে বিলে যোগ হয়।

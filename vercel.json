@@ -9,6 +9,10 @@
   ],
   "rewrites": [
     {
+      "source": "/assets/og-image.png",
+      "destination": "/api/og-image"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
