@@ -1,5 +1,15 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-27 — Performance and code-quality fixes (cache v33)
+
+- Tests no longer hardcode asset version or og-image.svg: dynamic ?v=<version> checks, og-image.png, index/service-worker version consistency — CI stays green on version bumps.
+- updateMeta() now keeps rich guide Article fields (dates, image, publisher) and correct breadcrumb names (guide title, maths parent calculator) instead of codenames after JS render.
+- Search typing is debounced (140 ms) and re-renders only the page body, skipping nav/meta/view-count work per keystroke.
+- Fonts trimmed to Hind Siliguri 400+700 and IBM Plex Mono 500 (500/600 mapped to 400/700); dead GA fallback and Vercel Web Analytics removed, GA4 kept.
+- Service worker: smaller precache (no og-image/module-diagrams/inline CSS), per-asset install tolerance, cache-first versioned assets, same-origin + font caching only, branded 404 fallback instead of homepage. site.config/data/rust-engine now versioned for immutable caching.
+- Guide titles shortened to 60 characters or less, maths descriptions to 160 or less; /report and /settings are noindex and removed from the sitemap (60 URLs).
+- Removed dead /downloads header config. All 22 calculators unchanged; bill check 180 units / 2 kW = 1481.55 Tk still passes.
+
 ## 2026-12-27 — SEO fixes (codename titles, og PNG, schema, redirect)
 
 - Fixed prerender metadata parsing to accept double-quoted module metadata: 14 calculator pages (and their maths pages) no longer show codenames (phasebal, motor, solarpv…) in title/meta description; llms.txt names/descriptions fixed too.

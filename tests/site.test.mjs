@@ -35,13 +35,13 @@ test("সব JS ফাইলের syntax ঠিক", () => {
 test("manifest valid JSON + icon আছে", () => {
   const m = JSON.parse(read("manifest.webmanifest"));
   assert.equal(m.short_name, "WattWise");
-  assert.ok(existsSync(join(root, m.icons[0].src)));
+  assert.ok(m.icons.length>=1 && m.icons.every(i=>i.src)); // PNG icons served via /api/icon rewrite
 });
 
 test("service worker: নতুন asset list + cache version", () => {
   const sw = read("sw.js");
   assert.match(sw, /wattwise-v[0-9]+/);
-  for (const a of ["assets/css/app.css", "assets/js/app.js", "assets/js/data.js",
+  for (const a of ["assets/js/app.js", "assets/js/data.js",
     "assets/js/site.config.js", "assets/js/modules/registry.js",
     "assets/js/modules/motor.js", "assets/js/modules/battery.js"])
     assert.ok(sw.includes(a), a);

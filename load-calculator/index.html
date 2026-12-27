@@ -47,7 +47,7 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="high" href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0vQVKxGv.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwTs5juQtsyLLR5jN4cxBEoTJzaxw.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0uYVKw.woff2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&family=IBM+Plex+Mono:wght@500&display=optional">
 <script>
 /* Theme: Auto = device অনুযায়ী, manual Light/Dark localStorage-এ থাকে; paint-এর আগেই বসে */
 (function(){var pref='auto';try{pref=localStorage.getItem('ww-theme')||'auto';}catch(e){}
@@ -99,13 +99,13 @@ svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wid
 /* ---------- shell ---------- */
 .shell{display:flex;min-height:100vh}
 .sidebar{width:252px;flex:none;background:var(--navy);color:#c7d6ea;position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 28px;scrollbar-width:thin}
-.sidebar .grp{font-size:12.5px;font-weight:600;color:#7e97b8;margin:20px 10px 7px;letter-spacing:.02em}
+.sidebar .grp{font-size:12.5px;font-weight:700;color:#7e97b8;margin:20px 10px 7px;letter-spacing:.02em}
 .sidebar .grp:first-child{margin-top:2px}
 .navitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:#c7d6ea;
-  padding:9px 10px;border-radius:10px;font-size:15.5px;font-weight:500;min-height:42px}
+  padding:9px 10px;border-radius:10px;font-size:15.5px;font-weight:400;min-height:42px}
 .navitem:hover{background:var(--navy2);color:#fff}
 .navitem.on{background:var(--amber);color:#1c1400;font-weight:700}
-.navitem .badge{margin-left:auto;background:var(--navy2);color:#9db4d0;font-size:12px;font-weight:600;border-radius:20px;padding:0 8px;line-height:20px}
+.navitem .badge{margin-left:auto;background:var(--navy2);color:#9db4d0;font-size:12px;font-weight:700;border-radius:20px;padding:0 8px;line-height:20px}
 .navitem.on .badge{background:rgba(0,0,0,.16);color:#1c1400}
 main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1240px;margin:0 auto;width:100%}
 .bottomnav{display:none}
@@ -117,7 +117,7 @@ main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1240px;margin:0 auto;wi
 .phead .sub{color:var(--muted);margin-top:3px;font-size:15px}
 .phead .acts{display:flex;gap:9px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:11px;padding:8px 15px;font-weight:600;font-size:15px;min-height:42px}
+  border-radius:11px;padding:8px 15px;font-weight:700;font-size:15px;min-height:42px}
 .btn:hover{border-color:var(--muted)}
 .btn svg.ic{width:18px;height:18px}
 .btn.clear{border-color:var(--red);color:var(--red);background:var(--red-bg)}
@@ -138,8 +138,8 @@ main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1240px;margin:0 auto;wi
 .sw{width:15px;height:15px;border-radius:4px;border:1px solid var(--line);display:inline-block}
 
 .field{margin-bottom:14px}
-.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
-.field .unit{color:var(--muted);font-weight:500}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:5px}
+.field .unit{color:var(--muted);font-weight:400}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 input[type=number],input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:11px;
@@ -155,8 +155,8 @@ input::placeholder{color:var(--muted);opacity:.65}
 .approw .src{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3}
 .approw .tot{min-height:46px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;
   background:var(--green-bg);border-radius:11px;padding:3px 11px;font-weight:700;font-size:16px}
-.approw .tot small{font-size:11px;color:var(--muted);font-weight:500;line-height:1}
-.rowhead{display:grid;grid-template-columns:minmax(0,1.7fr) 78px 104px 92px 38px;gap:9px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.approw .tot small{font-size:11px;color:var(--muted);font-weight:400;line-height:1}
+.rowhead{display:grid;grid-template-columns:minmax(0,1.7fr) 78px 104px 92px 38px;gap:9px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .rowhead div:last-child{visibility:hidden}
 .iconbtn{width:38px;height:46px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;color:var(--muted);
   display:flex;align-items:center;justify-content:center}
@@ -166,7 +166,7 @@ input::placeholder{color:var(--muted);opacity:.65}
 
 /* ---------- result card ---------- */
 .result{background:var(--result-bg);color:var(--result-ink);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.result .rlabel{font-size:13px;font-weight:600;color:var(--result-muted);letter-spacing:.02em}
+.result .rlabel{font-size:13px;font-weight:700;color:var(--result-muted);letter-spacing:.02em}
 .result .big{font-size:29px;font-weight:700;line-height:1.3;margin:4px 0 2px}
 .result .big .amber{color:var(--amber)}
 .result .bigsmall{color:var(--result-muted);font-size:14.5px}
@@ -177,7 +177,7 @@ input::placeholder{color:var(--muted);opacity:.65}
 .stat{background:var(--result-card);border:1px solid var(--result-line);border-radius:12px;padding:10px 13px;min-width:0}
 .stat .l{font-size:12.5px;color:var(--result-muted);line-height:1.35}
 .stat .v{font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
-.stat .v small{font-size:13px;color:var(--result-muted);font-weight:500}
+.stat .v small{font-size:13px;color:var(--result-muted);font-weight:400}
 .stat.hl{border-color:var(--amber)}
 .stat.hl .v{color:var(--amber)}
 .secttl{font-size:14px;font-weight:700;color:var(--amber);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
@@ -243,7 +243,7 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
 .pill.p3{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
 .pill.amber{background:rgba(245,179,1,.18);color:var(--amber-ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 16px;font-weight:600;font-size:14.5px;min-height:40px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 16px;font-weight:700;font-size:14.5px;min-height:40px}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sect{font-size:19px;font-weight:700;margin:26px 0 13px}
 .sect:first-child{margin-top:0}
@@ -261,7 +261,7 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
 .tbl th{text-align:left;color:var(--muted);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line)}
 .tbl td{padding:8px 10px;border-bottom:1px solid var(--line)}
 .tbl tr:last-child td{border-bottom:0}
-.tbl .num{text-align:right;font-weight:600;white-space:nowrap}
+.tbl .num{text-align:right;font-weight:700;white-space:nowrap}
 .tbl th.num{text-align:right}
 
 /* DB visual + wall */
@@ -288,7 +288,7 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
 .repitem h3{font-size:17px;display:flex;align-items:center;gap:9px}
 .repitem ul{margin:9px 0 0;padding-left:19px;color:var(--muted);font-size:14.5px}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--navy);color:#fff;border:1px solid var(--result-line);border-radius:13px;padding:12px 19px;font-weight:600;font-size:15px;
+  background:var(--navy);color:#fff;border:1px solid var(--result-line);border-radius:13px;padding:12px 19px;font-weight:700;font-size:15px;
   opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* no fade: prerendered page and hydrated page must look identical, no dim flash */
@@ -308,7 +308,7 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
   .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);
     padding:7px 6px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottomnav button{flex:1;background:none;border:0;color:#93a7c0;display:flex;flex-direction:column;align-items:center;gap:2px;
-    font-size:11.5px;font-weight:600;padding:6px 2px;border-radius:11px;min-height:52px;position:relative}
+    font-size:11.5px;font-weight:700;padding:6px 2px;border-radius:11px;min-height:52px;position:relative}
   .bottomnav button.on{color:var(--amber)}
   .bottomnav .dotn{position:absolute;top:3px;right:calc(50% - 20px);background:var(--amber);color:#1c1400;font-size:10.5px;
     font-weight:700;border-radius:12px;min-width:18px;line-height:18px;padding:0 4px}
@@ -324,7 +324,7 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
   .approw .c-del{justify-self:end}
   .approw .c-tot .tot{align-items:center}
   .rowhead{display:none}
-  .approw .mini{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px}
+  .approw .mini{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:3px}
   .statstrip{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .statstrip .n{font-size:22px}
   .statstrip .s{padding:12px}
@@ -358,11 +358,11 @@ details.steps .body .mono{color:var(--ink);background:var(--card2);border:1px so
 
 /* ---------- নতুন design (15 Dec 2026) ---------- */
 .trustline{display:inline-block;background:var(--green-bg);color:var(--green);border-radius:999px;
-  padding:1px 10px;font-size:12.5px;font-weight:600;margin-left:4px}
+  padding:1px 10px;font-size:12.5px;font-weight:700;margin-left:4px}
 .result .bigtotal{font-size:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-  padding:7px 15px;font-weight:600;font-size:14.5px;min-height:40px}
+  padding:7px 15px;font-weight:700;font-size:14.5px;min-height:40px}
 .chip.on{background:var(--amber);border-color:var(--amber);color:#1c1400}
 a.btn{text-decoration:none}
 
@@ -384,7 +384,7 @@ a.btn{text-decoration:none}
 .brand b{display:block;font-size:23px;line-height:1.1;color:var(--ink)}
 .brand small{display:block;color:var(--muted);font-size:12px}
 .topnav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.tnav{background:none;border:0;color:#3c4a42;font-size:16px;font-weight:500;padding:9px 15px;border-radius:999px;min-height:42px}
+.tnav{background:none;border:0;color:#3c4a42;font-size:16px;font-weight:400;padding:9px 15px;border-radius:999px;min-height:42px}
 .tnav:hover{background:var(--green-bg)}
 .tnav.on{background:var(--green-bg);color:var(--green);font-weight:700}
 .tnav .badge{background:var(--green);color:#fff;font-size:12px;border-radius:20px;padding:0 8px;margin-left:5px}
@@ -442,8 +442,8 @@ main{max-width:1400px;padding:26px 30px 60px}
 .check .dot{background:var(--green-bg);color:var(--green)}
 .check.ok .dot{background:var(--green);color:#fff}
 .racts .btn.ghost{background:#fff;border-color:var(--result-line);color:var(--ink)}
-.preset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;font-weight:600;color:var(--muted)}
-.preset button{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink)}
+.preset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;font-weight:700;color:var(--muted)}
+.preset button{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--ink)}
 .preset button:hover{background:var(--green-bg);border-color:var(--green)}
 .pagewrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 .sidepanel{display:flex;flex-direction:column;gap:16px;position:sticky;top:92px}
@@ -577,7 +577,7 @@ main{max-width:1120px;padding:26px 16px 70px}
 .chip{background:var(--card);color:var(--ink)}
 .chip.on{background:var(--green);border-color:var(--green);color:#fff}
 :root[data-theme="dark"] .chip.on{color:#04140D}
-.sect .sectn{color:var(--muted);font-size:15px;font-weight:500}
+.sect .sectn{color:var(--muted);font-size:15px;font-weight:400}
 .tool{border-radius:18px;padding:20px}
 .tool:hover{border-color:var(--green);transform:translateY(-2px)}
 .tool{transition:border-color .18s ease,transform .18s ease}
@@ -680,7 +680,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .approw .c-watt{grid-area:watt;min-width:0}
 .approw .c-tot{grid-area:tot;min-width:0}
 .approw .c-del{grid-area:del;justify-self:end}
-.approw .mini{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.approw .mini{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:3px}
 .approw select,.approw input{width:100%;min-width:0}
 .approw .tot{align-items:center;white-space:nowrap}
 .rowhead{display:none}
@@ -694,7 +694,7 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
    --text/--surface/--border do not exist and rendered labels black-on-black
    (transformer SVG) and white-on-white (PLC box in dark theme) */
 .compcard{max-width:900px;overflow:hidden}.compsvg{width:100%;height:auto;display:block}
-.compsvg text{fill:var(--ink);font-size:15px;font-weight:600;pointer-events:none}
+.compsvg text{fill:var(--ink);font-size:15px;font-weight:700;pointer-events:none}
 .comp-tank,.comp-box{fill:var(--card2);stroke:var(--line);stroke-width:2}
 .comp-core{fill:#f3c969;stroke:#9a6b00;stroke-width:3}
 .compsvg .comp-core-label{fill:#3a2a00}
@@ -720,40 +720,48 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 img,svg{max-width:100%}
 
 </style>
+<!-- Google Analytics (GA4), loaded after page load so it never competes with first paint -->
+<script>
+window.__wwGa=true;
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-HRP9H85QVR');
+window.addEventListener('load',function(){var load=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HRP9H85QVR';document.head.appendChild(s);};if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1000);});
+</script>
 </head>
 <body>
 <div class="shell">
   <nav class="sidebar" id="sidebar" aria-label="মূল মেনু"><div class="topbar"><button class="brand" data-go="home"><span class="blogo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg></span><span><b>WattWise</b><small>বাংলাদেশের Electrical Calculator</small></span></button><nav class="topnav" aria-label="প্রধান মেনু"><button class="tnav" data-go="home">হোম</button><button class="tnav" data-go="library">সব Calculator</button><span class="dd"><button class="tnav" data-act="toggledd" aria-haspopup="true">বিভাগ ▼</button><span class="ddmenu" id="elecdd" hidden=""><button data-homecat="বাসা ও বিল">🏠 বাসা ও বিল <b>5</b></button><button data-homecat="Energy ও ব্যাকআপ">⚡ Energy ও ব্যাকআপ <b>5</b></button><button data-homecat="শিল্প ও সেফটি">🏭 শিল্প ও সেফটি <b>8</b></button><button data-homecat="Line ও Power System">🔌 Line ও Power System <b>2</b></button><button data-homecat="Study Tools">📚 Study Tools <b>2</b></button></span></span><span class="dd"><button class="tnav" data-act="toggledd2" aria-haspopup="true">আরো ▼</button><span class="ddmenu" id="moredd" hidden=""><button data-go="report">Report</button><button data-go="reference">Reference</button><button data-go="settings">Settings</button><button data-go="components">Interactive Components</button><button data-go="guides">Guide ও লেখা</button><div class="themerow" role="group" aria-label="Theme"><span>Theme</span><button data-theme-choice="auto" class="on">Auto</button><button data-theme-choice="light" class="">Light</button><button data-theme-choice="dark" class="">Dark</button></div></span></span></nav><div class="topsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20.5 20.5-4.7-4.7"></path></svg><input type="text" id="navq" placeholder="Calculator খুঁজুন…" aria-label="Calculator খুঁজুন"><kbd>Ctrl K</kbd></div><button class="themebtn" data-act="themetoggle" aria-label="গাঢ় (Dark) theme চালু করুন" title="Dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg></button></div></nav>
   <main id="page"><div class="fade"><div id="viewcount" style="text-align:right;color:var(--muted,#888);font-size:13px;margin-bottom:6px;min-height:18px">👁 … বার দেখা</div><div class="pagewrap"><div class="pagemain"><div class="phead"><button class="btn backbtn" data-go="library" aria-label="ফিরে যান"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6.5 4.5 12 10 17.5"></path></svg></button><div class="tt"><h1>Load Calculator</h1><p class="sub">আগে থেকে কিছু বসানো নেই — আপনার যন্ত্র select করুন, গড় watt নিজে আসবে, চাইলে বদলে নিন। <span class="trustline">সূত্র: BNBC Table 8.1.16 · যাচাই ১৪ ডিসেম্বর ২০২৬</span></p></div></div><div class="legend"><span><span class="sw" style="background:var(--select-bg)"></span>Select করুন</span><span><span class="sw" style="background:var(--input-bg)"></span>নিজে লিখুন</span><span><span class="sw" style="background:var(--green-bg)"></span>নিজে হিসাব হবে</span></div><div class="workspace"><div class="card"><h2>যন্ত্রের তালিকা</h2><p class="hint">Select করলেই BNBC/DESCO-র গড় watt বসবে। সংখ্যা লিখলেই পাশে মোট। আরেকটা load চাইলে নিচের বোতাম।</p><div class="rowhead"><div>যন্ত্র</div><div>সংখ্যা</div><div>Watt / টি</div><div style="text-align:right">মোট</div><div>x</div></div><div id="rows"><div class="approw" data-row="0"><div class="c-sel"><span class="mini">যন্ত্র</span><select data-rf="item" aria-label="যন্ত্র select করুন"><option value="">— যন্ত্র select করুন —</option><option value="0">LED বাল্ব</option><option value="1">টিউব লাইট (120 cm)</option><option value="2">সিলিং ফ্যান</option><option value="3">টেবিল ফ্যান</option><option value="4">পেডেস্টাল ফ্যান</option><option value="5">এক্সহস্ট ফ্যান</option><option value="6">AC 1 ton (split)</option><option value="7">AC 1.5 ton</option><option value="8">AC 2 ton</option><option value="9">ফ্রিজ</option><option value="10">ডিপ ফ্রিজার</option><option value="11">TV</option><option value="12">কম্পিউটার</option><option value="13">ল্যাপটপ</option><option value="14">আয়রন</option><option value="15">গিজার</option><option value="16">ওয়াশিং মেশিন</option><option value="17">মাইক্রোওয়েভ</option><option value="18">টোস্টার</option><option value="19">রাইস কুকার</option><option value="20">ব্লেন্ডার</option><option value="21">ইলেকট্রিক কেটলি</option><option value="22">পানির পাম্প 1 HP</option><option value="23">IPS (চার্জিং)</option><option value="24">সকেট পয়েন্ট 5A</option><option value="25">সকেট পয়েন্ট 15A</option><option value="26">3-pin সকেট</option><option value="27">ফটোকপিয়ার</option><option value="28">ওয়াটার পিউরিফায়ার</option><option value="29">এয়ার কুলার</option><option value="30">রুম হিটার</option><option value="31">সেলাই মেশিন</option><option value="32">অন্যান্য (নিজে লিখুন)</option></select></div><div class="c-qty"><span class="mini">সংখ্যা</span><input type="number" inputmode="numeric" data-rf="qty" value="" placeholder="সংখ্যা" aria-label="সংখ্যা"></div><div class="c-watt"><span class="mini">Watt / টি</span><input type="number" inputmode="decimal" data-rf="watt" value="" placeholder="Watt" aria-label="প্রতিটার Watt"></div><div class="c-tot"><span class="mini">মোট</span><div class="tot"><span data-rowtot="">—</span><small>Watt</small></div></div><div class="c-del"><span class="mini">&nbsp;</span><button class="iconbtn" data-act="delrow" data-i="0" aria-label="এই সারি বাদ দিন"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></div></div><button class="addrow" data-act="addrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>আরেকটা যন্ত্র যোগ করুন</button><div style="height:18px"></div><div class="frow"><div class="field"><label>তার কত লম্বা হবে <span class="unit">(মিটার)</span></label><input type="number" inputmode="decimal" data-k="length" value="" placeholder="যেমন 30"></div><div class="field"><label>Phase</label><select data-k="phase"><option value="auto" selected="">Auto — নিজে ঠিক করবে</option><option value="1">1-phase (230 V)</option><option value="3">3-phase (400 V)</option></select></div></div><div class="frow"><div class="field"><label>Demand factor <span class="unit">(0–1)</span></label><input type="number" inputmode="decimal" data-k="demand" value="0.8" placeholder="0.8" step="0.05"></div><div class="field"><label>Power factor</label><input type="number" inputmode="decimal" data-k="pf" value="0.9" placeholder="0.9" step="0.01"></div></div><p style="font-size:13.5px;color:var(--muted)">Demand factor = একসঙ্গে চলা load ÷ মোট connected load (যেমন 5,000 W-এর মধ্যে 4,000 W একসঙ্গে চললে 0.8)। Diversity factor = 1 ÷ demand factor। তার যত লম্বা, voltage তত বেশি কমে।</p></div><div class="acts calcacts"><button class="btn" data-act="example" data-pg="load"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>উদাহরণ বসান</button><button class="btn primary bigcalc" data-act="calcnow" data-pg="load">হিসাব করুন</button><button class="btn clear" data-act="clear" data-pg="load"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3a2 2 0 0 1 0-2.8L13 3.6a2 2 0 0 1 2.8 0l4.6 4.6a2 2 0 0 1 0 2.8L13 18.4"></path><path d="M7.5 10.5 14 17M5 21h16"></path></svg>রিসেট (মুছুন)</button></div><div class="resultcol"><div class="result" id="res"><div class="empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg><b>ফল এখানে আসবে</b>বামে একটা যন্ত্র select করে সংখ্যা লিখুন — মোট load, তারের size, MCB আর voltage drop এখানে নিজে নিজে আসবে।</div></div><div id="extra"><div class="notice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"></path><path d="M12 10v4.5M12 17.4h.01"></path></svg><div>প্রাথমিক নকশা সহায়ক হিসাব। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান চূড়ান্ত ধরে নেবেন না — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</div></div></div></div></div><nav class="prevnext" aria-label="আগের পরের calculator"><span></span><a class="pn" href="/cable-voltage-drop-calculator" data-go="cable">পরের: Cable ও Voltage Drop →</a></nav><div class="mathsbar"><a class="btn primary" href="/load-calculator/maths" data-go="maths:load">📐 এই হিসাবের গণিত / Formula দেখুন</a></div></div><aside class="sidepanel"><div class="card"><h2>সম্পর্কিত Calculator</h2><a class="rellink" href="/cable-voltage-drop-calculator" data-go="cable"><span>Cable ও Voltage Drop</span><span>›</span></a><a class="rellink" href="/earthing-calculator" data-go="earthing"><span>Earthing</span><span>›</span></a><a class="rellink" href="/electricity-bill-calculator" data-go="bill"><span>বিদ্যুৎ বিল Calculator</span><span>›</span></a><a class="rellink" href="/wiring-quick-reference-calculator" data-go="wiringref"><span>Wiring Quick Reference</span><span>›</span></a></div></aside></div></div></main>
 </div>
-<footer class="sitefoot"><div class="inner">⚡ <b>WattWise</b> · Open Source (MIT) · Built with Muse AI · beta v0.30<nav aria-label="Policy" style="margin-top:8px;font-size:13px"><a href="/privacy-policy" data-go="privacy-policy">Privacy Policy</a> · <a href="/use-policy" data-go="use-policy">Use Policy</a> · <a href="https://github.com/wkazisan/wattwise" target="_blank" rel="noopener noreferrer">Contribute</a> · <a href="https://wkazisan.pro.bd" target="_blank" rel="noopener noreferrer">Ahmed Zisan — Portfolio</a> · <a href="https://wkazisan.ami.bd" target="_blank" rel="noopener noreferrer">Blog</a></nav></div></footer>
+<footer class="sitefoot"><div class="inner">⚡ <b>WattWise</b> · Open Source (MIT) · Built with Muse AI · beta v0.30<div style="margin-top:8px;font-size:13px">Built by <a href="https://wkazisan.pro.bd" target="_blank" rel="noopener noreferrer">Waiz Kuruni Ahmed Zisan (wkazisan)</a> — Diploma Electrical Engineer, Bangladesh</div><nav aria-label="Policy" style="margin-top:8px;font-size:13px"><a href="/privacy-policy" data-go="privacy-policy">Privacy Policy</a> · <a href="/use-policy" data-go="use-policy">Use Policy</a> · <a href="https://github.com/wkazisan/wattwise" target="_blank" rel="noopener noreferrer">Contribute</a> · <a href="https://wkazisan.pro.bd" target="_blank" rel="noopener noreferrer">Ahmed Zisan — Portfolio</a> · <a href="https://wkazisan.ami.bd" target="_blank" rel="noopener noreferrer">Blog</a></nav></div></footer>
 <nav class="bottomnav" id="bottomnav" aria-label="মূল মেনু"><button class="" data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg>হোম</button><button class="on" data-go="library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>হিসাব (22)</button><button class="" data-go="bill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"></path><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"></path></svg>বিদ্যুৎ বিল</button><button class="" data-act="togglemore" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"></path></svg>আরো</button><div class="moresheet" id="moresheet" hidden=""><button data-go="report"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 8v13.5H6z"></path><path d="M13.5 2.5V8H19"></path><path d="M9 13h6M9 17h6"></path></svg>Report</button><button data-go="reference"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h13A2.5 2.5 0 0 1 19.5 6v14.5H6.5A2.5 2.5 0 0 1 4 18z"></path><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5h13"></path></svg>Reference</button><button data-go="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"></path></svg>Settings</button><button data-go="components"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Interactive Components</button><button data-go="guides"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h13A2.5 2.5 0 0 1 19.5 6v14.5H6.5A2.5 2.5 0 0 1 4 18z"></path><path d="M4 18a2.5 2.5 0 0 1 2.5-2.5h13"></path></svg>Guide ও লেখা</button><div class="themerow" role="group" aria-label="Theme"><span>Theme</span><button data-theme-choice="auto" class="on">Auto</button><button data-theme-choice="light" class="">Light</button><button data-theme-choice="dark" class="">Dark</button></div></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <!-- load order: config → data → registry → modules → app
      নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
-<script defer src="/assets/js/site.config.js"></script>
-<script defer src="/assets/js/data.js"></script>
-<script defer src="/assets/js/modules/registry.js?v=32"></script>
-<script defer src="/assets/js/modules/phase-balance.js?v=32"></script>
-<script defer src="/assets/js/modules/motor.js?v=32"></script>
-<script defer src="/assets/js/modules/battery.js?v=32"></script>
-<script defer src="/assets/js/modules/generator.js?v=32"></script>
-<script defer src="/assets/js/modules/solar-pv.js?v=32"></script>
-<script defer src="/assets/js/modules/ir-test.js?v=32"></script>
-<script defer src="/assets/js/modules/maintenance.js?v=32"></script>
-<script defer src="/assets/js/modules/short-circuit.js?v=32"></script>
-<script defer src="/assets/js/modules/relay-coordination.js?v=32"></script>
-<script defer src="/assets/js/modules/safety.js?v=32"></script>
-<script defer src="/assets/js/modules/electronics-study.js?v=32"></script>
-<script defer src="/assets/js/modules/lightning-lps.js?v=32"></script>
-<script defer src="/assets/js/modules/busbar.js?v=32"></script>
-<script defer src="/assets/js/modules/wiring-reference.js?v=32"></script>
-<script defer src="/assets/js/guides.js?v=32"></script>
-<script defer src="/assets/js/rust-engine.js"></script>
-<script defer src="/assets/js/app.js?v=32"></script>
+<script defer src="/assets/js/site.config.js?v=33"></script>
+<script defer src="/assets/js/data.js?v=33"></script>
+<script defer src="/assets/js/modules/registry.js?v=33"></script>
+<script defer src="/assets/js/modules/phase-balance.js?v=33"></script>
+<script defer src="/assets/js/modules/motor.js?v=33"></script>
+<script defer src="/assets/js/modules/battery.js?v=33"></script>
+<script defer src="/assets/js/modules/generator.js?v=33"></script>
+<script defer src="/assets/js/modules/solar-pv.js?v=33"></script>
+<script defer src="/assets/js/modules/ir-test.js?v=33"></script>
+<script defer src="/assets/js/modules/maintenance.js?v=33"></script>
+<script defer src="/assets/js/modules/short-circuit.js?v=33"></script>
+<script defer src="/assets/js/modules/relay-coordination.js?v=33"></script>
+<script defer src="/assets/js/modules/safety.js?v=33"></script>
+<script defer src="/assets/js/modules/electronics-study.js?v=33"></script>
+<script defer src="/assets/js/modules/lightning-lps.js?v=33"></script>
+<script defer src="/assets/js/modules/busbar.js?v=33"></script>
+<script defer src="/assets/js/modules/wiring-reference.js?v=33"></script>
+<script defer src="/assets/js/guides.js?v=33"></script>
+<script defer src="/assets/js/rust-engine.js?v=33"></script>
+<script defer src="/assets/js/app.js?v=33"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
 <noscript><nav aria-label="সব calculator"><h2>WattWise — সব Calculator</h2><ul><li><a href="/">হোম</a></li><li><a href="/library">সব Calculator</a></li><li><a href="/load-calculator">load calculator</a></li><li><a href="/cable-voltage-drop-calculator">cable calculator</a></li><li><a href="/protection-device-calculator">protection calculator</a></li><li><a href="/earthing-calculator">earthing calculator</a></li><li><a href="/electricity-bill-calculator">bill calculator</a></li><li><a href="/pf-pfi-calculator">pf calculator</a></li><li><a href="/transformer-calculator">xfmr calculator</a></li><li><a href="/basic-tools-calculator">basic calculator</a></li><li><a href="/phase-balancing-calculator">phasebal calculator</a></li><li><a href="/motor-calculator">motor calculator</a></li><li><a href="/ups-ips-battery-calculator">battery calculator</a></li><li><a href="/generator-calculator">generator calculator</a></li><li><a href="/solar-pv-calculator">solarpv calculator</a></li><li><a href="/ir-test-calculator">irtest calculator</a></li><li><a href="/maintenance-checklist-calculator">maintenance calculator</a></li><li><a href="/short-circuit-calculator">shortcircuit calculator</a></li><li><a href="/protection-coordination-relay-calculator">relay calculator</a></li><li><a href="/safety-calculator">safety calculator</a></li><li><a href="/electronics-study-tools-calculator">electronics calculator</a></li><li><a href="/lightning-lps-calculator">lps calculator</a></li><li><a href="/busbar-calculator">busbar calculator</a></li><li><a href="/wiring-quick-reference-calculator">wiringref calculator</a></li><li><a href="/components">interactive components</a></li><li><a href="/guides">guides</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/use-policy">Use Policy</a></li></ul><p>হিসাব চালাতে JavaScript লাগবে।</p></nav></noscript>
 </body>
 </html>

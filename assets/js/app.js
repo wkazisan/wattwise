@@ -1,6 +1,4 @@
 "use strict";
-/* Google Analytics (GA4) for prerendered route pages that predate the index.html snippet; index sets __wwGa so it never loads twice. Deferred until after load. */
-if(!window.__wwGa){window.__wwGa=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-HRP9H85QVR');window.addEventListener('load',function(){var load=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HRP9H85QVR';document.head.appendChild(s);};if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1000);});}
 /* ================= icons ================= */
 var P={
  bolt:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>',
@@ -245,9 +243,13 @@ function renderNav(){
   $('#sidebar').innerHTML=h;
   var nq=document.getElementById('navq');
   if(nq)nq.addEventListener('input',function(){
-    S.home.q=nq.value;if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'',pathFor('home'));}catch(e){}}
-    render();var e2=document.getElementById('navq');if(e2){e2.focus();e2.value=S.home.q;
-      try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(e){}}});
+    S.home.q=nq.value;clearTimeout(_searchTimer);
+    _searchTimer=setTimeout(function(){
+      if(page!=='home'){page='home';try{history.replaceState({ww:'home'},'',pathFor('home'));}catch(e){}render();}
+      else{WW_SEARCH=true;render();WW_SEARCH=false;}
+      var e2=document.getElementById('navq');if(e2){e2.focus();e2.value=S.home.q;
+        try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(e){}}
+    },140);});
   var tabs=[['home','হোম','home'],['library','হিসাব ('+TOOL_ORDER.length+')','grid'],['bill','বিদ্যুৎ বিল','receipt']];
   $('#bottomnav').innerHTML=tabs.map(function(m){
     var on=page===m[0]||(m[0]==='library'&&TOOLS[page]&&page!=='bill');
@@ -1515,10 +1517,12 @@ function toolTitle(name){
   var n=String(name||'').trim().replace(/(\bCalculator\b)(\s+\1\b)+/gi,'$1');
   return /\bCalculator\b/i.test(n)?n:n+' Calculator';
 }
+var GUIDE_SHORT_TITLES={"cable-size-selection": "কত mm² তার লাগবে — voltage drop ও derating | WattWise", "earthing-system": "Earthing — rod, pipe, plate, chemical ও ohm | WattWise", "electricity-bill-bangladesh": "বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab ও VAT | WattWise", "load-calculation-home": "বাসার load calculation — sanctioned load হিসাব | WattWise", "mcb-rccb-selection": "MCB, MCCB, RCCB, RCBO — কোনটা কখন, কত ampere | WattWise", "motor-starter-vfd": "Motor starter ও VFD — DOL, star-delta, overload | WattWise", "power-factor-pfi": "Power factor ও PFI — kVAr capacitor ও step | WattWise", "solar-net-metering-bangladesh": "Rooftop solar net metering — 90% export credit | WattWise"};
+function mathsDesc(name,d){var full=name+'-এর গণিত: Given, Formula, Step — ধাপে ধাপে হিসাব। '+d;return full.length<=160?full:full.slice(0,157).replace(/\s+\S*$/,'')+'…';}
 function updateMeta(){
   var m=null;
-  if(page.indexOf('maths:')===0){var mid=page.slice(6);m={t:(TOOLS[mid]?TOOLS[mid].n:'Calculator')+' — গণিত ও Formula | WattWise',d:TOOLS[mid]?TOOLS[mid].n+'-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। '+TOOLS[mid].d:'Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।'};}
-  else if(page.indexOf('guide:')===0){var gg=guideBySlug(page.slice(6));if(gg)m={t:gg.t+' | WattWise Guide',d:gg.d};}
+  if(page.indexOf('maths:')===0){var mid=page.slice(6);m={t:(TOOLS[mid]?TOOLS[mid].n:'Calculator')+' — গণিত ও Formula | WattWise',d:TOOLS[mid]?mathsDesc(TOOLS[mid].n,TOOLS[mid].d):'Given, Formula, Step — ধাপে ধাপে হিসাবের গণিত।'};}
+  else if(page.indexOf('guide:')===0){var gg=guideBySlug(page.slice(6));if(gg)m={t:GUIDE_SHORT_TITLES[gg.slug]||gg.t+' | WattWise Guide',d:gg.d};}
   else if(page==='about-me')m={t:'About Me — Waiz Kuruni Ahmed Zisan | WattWise',d:'Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator.'};
   else if(page==='privacy-policy')m={t:'Privacy Policy | WattWise',d:'WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।'};
   else if(page==='use-policy')m={t:'Use Policy | WattWise',d:'WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'};
@@ -1528,6 +1532,9 @@ function updateMeta(){
   if(!m)m=PAGE_META.home;
   var url=SITE+pathFor(page);
   document.title=m.t;
+  var robots=document.querySelector('meta[name="robots"]');
+  if(page==='report'||page==='settings'){if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots);}robots.content='noindex,follow';}
+  else if(robots)robots.remove();
   setMeta('meta[name="description"]','content',m.d);
   setMeta('link[rel="canonical"]','href',url);
   setMeta('meta[property="og:title"]','content',m.t);
@@ -1547,13 +1554,15 @@ function updateMeta(){
       description:PAGE_META.home.d,offers:{'@type':'Offer',price:'0',priceCurrency:'BDT'},
       author:{'@id':'https://wkazisan.pro.bd/#person'},creator:{'@id':'https://wkazisan.pro.bd/#person'},
       license:'https://opensource.org/licenses/MIT',isAccessibleForFree:true}];
-    if(page!=='home')graph.push({'@type':'BreadcrumbList',itemListElement:[
-      {'@type':'ListItem',position:1,name:'হোম',item:SITE+'/'},
-      {'@type':'ListItem',position:2,name:(TOOLS[page]?TOOLS[page].n:page),item:url}]});
+    if(page!=='home'){var crumbs=[{'@type':'ListItem',position:1,name:'হোম',item:SITE+'/'}];
+      if(page.indexOf('maths:')===0&&TOOLS[page.slice(6)])crumbs.push({'@type':'ListItem',position:2,name:TOOLS[page.slice(6)].n,item:SITE+pathFor(page.slice(6))});
+      if(page.indexOf('guide:')===0)crumbs.push({'@type':'ListItem',position:2,name:'Guide ও লেখা',item:SITE+'/guides'});
+      crumbs.push({'@type':'ListItem',position:crumbs.length+1,name:(TOOLS[page]?TOOLS[page].n:page.indexOf('guide:')===0&&guideBySlug(page.slice(6))?guideBySlug(page.slice(6)).t:page.indexOf('maths:')===0&&TOOLS[page.slice(6)]?TOOLS[page.slice(6)].n+' — গণিত ও Formula':(PAGE_META[page]?PAGE_META[page].t.split(' — ')[0].split(' | ')[0]:m.t)),item:url});
+      graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});}
     graph.push({'@type':'WebSite','@id':SITE+'/#website',name:'WattWise',url:SITE+'/',inLanguage:'bn',publisher:{'@id':'https://wkazisan.pro.bd/#person'}});
     if(page.indexOf('guide:')===0){var g2=guideBySlug(page.slice(6));
       if(g2){graph.push({'@type':'Article',headline:g2.t,description:g2.d,inLanguage:'bn',mainEntityOfPage:url,
-        author:{'@id':'https://wkazisan.pro.bd/#person'}});
+        datePublished:'2026-12-20',dateModified:'2026-12-27',image:SITE+'/assets/og-image.png',publisher:{'@type':'Organization',name:'WattWise',url:SITE+'/',logo:{'@type':'ImageObject',url:SITE+'/assets/og-image.png'}},author:{'@id':'https://wkazisan.pro.bd/#person'}});
         graph.push({'@type':'FAQPage',mainEntity:g2.faq.map(function(q){
           return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});}}
     if(page==='home')graph.push({'@type':'FAQPage',mainEntity:FAQ_HOME.map(function(q){
@@ -1561,12 +1570,12 @@ function updateMeta(){
     ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});
   }
 }
+var WW_SEARCH=false;
 function render(){
   if(!isValidPage(page))page='home';
-  updateMeta();
+  if(!WW_SEARCH)updateMeta();
   /* Analytics: কোন calculator বেশি চলে — Vercel-এ pageview হিসেবে গোনা হয় */
-  try{if(window.va)window.va('pageview',{route:pathFor(page)});}catch(e){}
-  renderNav();
+  if(!WW_SEARCH)renderNav();
   var side='';
   if(TOOLS[page]){
     var rel=TOOL_ORDER.filter(function(k){return k!==page&&catOf(k)===catOf(page);}).slice(0,4);
@@ -1581,15 +1590,19 @@ function render(){
   fillCardViews();
   /* দর্শক সংখ্যা: প্রতি page কতবার দেখা হলো (শুধু count, personal data নয়);
      idle-এ চলে, render/load time-এ প্রভাব নেই */
-  countPageView(page.indexOf('maths:')===0?'maths':page.indexOf('guide:')===0?'guides':page);
+  if(!WW_SEARCH)countPageView(page.indexOf('maths:')===0?'maths':page.indexOf('guide:')===0?'guides':page);
   bind();
   if(CALC[page])CALC[page]();
 }
+var _searchTimer=null;
 function rerenderKeepFocus(id){
-  var el=document.getElementById(id),pos=el?el.selectionStart:null;
-  render();
-  var e2=document.getElementById(id);
-  if(e2){e2.focus();if(pos!=null)try{e2.setSelectionRange(pos,pos);}catch(e){}}
+  clearTimeout(_searchTimer);
+  _searchTimer=setTimeout(function(){
+    var el=document.getElementById(id),pos=el?el.selectionStart:null;
+    WW_SEARCH=true;render();WW_SEARCH=false;
+    var e2=document.getElementById(id);
+    if(e2){e2.focus();if(pos!=null)try{e2.setSelectionRange(pos,pos);}catch(e){}}
+  },140);
 }
 function bindRows(){
   $$('#rows .approw').forEach(function(rowEl){

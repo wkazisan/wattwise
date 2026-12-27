@@ -35,6 +35,8 @@ for (const f of readdirSync(join(root,"assets/js/modules"))) {
   if (id && slugs[id]) { if (n && !names[id]) names[id]=n; if (d && !descs[id]) descs[id]=d; }
 }
 const toolIds = Object.keys(slugs);
+const GUIDE_SHORT_TITLES = {"cable-size-selection": "কত mm² তার লাগবে — voltage drop ও derating | WattWise", "earthing-system": "Earthing — rod, pipe, plate, chemical ও ohm | WattWise", "electricity-bill-bangladesh": "বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab ও VAT | WattWise", "load-calculation-home": "বাসার load calculation — sanctioned load হিসাব | WattWise", "mcb-rccb-selection": "MCB, MCCB, RCCB, RCBO — কোনটা কখন, কত ampere | WattWise", "motor-starter-vfd": "Motor starter ও VFD — DOL, star-delta, overload | WattWise", "power-factor-pfi": "Power factor ও PFI — kVAr capacitor ও step | WattWise", "solar-net-metering-bangladesh": "Rooftop solar net metering — 90% export credit | WattWise"};
+const mathsDesc=(name,d)=>{const full=`${name}-এর গণিত: Given, Formula, Step — ধাপে ধাপে হিসাব। ${d}`;return full.length<=160?full:full.slice(0,157).replace(/\s+\S*$/,"")+"…";};
 const template = readFileSync(join(root,"index.html"),"utf8");
 
 function schema(route) {
@@ -117,6 +119,7 @@ function render(route) {
   const url = SITE + route.path;
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(route.title)}</title>`);
   h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
+  if (route.noindex) h = h.replace(/(<meta name="description"[^>]*>)/, `$1\n<meta name="robots" content="noindex,follow">`);
   h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(route.title)}$2`);
   h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
   h = h.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
@@ -163,8 +166,8 @@ const routes = [
   desc:"Transformer exploded view, PLC wiring practice, DOL starter simulate ও ABC viva quiz।"},
  {path:"/reference",h1:"Reference ও রেট তালিকা",title:"Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান",
   desc:"BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।"},
- {path:"/report",h1:"Report",title:"Report — WattWise",desc:"আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।"},
- {path:"/settings",h1:"Settings",title:"Settings — WattWise",desc:"WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।"},
+ {path:"/report",noindex:true,h1:"Report",title:"Report — WattWise",desc:"আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।"},
+ {path:"/settings",noindex:true,h1:"Settings",title:"Settings — WattWise",desc:"WattWise theme (Auto/Light/Dark) ও অন্যান্য সেটিংস।"},
  {path:"/about-me",h1:"About Me — Waiz Kuruni Ahmed Zisan",title:"About Me — Waiz Kuruni Ahmed Zisan | WattWise",
   desc:"Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator."},
  {path:"/privacy-policy",h1:"Privacy Policy",title:"Privacy Policy | WattWise",
@@ -179,9 +182,9 @@ for (const id of toolIds) {
   routes.push({path:"/"+slugs[id],h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc:d+" ফ্রি, রেজিস্ট্রেশন ছাড়াই।"});
   routes.push({path:"/"+slugs[id]+"/maths",mathsOf:{name,slug:slugs[id]},h1:name+" — গণিত ও Formula",
     title:`${name} — গণিত ও Formula | WattWise`,
-    desc:`${name}-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। ${d}`});
+    desc:mathsDesc(name,d)});
 }
-for (const g of GUIDES) routes.push({path:"/guides/"+g.slug,h1:g.t,title:g.t+" | WattWise Guide",desc:g.d,guide:g,
+for (const g of GUIDES) routes.push({path:"/guides/"+g.slug,h1:g.t,title:GUIDE_SHORT_TITLES[g.slug]||g.t+" | WattWise Guide",desc:g.d,guide:g,
   body:g.body.map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")+
        "<h2>সাধারণ প্রশ্ন</h2>"+g.faq.map(q=>`<h3>${esc(q[0])}</h3><p>${esc(q[1])}</p>`).join("")+
        `<p><a href="/${slugs[g.calc]}">Calculator-এ হিসাব করুন</a></p>`});
@@ -196,7 +199,7 @@ for (const r of routes) {
 const today = "2026-12-27";
 writeFileSync(join(root,"sitemap.xml"),
  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
- routes.map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+ routes.filter(r=>!r.noindex).map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
  `\n</urlset>\n`);
 writeFileSync(join(root,"llms.txt"),
  `# WattWise\n\n> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +

@@ -85,8 +85,7 @@ test("redisEnv: দুই naming-ই চলে, অর্ধেক থাকল�
 
 test("vercel.json rewrite /api গিলবে না, clean URL অক্ষত", () => {
   const v = JSON.parse(read("vercel.json"));
-  assert.equal(v.rewrites[0].source, "/((?!api/).*)");
-  assert.equal(v.rewrites[0].destination, "/index.html");
+  assert.ok(v.rewrites.some(r=>r.source==="/((?!api/).*)"&&r.destination==="/index.html"));
   const apiHeader = v.headers.find((h) => h.source === "/api/(.*)");
   assert.ok(apiHeader.headers.some((h) => h.key === "Cache-Control" && h.value === "no-store"));
 });
@@ -112,7 +111,7 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
   const sw = read("sw.js");
-  assert.match(sw, /wattwise-v31/);
+  assert.match(sw, /wattwise-v\d+/);
   assert.match(sw, /pathname\.startsWith\("\/api\/"\)/);
 });
 
