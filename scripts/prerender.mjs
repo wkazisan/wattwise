@@ -119,7 +119,7 @@ function render(route) {
   const url = SITE + route.path;
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(route.title)}</title>`);
   h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
-  if (route.noindex) h = h.replace(/(<meta name="description"[^>]*>)/, `$1\n<meta name="robots" content="noindex,follow">`);
+  if (route.noindex) h = h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">');
   h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(route.title)}$2`);
   h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
   h = h.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
