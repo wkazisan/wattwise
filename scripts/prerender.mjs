@@ -47,9 +47,13 @@ function schema(route) {
      offers:{"@type":"Offer",price:"0",priceCurrency:"BDT"},
      author:{"@id":"https://wkazisan.pro.bd/#person"},creator:{"@id":"https://wkazisan.pro.bd/#person"},
      license:"https://opensource.org/licenses/MIT",isAccessibleForFree:true}];
-  if (route.path !== "/") graph.push({"@type":"BreadcrumbList",itemListElement:[
-    {"@type":"ListItem",position:1,name:"হোম",item:SITE+"/"},
-    {"@type":"ListItem",position:2,name:route.h1,item:SITE+route.path}]});
+  if (route.path !== "/") {
+    const crumbs=[{"@type":"ListItem",position:1,name:"হোম",item:SITE+"/"}];
+    if (route.mathsOf) crumbs.push({"@type":"ListItem",position:2,name:route.mathsOf.name,item:SITE+"/"+route.mathsOf.slug});
+    if (route.guide) crumbs.push({"@type":"ListItem",position:2,name:"Guide ও লেখা",item:SITE+"/guides"});
+    crumbs.push({"@type":"ListItem",position:crumbs.length+1,name:route.h1,item:SITE+route.path});
+    graph.push({"@type":"BreadcrumbList",itemListElement:crumbs});
+  }
   if (route.guide) {
     graph.push({"@type":"Article",headline:route.guide.t,description:route.guide.d,inLanguage:"bn",
       mainEntityOfPage:SITE+route.path,
@@ -118,6 +122,8 @@ function render(route) {
   h = h.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
   h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(route.title)}$2`);
   h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(route.desc)}$2`);
+  if (route.guide) h = h.replace('<meta property="og:type" content="website">',
+    '<meta property="og:type" content="article">\n<meta property="article:published_time" content="2026-12-20T00:00:00+06:00">\n<meta property="article:modified_time" content="2026-12-27T00:00:00+06:00">\n<meta property="article:author" content="Waiz Kuruni Ahmed Zisan">');
   h = h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   h = h.replace(/(<link rel="alternate" hreflang="bn" href=")[^"]*(")/, `$1${url}$2`);
   h = h.replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${url}$2`);
@@ -171,7 +177,7 @@ const routes = [
 for (const id of toolIds) {
   const name = names[id] || id, d = descs[id] || name;
   routes.push({path:"/"+slugs[id],h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc:d+" ফ্রি, রেজিস্ট্রেশন ছাড়াই।"});
-  routes.push({path:"/"+slugs[id]+"/maths",h1:name+" — গণিত ও Formula",
+  routes.push({path:"/"+slugs[id]+"/maths",mathsOf:{name,slug:slugs[id]},h1:name+" — গণিত ও Formula",
     title:`${name} — গণিত ও Formula | WattWise`,
     desc:`${name}-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। ${d}`});
 }

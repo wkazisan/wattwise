@@ -11,7 +11,6 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
 <title>Protection Device — WattWise | বাংলায় হিসাব</title>
 <meta name="description" content="MCB, MCCB, RCBO, RCCB, overload relay, SPD — BD-তে পাওয়া size, curve/category আর Ib ≤ In ≤ Iz যাচাই। ফ্রি, রেজিস্ট্রেশন ছাড়াই।">
 <meta property="og:title" content="Protection Device — WattWise | বাংলায় হিসাব">
@@ -34,11 +33,13 @@ if (location.hostname === "wkazisan.pro.bd" && location.pathname.indexOf("/wattw
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Protection Device — WattWise | বাংলায় হিসাব">
 <meta name="twitter:image" content="https://wattwise.asf.sale/assets/og-image.png">
+<meta name="twitter:image:alt" content="WattWise — ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে; 22 calculator, beta v0.30">
 <meta name="twitter:description" content="MCB, MCCB, RCBO, RCCB, overload relay, SPD — BD-তে পাওয়া size, curve/category আর Ib ≤ In ≤ Iz যাচাই। ফ্রি, রেজিস্ট্রেশন ছাড়াই।">
 <script type="application/ld+json" id="ww-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wkazisan.pro.bd/#person","name":"Waiz Kuruni Ahmed Zisan","alternateName":["Ahmed Zisan","Engineer Zisan","ইঞ্জিনিয়ার জিসান","আহম্মেদ জিসান","ওয়াইজ কুরুনি আহম্মেদ জিসান","wkazisan"],"url":"https://wkazisan.pro.bd","sameAs":["https://wkazisan.pro.bd","https://wkazisan.ami.bd","https://wattwise.asf.sale","https://github.com/wkazisan","https://www.linkedin.com/in/wkazisan","https://www.facebook.com/feo.y.hermoso"]},{"@type":"WebSite","@id":"https://wattwise.asf.sale/#website","name":"WattWise","url":"https://wattwise.asf.sale/","inLanguage":"bn","publisher":{"@id":"https://wkazisan.pro.bd/#person"}},{"@type":"WebApplication","@id":"https://wattwise.asf.sale/#app","name":"WattWise","url":"https://wattwise.asf.sale/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@id":"https://wkazisan.pro.bd/#person"},"creator":{"@id":"https://wkazisan.pro.bd/#person"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://wattwise.asf.sale/"},{"@type":"ListItem","position":2,"name":"Protection Device","item":"https://wattwise.asf.sale/protection-device-calculator"}]}]}</script>
 <meta name="theme-color" content="#0B6E4F">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Font: preload আসল woff2 + display=optional — font দেরি হলে মাঝপথে swap হয়ে লেখা নড়বে না (FOUT/CLS বন্ধ); cache হলে পরের load-এ সরাসরি Hind Siliguri -->
@@ -730,26 +731,26 @@ img,svg{max-width:100%}
 <div class="toast" id="toast" role="status"></div>
 <!-- load order: config → data → registry → modules → app
      নতুন calculator যোগ করতে modules-এর তালিকায় এক লাইন বাড়াও (app.js-এর আগে) -->
-<script src="/assets/js/site.config.js"></script>
-<script src="/assets/js/data.js"></script>
-<script src="/assets/js/modules/registry.js?v=31"></script>
-<script src="/assets/js/modules/phase-balance.js?v=31"></script>
-<script src="/assets/js/modules/motor.js?v=31"></script>
-<script src="/assets/js/modules/battery.js?v=31"></script>
-<script src="/assets/js/modules/generator.js?v=31"></script>
-<script src="/assets/js/modules/solar-pv.js?v=31"></script>
-<script src="/assets/js/modules/ir-test.js?v=31"></script>
-<script src="/assets/js/modules/maintenance.js?v=31"></script>
-<script src="/assets/js/modules/short-circuit.js?v=31"></script>
-<script src="/assets/js/modules/relay-coordination.js?v=31"></script>
-<script src="/assets/js/modules/safety.js?v=31"></script>
-<script src="/assets/js/modules/electronics-study.js?v=31"></script>
-<script src="/assets/js/modules/lightning-lps.js?v=31"></script>
-<script src="/assets/js/modules/busbar.js?v=31"></script>
-<script src="/assets/js/modules/wiring-reference.js?v=31"></script>
-<script src="/assets/js/guides.js?v=31"></script>
-<script src="/assets/js/rust-engine.js"></script>
-<script src="/assets/js/app.js?v=31"></script>
+<script defer src="/assets/js/site.config.js"></script>
+<script defer src="/assets/js/data.js"></script>
+<script defer src="/assets/js/modules/registry.js?v=32"></script>
+<script defer src="/assets/js/modules/phase-balance.js?v=32"></script>
+<script defer src="/assets/js/modules/motor.js?v=32"></script>
+<script defer src="/assets/js/modules/battery.js?v=32"></script>
+<script defer src="/assets/js/modules/generator.js?v=32"></script>
+<script defer src="/assets/js/modules/solar-pv.js?v=32"></script>
+<script defer src="/assets/js/modules/ir-test.js?v=32"></script>
+<script defer src="/assets/js/modules/maintenance.js?v=32"></script>
+<script defer src="/assets/js/modules/short-circuit.js?v=32"></script>
+<script defer src="/assets/js/modules/relay-coordination.js?v=32"></script>
+<script defer src="/assets/js/modules/safety.js?v=32"></script>
+<script defer src="/assets/js/modules/electronics-study.js?v=32"></script>
+<script defer src="/assets/js/modules/lightning-lps.js?v=32"></script>
+<script defer src="/assets/js/modules/busbar.js?v=32"></script>
+<script defer src="/assets/js/modules/wiring-reference.js?v=32"></script>
+<script defer src="/assets/js/guides.js?v=32"></script>
+<script defer src="/assets/js/rust-engine.js"></script>
+<script defer src="/assets/js/app.js?v=32"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>

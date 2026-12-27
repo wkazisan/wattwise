@@ -1,21 +1,21 @@
-const CACHE = "wattwise-v31";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./llms.txt", "./icon.svg", "./assets/og-image.svg",
-  "./assets/css/app.css?v=31", "./assets/js/site.config.js", "./assets/js/data.js",
-  "./assets/js/modules/registry.js?v=31", "./assets/js/modules/phase-balance.js?v=31",
-"./assets/js/modules/motor.js?v=31", "./assets/js/modules/battery.js?v=31",
-  "./assets/js/modules/generator.js?v=31",
-  "./assets/js/modules/solar-pv.js?v=31",
-  "./assets/js/modules/ir-test.js?v=31",
-  "./assets/js/modules/maintenance.js?v=31",
-  "./assets/js/modules/short-circuit.js?v=31",
-  "./assets/js/modules/relay-coordination.js?v=31",
-  "./assets/js/modules/safety.js?v=31",
-  "./assets/js/modules/electronics-study.js?v=31",
-  "./assets/js/modules/lightning-lps.js?v=31",
-  "./assets/js/modules/busbar.js?v=31",
-  "./assets/js/modules/wiring-reference.js?v=31",
+const CACHE = "wattwise-v32";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./llms.txt", "./icon.svg", "./assets/og-image.png",
+  "./assets/css/app.css?v=32", "./assets/js/site.config.js", "./assets/js/data.js",
+  "./assets/js/modules/registry.js?v=32", "./assets/js/modules/phase-balance.js?v=32",
+"./assets/js/modules/motor.js?v=32", "./assets/js/modules/battery.js?v=32",
+  "./assets/js/modules/generator.js?v=32",
+  "./assets/js/modules/solar-pv.js?v=32",
+  "./assets/js/modules/ir-test.js?v=32",
+  "./assets/js/modules/maintenance.js?v=32",
+  "./assets/js/modules/short-circuit.js?v=32",
+  "./assets/js/modules/relay-coordination.js?v=32",
+  "./assets/js/modules/safety.js?v=32",
+  "./assets/js/modules/electronics-study.js?v=32",
+  "./assets/js/modules/lightning-lps.js?v=32",
+  "./assets/js/modules/busbar.js?v=32",
+  "./assets/js/modules/wiring-reference.js?v=32",
   "./assets/js/rust-engine.js",
-  "./assets/js/guides.js?v=31", "./assets/js/app.js?v=31", "./docs/module-diagrams.html"];
+  "./assets/js/guides.js?v=32", "./assets/js/app.js?v=32", "./docs/module-diagrams.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

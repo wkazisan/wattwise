@@ -7,6 +7,9 @@
 - Guide Article JSON-LD now includes datePublished, dateModified, image and publisher.
 - og:image/twitter:image now point to a real PNG (/assets/og-image.png, 1200×630, served via api/og-image.js) because social crawlers do not render SVG previews.
 - Old-domain redirect (wkazisan.pro.bd/wattwise/…) now keeps the path instead of sending every deep link to the homepage.
+- Guide pages: og:type=article with published/modified times and author; visible byline (author, dates), contents list and sources section on every guide.
+- Maths breadcrumb is now Home → Calculator → Maths (guides: Home → Guide → article); maths pages gained an explanatory intro from the calculator's own description.
+- Added twitter:image:alt, branded 404 page, security headers (nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options), immutable cache for versioned (?v=) assets, deferred app scripts, PNG PWA icons (192/512/maskable) + apple-touch-icon, manifest theme_color matched to meta, removed empty data:, favicon. Cache v32.
 ## 2026-12-27 — Verification files
 
 - Added Gridinsoft and Yandex site verification files.

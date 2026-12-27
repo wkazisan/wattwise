@@ -1311,6 +1311,7 @@ function pgMaths(id){
   var t=TOOLS[id];if(!t)return pgLibrary();
   var rows=MATHS[id]||['Given → Formula → Step → Recommended — result card-এ প্রতিটা ধাপ দেখানো হয়।','মান চূড়ান্ত ধরে নেবেন না; লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'];
   var h=head(t.n+' — গণিত ও Formula','Given → Formula → Step → Recommended','maths:'+id,{back:1});
+  h+='<div class="card"><h2>'+esc(t.n)+' — এই হিসাব কী করে</h2><p>'+esc(t.d)+'</p><p>নিচে এই calculator-এর formulaগুলো দেওয়া আছে। প্রতিটা ধাপে Given (আপনার দেওয়া মান) formula-তে বসে, Step অনুযায়ী হিসাব এগোয়, আর শেষে Recommended মানে BD-তে পাওয়া পরের available size বাছা হয়। মান চূড়ান্ত ধরে নেবেন না — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p></div>';
   h+='<div class="card"><h2>Formula</h2><ol class="mathslist">'+rows.map(function(r){return '<li><code>'+esc(r)+'</code></li>';}).join('')+'</ol>'+
    '<p style="color:var(--muted)">ধাপ: Given মান বসান, Formula-তে মান বসিয়ে Step অনুযায়ী হিসাব করুন, শেষে Recommended (BD-তে পাওয়া পরের size) বাছুন।</p>'+
    '<a class="btn primary" href="'+pathFor(id)+'" data-go="'+id+'">← '+t.n+'-এ ফিরুন</a></div>';
@@ -1394,10 +1395,11 @@ function pgGuides(){
 function pgGuide(slug){
  var g=guideBySlug(slug);if(!g)return pgGuides();
  var h=head(esc(g.t),esc(g.d),'guide',{back:1});
- h+='<article class="card guidebody">'+g.body.map(function(sec){
+ h+='<article class="card guidebody"><p class="hint">লিখেছেন: <a href="/about-me">Waiz Kuruni Ahmed Zisan</a> · প্রকাশ: 20 December 2026 · হালনাগাদ: 27 December 2026</p><h2>এই guide-এ যা আছে</h2><ul>'+g.body.map(function(sec){return '<li>'+esc(sec[0])+'</li>';}).join('')+'</ul>'+g.body.map(function(sec){
    return '<h2>'+esc(sec[0])+'</h2><p>'+esc(sec[1])+'</p>';}).join('')+
   '<h2>সাধারণ প্রশ্ন</h2>'+g.faq.map(function(q){
    return '<h3>'+esc(q[0])+'</h3><p>'+esc(q[1])+'</p>';}).join('')+
+  '<h2>তথ্যের সূত্র</h2><p>সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)। হিসাব চূড়ান্ত নয় — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p>'+
   '<p><a class="btn primary" href="'+pathFor(g.calc)+'" data-go="'+g.calc+'">এবার calculator-এ হিসাব করুন →</a></p></article>';
  var rel=GUIDES.filter(function(x){return x.slug!==slug;}).slice(0,3);
  h+='<div class="card"><h2>আরো guide</h2>'+rel.map(function(x){
@@ -1515,7 +1517,7 @@ function toolTitle(name){
 }
 function updateMeta(){
   var m=null;
-  if(page.indexOf('maths:')===0){var mid=page.slice(6);m={t:(TOOLS[mid]?TOOLS[mid].n:'Calculator')+' — গণিত ও Formula | WattWise',d:'Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।'};}
+  if(page.indexOf('maths:')===0){var mid=page.slice(6);m={t:(TOOLS[mid]?TOOLS[mid].n:'Calculator')+' — গণিত ও Formula | WattWise',d:TOOLS[mid]?TOOLS[mid].n+'-এর গণিত: Given, Formula, Step, Recommended — ধাপে ধাপে হিসাব। '+TOOLS[mid].d:'Given, Formula, Step, Recommended — ধাপে ধাপে হিসাবের গণিত।'};}
   else if(page.indexOf('guide:')===0){var gg=guideBySlug(page.slice(6));if(gg)m={t:gg.t+' | WattWise Guide',d:gg.d};}
   else if(page==='about-me')m={t:'About Me — Waiz Kuruni Ahmed Zisan | WattWise',d:'Waiz Kuruni Ahmed Zisan — Diploma Electrical, Mymensingh Polytechnic; Automation Pro, Ulterior Engineering; BSc EEE, Uttara University; WattWise creator.'};
   else if(page==='privacy-policy')m={t:'Privacy Policy | WattWise',d:'WattWise privacy policy — হিসাব browser-এই হয়, ব্যক্তিগত তথ্য সংগ্রহ হয় না।'};
