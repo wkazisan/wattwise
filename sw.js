@@ -1,15 +1,15 @@
-const CACHE = "wattwise-v33";
+const CACHE = "wattwise-v34";
 const ASSETS = ["./", "./404.html", "./manifest.webmanifest", "./llms.txt", "./icon.svg",
-  "./assets/js/site.config.js?v=33", "./assets/js/data.js?v=33",
-  "./assets/js/modules/registry.js?v=33", "./assets/js/modules/phase-balance.js?v=33",
-  "./assets/js/modules/motor.js?v=33", "./assets/js/modules/battery.js?v=33",
-  "./assets/js/modules/generator.js?v=33", "./assets/js/modules/solar-pv.js?v=33",
-  "./assets/js/modules/ir-test.js?v=33", "./assets/js/modules/maintenance.js?v=33",
-  "./assets/js/modules/short-circuit.js?v=33", "./assets/js/modules/relay-coordination.js?v=33",
-  "./assets/js/modules/safety.js?v=33", "./assets/js/modules/electronics-study.js?v=33",
-  "./assets/js/modules/lightning-lps.js?v=33", "./assets/js/modules/busbar.js?v=33",
-  "./assets/js/modules/wiring-reference.js?v=33", "./assets/js/rust-engine.js?v=33",
-  "./assets/js/guides.js?v=33", "./assets/js/app.js?v=33"];
+  "./assets/js/site.config.js?v=34", "./assets/js/data.js?v=34",
+  "./assets/js/modules/registry.js?v=34", "./assets/js/modules/phase-balance.js?v=34",
+  "./assets/js/modules/motor.js?v=34", "./assets/js/modules/battery.js?v=34",
+  "./assets/js/modules/generator.js?v=34", "./assets/js/modules/solar-pv.js?v=34",
+  "./assets/js/modules/ir-test.js?v=34", "./assets/js/modules/maintenance.js?v=34",
+  "./assets/js/modules/short-circuit.js?v=34", "./assets/js/modules/relay-coordination.js?v=34",
+  "./assets/js/modules/safety.js?v=34", "./assets/js/modules/electronics-study.js?v=34",
+  "./assets/js/modules/lightning-lps.js?v=34", "./assets/js/modules/busbar.js?v=34",
+  "./assets/js/modules/wiring-reference.js?v=34", "./assets/js/rust-engine.js?v=34",
+  "./assets/js/guides.js?v=34", "./assets/js/app.js?v=34"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) =>
     Promise.all(ASSETS.map((a) => c.add(a).catch(() => {})))

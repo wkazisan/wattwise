@@ -198,7 +198,7 @@ var TRUST={
 function head(title,sub,pg,opts){
   opts=opts||{};
   if(TRUST[pg])sub=(sub?sub+' ':'')+'<span class="trustline">'+TRUST[pg]+'</span>';
-  return '<div class="phead">'+(opts.back?'<button class="btn backbtn" data-go="library" aria-label="ফিরে যান">'+ic('back')+'</button>':'')+
+  return '<div class="phead">'+(opts.back?'<button class="btn backbtn" data-go="'+(typeof opts.back==='string'?opts.back:'library')+'" aria-label="ফিরে যান">'+ic('back')+'</button>':'')+
   '<div class="tt"><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div></div>';}
 function actionBar(pg){
   if(!TOOLS[pg])return '';
@@ -280,9 +280,14 @@ function go(p){
   if(p==='home'&&page!=='home'&&history.state&&history.state.ww&&history.state.ww!=='home'){
     history.back();return; /* popstate Home render করবে */
   }
+  /* Maths page থেকে back = নিজের calculator page, Home নয় */
+  if(page.indexOf('maths:')===0&&p===page.slice(6)&&history.state&&history.state.ww===page){
+    history.back();return; /* popstate calculator render করবে */
+  }
+  var fromPage=page;
   page=p;
   try{
-    if(history.state&&history.state.ww==='home'&&p!=='home')
+    if((history.state&&history.state.ww==='home'&&p!=='home')||(p.indexOf('maths:')===0&&fromPage===p.slice(6)))
       history.pushState({ww:p},'',pathFor(p));
     else
       history.replaceState({ww:p},'',pathFor(p));
@@ -296,6 +301,8 @@ function seedHistory(){
     if(page==='home')history.replaceState({ww:'home'},'',pathFor('home'));
     else{
       history.replaceState({ww:'home'},'',pathFor('home'));
+      /* সরাসরি maths link-এ ঢুকলেও back যাবে নিজের calculator-এ */
+      if(page.indexOf('maths:')===0)history.pushState({ww:page.slice(6)},'',pathFor(page.slice(6)));
       history.pushState({ww:page},'',pathFor(page));
     }
   }catch(e){}
@@ -1312,7 +1319,7 @@ var MATHS={
 function pgMaths(id){
   var t=TOOLS[id];if(!t)return pgLibrary();
   var rows=MATHS[id]||['Given → Formula → Step → Recommended — result card-এ প্রতিটা ধাপ দেখানো হয়।','মান চূড়ান্ত ধরে নেবেন না; লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'];
-  var h=head(t.n+' — গণিত ও Formula','Given → Formula → Step → Recommended','maths:'+id,{back:1});
+  var h=head(t.n+' — গণিত ও Formula','Given → Formula → Step → Recommended','maths:'+id,{back:id});
   h+='<div class="card"><h2>'+esc(t.n)+' — এই হিসাব কী করে</h2><p>'+esc(t.d)+'</p><p>নিচে এই calculator-এর formulaগুলো দেওয়া আছে। প্রতিটা ধাপে Given (আপনার দেওয়া মান) formula-তে বসে, Step অনুযায়ী হিসাব এগোয়, আর শেষে Recommended মানে BD-তে পাওয়া পরের available size বাছা হয়। মান চূড়ান্ত ধরে নেবেন না — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p></div>';
   h+='<div class="card"><h2>Formula</h2><ol class="mathslist">'+rows.map(function(r){return '<li><code>'+esc(r)+'</code></li>';}).join('')+'</ol>'+
    '<p style="color:var(--muted)">ধাপ: Given মান বসান, Formula-তে মান বসিয়ে Step অনুযায়ী হিসাব করুন, শেষে Recommended (BD-তে পাওয়া পরের size) বাছুন।</p>'+

@@ -1,5 +1,9 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-28 — Maths back navigation fix (cache v34)
+
+- Back from any of the 22 maths pages now returns to its own calculator page instead of Home/Library: in-page back button targets the parent calculator, browser/phone back is seeded Home → calculator → maths, and calculator → maths navigation pushes history instead of replacing it.
+
 ## 2026-12-27 — Performance and code-quality fixes (cache v33)
 
 - Tests no longer hardcode asset version or og-image.svg: dynamic ?v=<version> checks, og-image.png, index/service-worker version consistency — CI stays green on version bumps.
