@@ -48,7 +48,9 @@ function schema(route) {
      applicationCategory:"UtilitiesApplication",operatingSystem:"Any",inLanguage:"bn",
      offers:{"@type":"Offer",price:"0",priceCurrency:"BDT"},
      author:{"@id":"https://wkazisan.pro.bd/#person"},creator:{"@id":"https://wkazisan.pro.bd/#person"},
-     license:"https://opensource.org/licenses/MIT",isAccessibleForFree:true}];
+     license:"https://opensource.org/licenses/MIT",isAccessibleForFree:true},
+    {"@type":"Organization","@id":SITE+"/#org",name:"WattWise",url:SITE+"/",
+     logo:SITE+"/assets/og-image.png",founder:{"@id":"https://wkazisan.pro.bd/#person"}}];
   if (route.path !== "/") {
     const crumbs=[{"@type":"ListItem",position:1,name:"হোম",item:SITE+"/"}];
     if (route.mathsOf) crumbs.push({"@type":"ListItem",position:2,name:route.mathsOf.name,item:SITE+"/"+route.mathsOf.slug});
@@ -69,7 +71,9 @@ function schema(route) {
   }
   if (route.path === "/") graph.push({"@type":"FAQPage",mainEntity:[
     ["বিদ্যুৎ বিল হিসাব কোন রেটে হয়?","BERC-এর জুন 2026 জাতীয় রেটে — সব বিতরণ কোম্পানিতে unit rate একই, slab, demand charge, মিটার ভাড়া ও VATসহ।"],
-    ["WattWise কি ফ্রি?","হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT), রেজিস্ট্রেশন ছাড়াই, অফলাইনেও চলে।"]
+    ["WattWise কি ফ্রি?","হ্যাঁ, সম্পূর্ণ ফ্রি ও open source (MIT), রেজিস্ট্রেশন ছাড়াই, অফলাইনেও চলে।"],
+    ["অফলাইনে চলবে?","হ্যাঁ, একবার খুললে PWA হিসেবে অফলাইনেও সব calculator চলে।"],
+    ["হিসাবগুলো কোন নিয়মে করা?","BNBC, BERC ও DESCO-র যাচাই করা মান অনুযায়ী; যেখানে মান যাচাই করে নিবেন, সেখানে পেজেই লেখা থাকে।"]
   ].map(q=>({"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}))});
   return JSON.stringify({"@context":"https://schema.org","@graph":graph});
 }
@@ -153,7 +157,7 @@ function render(route) {
 
 const routes = [
  {path:"/",h1:"WattWise — বাংলাদেশের Electrical Calculator",
-  title:"WattWise — বাংলাদেশের Electrical Calculator | বিদ্যুৎ বিল, Load, Cable হিসাব",
+  title:"WattWise — বাংলাদেশের Electrical Calculator | বিল, Load, Cable",
   desc:"বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।",
   body:"<p>BNBC, BERC ও DESCO-র যাচাই করা মানে load, cable, protection, earthing, বিদ্যুৎ বিল, PF/PFI, transformer, motor, solarসহ ২২টি calculator। হিসাব চূড়ান্ত নয় — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p>"},
  {path:"/library",h1:"সব Calculator",title:"সব Calculator — WattWise | ২২ Electrical Calculator",
@@ -161,9 +165,6 @@ const routes = [
  {path:"/guides",h1:"Guide ও লেখা",title:"Guide ও লেখা — Electrical হিসাব বাংলায় | WattWise",
   desc:"বিদ্যুৎ বিল, cable size, MCB/RCCB, earthing, solar net metering, PF/PFI ও motor starter নিয়ে বাংলায় guide।",
   body:"<ul>"+GUIDES.map(g=>`<li><a href="/guides/${g.slug}">${esc(g.t)}</a> — ${esc(g.d)}</li>`).join("")+"</ul>"},
- {path:"/components",h1:"Interactive Components ও Tools",
-  title:"Interactive Components — Transformer, PLC Wiring, DOL | WattWise",
-  desc:"Transformer exploded view, PLC wiring practice, DOL starter simulate ও ABC viva quiz।"},
  {path:"/reference",h1:"Reference ও রেট তালিকা",title:"Reference ও রেট তালিকা — WattWise | BERC Tariff, BNBC মান",
   desc:"BERC জুন ২০২৬ tariff, demand charge, মিটার ভাড়া, BNBC cable/MCB মান ও সূত্রের তালিকা।"},
  {path:"/report",noindex:true,h1:"Report",title:"Report — WattWise",desc:"আপনার করা electrical হিসাব এক জায়গায় — JSON, CSV, TXT export ও print।"},
@@ -175,7 +176,7 @@ const routes = [
   body:"<p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p><p><a href=\"/use-policy\">Use Policy পড়ুন</a></p>"},
  {path:"/use-policy",h1:"Use Policy",title:"Use Policy | WattWise",
   desc:"WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।",
-  body:"<p>WattWise beta v0.30 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p><p><a href=\"/privacy-policy\">Privacy Policy পড়ুন</a></p>"},
+  body:"<p>WattWise beta v0.40 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p><p><a href=\"/privacy-policy\">Privacy Policy পড়ুন</a></p>"},
 ];
 for (const id of toolIds) {
   const name = names[id] || id, d = descs[id] || name;
@@ -196,18 +197,18 @@ for (const r of routes) {
   writeFileSync(out, render(r)); count++;
 }
 // Sitemap + llms from the same route list
-const today = "2026-12-27";
+const today = "2026-12-28";
 writeFileSync(join(root,"sitemap.xml"),
- `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
- routes.filter(r=>!r.noindex).map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+ `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+ routes.filter(r=>!r.noindex).map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="bn" href="${SITE}${r.path}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${r.path}"/></url>`).join("\n") +
  `\n</urlset>\n`);
 writeFileSync(join(root,"llms.txt"),
- `# WattWise\n\n> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
+ `# WattWise\n\n> Bangladesh electrical calculator, beta v0.40, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
  toolIds.map(id=>`- [${names[id]||id}](${SITE}/${slugs[id]}): ${descs[id]||""}`).join("\n") +
  `\n\n## Guides (Bangla)\n` + GUIDES.map(g=>`- [${g.t}](${SITE}/guides/${g.slug}): ${g.d}`).join("\n") +
- `\n\n## Other\n- [Interactive Components](${SITE}/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Privacy Policy](${SITE}/privacy-policy)\n- [Use Policy](${SITE}/use-policy)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);
+ `\n\n## Other\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Privacy Policy](${SITE}/privacy-policy)\n- [Use Policy](${SITE}/use-policy)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);
 writeFileSync(join(root,"llms-full.txt"),
- `# WattWise — full text for AI assistants\n\nBeta v0.30, open source MIT, built with Muse AI. 22 calculators, ${GUIDES.length} guides.\nKey verified values: BERC June 2026 LT-A slabs 4.63/5.26/8.50/9.10/9.62/15.01/17.35 Tk/kWh, demand 42 Tk/kW/month, VAT 5%. BNBC voltage drop limit 2.5%, socket height 250mm, switch 1220mm. Net metering export credit 90%. PF 0.95-1.00 (Electricity Rules 2020), earthing target 1 ohm, LPS earth 10 ohm (2 ohm high-rise).\n\n` +
+ `# WattWise — full text for AI assistants\n\nBeta v0.40, open source MIT, built with Muse AI. 22 calculators, ${GUIDES.length} guides.\nKey verified values: BERC June 2026 LT-A slabs 4.63/5.26/8.50/9.10/9.62/15.01/17.35 Tk/kWh, demand 42 Tk/kW/month, VAT 5%. BNBC voltage drop limit 2.5%, socket height 250mm, switch 1220mm. Net metering export credit 90%. PF 0.95-1.00 (Electricity Rules 2020), earthing target 1 ohm, LPS earth 10 ohm (2 ohm high-rise).\n\n` +
  GUIDES.map(g=>`## ${g.t}\n${g.d}\n`+g.body.map(s=>`### ${s[0]}\n${s[1]}`).join("\n")+
    "\n"+g.faq.map(q=>`Q: ${q[0]}\nA: ${q[1]}`).join("\n")).join("\n\n")+"\n");
 console.log("prerendered", count, "routes");

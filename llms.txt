@@ -1,6 +1,6 @@
 # WattWise
 
-> Bangladesh electrical calculator, beta v0.30, open source MIT, built with Muse AI. 22 calculators + 8 Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.
+> Bangladesh electrical calculator, beta v0.40, open source MIT, built with Muse AI. 22 calculators + 8 Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.
 
 ## Calculators
 - [Load Calculator](https://wattwise.asf.sale/load-calculator): যন্ত্র select করলেই গড় watt আসবে — মোট load, তার, MCB, voltage drop সব একসঙ্গে।
@@ -16,7 +16,7 @@
 - [UPS/IPS ও Battery](https://wattwise.asf.sale/ups-ips-battery-calculator): Load/backup থেকে IPS VA, motor surge, battery Ah, series/parallel, DoD, C-rate, runtime আর charging time।
 - [Generator Sizing](https://wattwise.asf.sale/generator-calculator): Load আর সবচেয়ে বড় motor থেকে generator kVA, ATS/changeover rating আর loading %।
 - [Solar PV Sizing](https://wattwise.asf.sale/solar-pv-calculator): দৈনিক unit থেকে panel kWp, panel সংখ্যা, battery, net metering আর payback-এর ধারণা।
-- [IR Test Evaluator](https://wattwise.asf.sale/ir-test-calculator): Insulation resistance (MΩ) reading থেকে pass/fail, DAR, 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।
+- [IR Test Evaluator](https://wattwise.asf.sale/ir-test-calculator): Insulation resistance (MΩ) reading থেকে pass/fail, DAR (1min/30s), PI (10min/1min), 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।
 - [Maintenance Checklist](https://wattwise.asf.sale/maintenance-checklist-calculator): Generator/substation-এর running hour থেকে কোন কাজ due, তার তালিকা।
 - [Short-Circuit / Fault Level](https://wattwise.asf.sale/short-circuit-calculator): Transformer kVA আর %Z থেকে fault kA, breaker breaking capacity আর তারের adiabatic size।
 - [Protection Coordination ও Relay](https://wattwise.asf.sale/protection-coordination-relay-calculator): Relay pickup, PSM আর TMS থেকে trip time — selectivity যাচাই।
@@ -37,7 +37,6 @@
 - [Motor starter ও VFD — FLC, DOL, star-delta, overload setting](https://wattwise.asf.sale/guides/motor-starter-vfd): Full-load current, starting current, contactor ও overload relay বাছাই, VFD-তে energy saving।
 
 ## Other
-- [Interactive Components](https://wattwise.asf.sale/components): transformer exploded view, PLC wiring practice, DOL simulate, ABC viva quiz
 - [All calculators](https://wattwise.asf.sale/library)
 - [Guides](https://wattwise.asf.sale/guides)
 - [Reference](https://wattwise.asf.sale/reference)

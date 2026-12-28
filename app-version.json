@@ -1,6 +1,6 @@
 {
-  "version": "0.30.0",
-  "versionCode": 30,
+  "version": "0.40.0",
+  "versionCode": 40,
   "url": "https://wattwise.asf.sale/api/apk-download",
-  "notes": "WattWise beta v0.30 — 22 calculator, offline APK (Components ছাড়া)"
+  "notes": "WattWise beta v0.40 (V10.0 Alpha design) — 22 calculator, offline APK rebuild pending (APK এখনো v0.30 build)"
 }

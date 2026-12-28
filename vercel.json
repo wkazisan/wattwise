@@ -52,6 +52,10 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
@@ -103,6 +107,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/components",
+      "destination": "/library",
+      "permanent": false
+    },
     {
       "source": "/privacy",
       "destination": "/privacy-policy",
@@ -332,6 +341,61 @@
       "source": "/home",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/Library",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/Guides",
+      "destination": "/guides",
+      "permanent": false
+    },
+    {
+      "source": "/Reference",
+      "destination": "/reference",
+      "permanent": false
+    },
+    {
+      "source": "/Report",
+      "destination": "/report",
+      "permanent": false
+    },
+    {
+      "source": "/Settings",
+      "destination": "/settings",
+      "permanent": false
+    },
+    {
+      "source": "/Components",
+      "destination": "/library",
+      "permanent": false
+    },
+    {
+      "source": "/Electricity-Bill-Calculator",
+      "destination": "/electricity-bill-calculator",
+      "permanent": false
+    },
+    {
+      "source": "/Load-Calculator",
+      "destination": "/load-calculator",
+      "permanent": false
+    },
+    {
+      "source": "/Privacy-Policy",
+      "destination": "/privacy-policy",
+      "permanent": false
+    },
+    {
+      "source": "/Use-Policy",
+      "destination": "/use-policy",
+      "permanent": false
+    },
+    {
+      "source": "/About-Me",
+      "destination": "/about-me",
+      "permanent": false
     }
   ],
   "cleanUrls": true

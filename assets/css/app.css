@@ -366,7 +366,6 @@ main{max-width:1400px;padding:26px 30px 60px}
 .tool .ti{width:52px;height:52px;border-radius:14px;background:var(--green-bg);color:var(--green)}
 .tool b{font-size:18.5px}
 .cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;min-height:20px}
-.views{color:var(--muted);font-size:13px;white-space:nowrap;min-width:96px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .pill{background:var(--green-bg);color:var(--green)}
 .phead h1{font-size:34px}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
@@ -585,7 +584,6 @@ a,a:hover,a:focus,a:active,a:visited,
 .sidebar a,.bottomnav a,.sitefoot a,.btn,a.btn,.herocta,.step{
   text-decoration:none!important}
 a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-#viewcount{min-height:18px}
 
 /* v0.27 */
 .calcacts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -654,6 +652,58 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.comp-motor.spin{animation:none}.comppart{transition:none}}
 
 /* Load stability (20 Dec audit): no FOUT shift, no count/scrollbar shift */
-#viewcount{min-width:120px;font-variant-numeric:tabular-nums}
 .hero h1{text-wrap:balance}
 img,svg{max-width:100%}
+
+/* ================= V10.0 Alpha phase 1 (28 Dec 2026) =================
+   BITAC-style emerald/mint shell: off-white bg, white rounded cards,
+   pill buttons, notice ticker, hero stat card, mega dropdown. */
+:root{
+  --bg:#F7FAF7; --card:#FFFFFF; --card2:#EFF6F1; --ink:#132019; --muted:#506257;
+  --line:#DCE9DF; --green:#0B6E4F; --green-bg:#DFF2E7; --teal:#0B6E4F;
+  --result-bg:#E4F4EA; --result-line:#B9DCC9; --shadow:0 10px 30px -14px rgba(11,80,55,.28);
+}
+.btn{border-radius:999px}
+.btn.primary{border-radius:999px}
+.hero{border-radius:26px;background:linear-gradient(135deg,#FFFFFF,#EAF6EF);border:1px solid var(--result-line)}
+.card{border-radius:20px}
+.tool{border-radius:20px}
+.chip{border-radius:999px}
+.ticker{overflow:hidden;background:var(--green);color:#fff;border-radius:999px;
+  padding:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700;white-space:nowrap}
+.tickerin{display:inline-block;animation:wwtick 28s linear infinite}
+@keyframes wwtick{from{transform:translateX(0)}to{transform:translateX(-55%)}}
+@media (prefers-reduced-motion: reduce){.tickerin{animation:none}}
+.herostats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.herostats .hs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.herostats .hs b{display:block;font-size:28px;color:var(--green);line-height:1.15}
+.herostats .hs span{font-size:13.5px;color:var(--muted)}
+.langbtn{border:1.5px solid var(--green);color:var(--green);background:var(--card);
+  border-radius:999px;padding:7px 14px;font-weight:700;min-height:40px;flex:none}
+.langbtn:hover{background:var(--green-bg)}
+.ddmenu.mega{display:grid;grid-template-columns:repeat(3,minmax(210px,1fr));gap:6px 14px;
+  width:min(760px,92vw);padding:14px}
+.ddmenu.mega[hidden]{display:none}
+.megacol{display:block;min-width:0}
+.ddmenu .megahead{font-weight:700;color:var(--green);border-bottom:1px solid var(--line);border-radius:0}
+.ddmenu .megaitem{display:block;padding:8px 10px}
+.ddmenu .megaitem b{display:block;font-size:14.5px}
+.ddmenu .megaitem small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+@media (max-width:900px){.ddmenu.mega{grid-template-columns:1fr 1fr}.herostats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .herostats .hs{padding:10px}.herostats .hs b{font-size:21px}}
+.appmodal{position:fixed;inset:0;background:rgba(10,30,20,.45);z-index:80;
+  display:flex;align-items:flex-start;justify-content:center;padding:24px 14px}
+.appmodal[hidden]{display:none}
+.appmodalbox{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;
+  width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.appmodalhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.applist{overflow-y:auto;display:flex;flex-direction:column}
+.applist button{display:flex;justify-content:space-between;gap:14px;background:none;border:0;
+  border-bottom:1px solid var(--line);padding:11px 6px;text-align:left;color:var(--ink);font-size:15.5px}
+.applist button:hover{background:var(--green-bg)}
+.tblwrap{overflow-x:auto}
+
+.skiplink{position:absolute;left:-9999px;top:0;background:var(--green);color:#fff;
+  padding:10px 18px;border-radius:0 0 14px 0;font-weight:700;z-index:100}
+.skiplink:focus{left:0}
+.tool .tooltitle{font-size:18.5px;font-weight:700;line-height:1.3}

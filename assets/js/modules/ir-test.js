@@ -2,18 +2,19 @@
 /* Module 18 — IR Test Evaluator ও Report */
 WW.register({
   id:"irtest", moduleNo:18, name:"IR Test Evaluator", icon:"shield", category:"Line ও Safety",
-  desc:"Insulation resistance (MΩ) reading থেকে pass/fail, DAR, 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।",
+  desc:"Insulation resistance (MΩ) reading থেকে pass/fail, DAR (1min/30s), PI (10min/1min), 50/point নিয়ম আর transformer IR — report-এর সারাংশসহ।",
   inputs:[
     {k:"ir",label:"IR reading",unit:"MΩ",type:"number",ph:"যেমন 85"},
     {k:"volt",label:"Circuit voltage",unit:"",type:"select",def:"400",options:[["230","230 V"],["400","400 V"],["11000","11 kV"]]},
-    {k:"ir1",label:"1 মিনিটের reading",unit:"MΩ",type:"number",ph:"DAR-এর জন্য"},
-    {k:"ir10",label:"10 মিনিটের reading",unit:"MΩ",type:"number",ph:"DAR-এর জন্য"},
+    {k:"ir30",label:"30 সেকেন্ডের reading",unit:"MΩ",type:"number",ph:"DAR-এর জন্য"},
+    {k:"ir1",label:"1 মিনিটের reading",unit:"MΩ",type:"number",ph:"DAR ও PI-এর জন্য"},
+    {k:"ir10",label:"10 মিনিটের reading",unit:"MΩ",type:"number",ph:"PI-এর জন্য"},
     {k:"cont",label:"Earth continuity",unit:"Ω",type:"number",ph:"যেমন 0.4",step:"0.1"},
     {k:"points",label:"বাসা wiring হলে point সংখ্যা",unit:"",type:"number",ph:"যেমন 40"},
     {k:"equip",label:"কীসের IR মাপছ",unit:"",type:"select",def:"wiring",
       options:[["wiring","বাসা / building wiring"],["motor","Motor"],["xfmr","Transformer"],["cable","Cable"]]}
   ],
-  example:{ir:85,volt:"400",ir1:60,ir10:95,cont:0.4,points:40,equip:"wiring"},
+  example:{ir:85,volt:"400",ir30:40,ir1:60,ir10:120,cont:0.4,points:40,equip:"wiring"},
   calculate:function(v,h){
     if(!h.has(v.ir))return null;
     var ir=h.n(v.ir),volt=h.n(v.volt);
@@ -26,10 +27,15 @@ WW.register({
       ir<minIr?"Insulation দুর্বল — circuit চালু করা যাবে না, কারণ খুঁজো":
       ir<good?"চলবে, তবে আর্দ্রতা/ময়লা যাচাই করে আবার মাপো":"Insulation ভালো",
       "সীমা সাধারণ নির্দেশিকা — যাচাই করে নিবেন, প্রস্তুতকারকের মানই চূড়ান্ত"]];
+    if(h.has(v.ir30)&&h.has(v.ir1)&&h.n(v.ir30)>0){
+      var dar=h.n(v.ir1)/h.n(v.ir30);
+      stats.push(["DAR (1min/30s)",h.f(dar,2),true]);
+      checks.push([dar<1.25?"warn":"ok",dar<1.25?"DAR কম — আর্দ্রতা থাকতে পারে":"DAR ঠিক আছে","DAR = 1 মিনিটের reading ÷ 30 সেকেন্ডের reading; 1.25-এর কম হলে সতর্ক (নির্দেশিকা)"]);
+    }
     if(h.has(v.ir1)&&h.has(v.ir10)&&h.n(v.ir1)>0){
-      var dar=h.n(v.ir10)/h.n(v.ir1);
-      stats.push(["DAR (10min/1min)",h.f(dar,2),true]);
-      checks.push([dar<1.25?"warn":"ok",dar<1.25?"DAR কম — আর্দ্রতা থাকতে পারে":"DAR ঠিক আছে","DAR 1.25-এর কম হলে সতর্ক (নির্দেশিকা)"]);
+      var pi=h.n(v.ir10)/h.n(v.ir1);
+      stats.push(["PI (10min/1min)",h.f(pi,2),true]);
+      checks.push([pi<2?"warn":"ok",pi<2?"PI কম — আর্দ্রতা/ময়লা থাকতে পারে":"PI ঠিক আছে","PI = 10 মিনিটের reading ÷ 1 মিনিটের reading; 2-এর কম হলে সতর্ক (নির্দেশিকা, যাচাই করে নিবেন)"]);
     }
     /* 50/point নিয়ম (অ্যাডভান্স ইলেকট্রিক্যাল বই): ন্যূনতম IR = 50 ÷ point সংখ্যা MΩ।
        বইভেদে flat 1 MΩ-ও আছে — দুটোই দেখানো হয়, যাচাই করে নিবেন। */

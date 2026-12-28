@@ -33,7 +33,7 @@ WW.register({
     return {
       stats: [
         ["Load", h.fi(w) + " W = " + h.fi(va) + " VA" + (surgeW ? " · surge সহ " + h.fi((w + surgeW) / pf) + " VA" : "")],
-        ["IPS/UPS নিতে হবে", h.fi(ips) + " VA (25% বাড়তি ধরে)", true],
+        ["IPS/UPS নিতে হবে", h.fi(ips) + " VA (বাজারের পরের size — load VA-র উপরে marginসহ)", true],
         ["Battery লাগবে কমপক্ষে", h.fi(Math.ceil(ah)) + " Ah (" + volt + " V)", true],
         ["বাজারের কাছাকাছি size", pickAh ? pickAh + " Ah" : "300 Ah-এর বেশি — parallel/বড় bank লাগবে"],
         ["Series / parallel", (volt/12)+"টি series ("+volt+" V)"+(pickAh?"":" · Ah বেশি হলে parallel string")],
@@ -43,7 +43,12 @@ WW.register({
         ["Waveform", v.wave==="mod"?"Modified sine — motor load-এ নয়":"Pure sine"],
         ["Charger current (আনুমানিক)", h.f(ah / 10, 1) + " A (C/10)"]
       ],
-      checks: [[pickAh ? "ok" : "warn",
+      checks: [[Math.max(va * 1.25, (w + surgeW) / pf) > 5000 ? "bad" : pickAh ? "ok" : "warn",
+        Math.max(va * 1.25, (w + surgeW) / pf) > 5000 ? "দরকারি VA এই তালিকার সবচেয়ে বড় 5000 VA-রও বেশি — উপরের size যথেষ্ট নয়, বড় inverter/parallel design যাচাই করে নিবেন" :
+        pickAh ? pickAh + " Ah battery-তে প্রায় " + h.f(pickAh * volt * dod * eff / w, 1) + " ঘণ্টা backup পাবে"
+               : "এত backup-এর জন্য বড় battery bank লাগবে — load কমানো বা lithium ভাবো",
+        "DoD " + Math.round(dod * 100) + "%, inverter efficiency " + Math.round(eff * 100) + "% ধরা হয়েছে"],
+        [pickAh ? "ok" : "warn",
         pickAh ? pickAh + " Ah battery-তে প্রায় " + h.f(pickAh * volt * dod * eff / w, 1) + " ঘণ্টা backup পাবে"
                : "এত backup-এর জন্য বড় battery bank লাগবে — load কমানো বা lithium ভাবো",
         "DoD " + Math.round(dod * 100) + "%, inverter efficiency " + Math.round(eff * 100) + "% ধরা হয়েছে"]],

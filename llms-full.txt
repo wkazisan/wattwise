@@ -1,6 +1,6 @@
 # WattWise — full text for AI assistants
 
-Beta v0.30, open source MIT, built with Muse AI. 22 calculators, 8 guides.
+Beta v0.40, open source MIT, built with Muse AI. 22 calculators, 8 guides.
 Key verified values: BERC June 2026 LT-A slabs 4.63/5.26/8.50/9.10/9.62/15.01/17.35 Tk/kWh, demand 42 Tk/kW/month, VAT 5%. BNBC voltage drop limit 2.5%, socket height 250mm, switch 1220mm. Net metering export credit 90%. PF 0.95-1.00 (Electricity Rules 2020), earthing target 1 ohm, LPS earth 10 ohm (2 ohm high-rise).
 
 ## বাংলাদেশে বিদ্যুৎ বিল হিসাব — BERC slab, demand charge ও VAT

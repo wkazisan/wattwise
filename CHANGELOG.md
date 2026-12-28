@@ -1,5 +1,18 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-28 — v0.40 with V10.0 Alpha design, phase 1 (cache v35)
+
+- Emerald/mint BITAC-style shell: off-white background, white rounded cards, pill buttons, notice ticker and hero stat card.
+- Interactive Components removed completely: navigation, library card, routing, sitemap and prerender route removed; /components now redirects to /library. All 22 calculators unchanged.
+- View counts are no longer shown on pages; backend counting continues unchanged.
+- Mega dropdown navigation (calculator categories with counts and descriptions, More menu with Report/Reference/Settings/Guides/Privacy) and an EN/বাংলা toggle translating the main UI strings (full guide-body translation is phase 2).
+- Every calculator page now has a formula/guide/example/FAQ section below the calculator; the bill page adds a unit-wise table (50–1000 units, LT-A, 1 kW, meter rent excluded) with a demand-charge guide link.
+- Load calculator: home-type preset chips (single room/mess, small flat, flat+AC, large flat, village, summer peak) and a searchable add-appliance modal.
+- Fixes: Report persists in localStorage across reloads; guide back button returns to the guides list; negative bill units/kW show a Bangla error; IR DAR is 1min/30s and PI is 10min/1min with separate 30s/1min/10min readings; UPS size label no longer claims 25%. Reference standard cable table kept as-is with its warning (128/156 mm² are not standard sizes — verify before use).
+- v0.40 parked items included: AI-crawler robots rules now disallow /api/; guide pages gained static tables (LT-A slab, MCB/RCCB sizes, cable ampacity); meta keywords removed; home title shortened; FAQ schema now matches the page FAQ; calculator card titles are H3 with a skip-link; case-insensitive URLs redirect / route lowercase; Content-Security-Policy added in Report-Only mode first (enforce after observing reports); import JSON is sanitized (primitive-only, prototype-pollution keys stripped, report pg whitelist) against XSS; CSV export guards spreadsheet formula injection; silent undersize caps now warn (breaker 630 A, transformer 2500 kVA, IPS 5000 VA, generator 1000 kVA); negative earthing resistivity and negative load watt are rejected; form labels are associated with inputs (for/id); bill page gained prepaid-recharge and appliance running-cost sections; sitemap gained hreflang alternates; Organization and maths HowTo schema added.
+- Version labels updated to beta v0.40 (hero, footer, policies, llms, README, app-version.json 0.40.0/40). The Android APK binary is still the v0.30 build — APK rebuild is phase 2.
+- Bill check unchanged: 180 units / 2 kW = 1481.55 Tk.
+
 ## 2026-12-28 — Maths back navigation fix (cache v34)
 
 - Back from any of the 22 maths pages now returns to its own calculator page instead of Home/Library: in-page back button targets the parent calculator, browser/phone back is seeded Home → calculator → maths, and calculator → maths navigation pushes history instead of replacing it.

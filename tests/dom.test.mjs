@@ -37,7 +37,7 @@ const pageText = () => doc.querySelector("#page").textContent;
 
 test("Home render হয়, hero + সব 22 calculator card আছে", () => {
   assert.match(pageText(), /ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে/);
-  assert.match(pageText(), /beta v0.30/);
+  assert.match(pageText(), /beta v0.40/);
   const side = doc.querySelector("#sidebar").textContent;
   for (const name of ["WattWise", "হোম", "সব Calculator", "বিভাগ", "আরো"])
     assert.ok(side.includes(name), name);
@@ -254,25 +254,34 @@ test("Earthing: ধরন বদলালে সেই ধরনের field ও
   setMethod("rod");
 });
 
-test("v0.30 components: transformer, PLC wiring, DOL, quiz", () => {
-  go("components");
-  assert.match(pageText(), /Transformer — part-এ tap করুন/);
-  doc.querySelector('[data-part="breather"]').dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
-  assert.match(pageText(), /silica gel/i);
-  doc.querySelector('[data-mode="wiring"]').click();
-  doc.querySelector('[data-wire="sensor"]').click();
-  doc.querySelector('[data-term="output"]').click();
-  assert.match(pageText(), /ঠিক terminal নয়/);
-  doc.querySelector('[data-wire="sensor"]').click();
-  doc.querySelector('[data-term="input"]').click();
-  assert.match(pageText(), /ঠিক লেগেছে/);
-  doc.querySelector('[data-mode="simulate"]').click();
-  doc.querySelector('[data-state="run"]').click();
-  assert.match(pageText(), /Motor চলছে/);
-  doc.querySelector('[data-state="overload"]').click();
-  assert.match(pageText(), /Overload relay trip/);
-  doc.querySelector('[data-mode="quiz"]').click();
-  assert.match(pageText(), /ABC viva quiz/);
+test("V10.0: components removed, mega nav + lang toggle + presets + report persistence", () => {
+  go("library");
+  assert.doesNotMatch(pageText(), /Interactive Components/);
+  assert.equal(doc.querySelector('[data-go="components"]'), null);
+  assert.ok(doc.querySelector(".ddmenu.mega"));
+  assert.ok(doc.querySelector('[data-act="langtoggle"]'));
+  go("load");
+  assert.ok(doc.querySelector('[data-homepreset="flatac"]'));
+  doc.querySelector('[data-homepreset="flatac"]').click();
+  assert.match(pageText(), /AC 1.5 ton/);
+  assert.match(pageText(), /Formula ও Guide/);
+  go("bill");
+  assert.match(pageText(), /Unit অনুযায়ী বিলের তালিকা/);
+  const units = doc.querySelector('[data-k="units"]');
+  units.value = "-5";
+  units.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  assert.match(pageText(), /ঋণাত্মক হতে পারে না/);
+  units.value = "180";
+  units.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  const kw = doc.querySelector('[data-k="kw"]');
+  kw.value = "2";
+  kw.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  assert.match(pageText(), /1,481\.55/);
+  doc.querySelector('[data-act="report"][data-pg="bill"]').click();
+  const saved = JSON.parse(dom.window.localStorage.getItem("ww-report") || "[]");
+  assert.ok(saved.some(r => r.pg === "bill"), "report persisted to localStorage");
+  go("report");
+  assert.match(pageText(), /বিদ্যুৎ বিল/);
 });
 test("v0.30 cable: type, standard, derating, resistance, peak voltage", () => {
   go("cable"); doc.querySelector('[data-act="example"]').click();

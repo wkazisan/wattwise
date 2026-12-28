@@ -53,6 +53,7 @@ WW.register({
       checks: [
         [loading>85?"warn":"ok", loading>85?"Loading 85%-এর বেশি — পরের size ভাবো":"Loading ঠিক আছে (60–85% ভালো)",
          "খুব হালকা load-এ (30%-এর কম) diesel generator-এ wet stacking হতে পারে — আনুমানিক"],
+        [need>1000?"bad":"ok", need>1000?"দরকার "+h.f(need,0)+" kVA — এই তালিকার সবচেয়ে বড় 1000 kVA-ও যথেষ্ট নয়, বড়/parallel generator design যাচাই করে নিবেন":"Generator size তালিকার মধ্যে আছে",""],
         [v.starter==="dol"&&mhp>=10?"warn":"ok",
          v.starter==="dol"&&mhp>=10?"বড় motor DOL-এ চালালে generator বড় লাগবে — Star-Delta/VFD-তে size কমবে":"Starter অনুযায়ী starting ধরা হয়েছে",
          "Starting গুণক আনুমানিক thumb rule"]

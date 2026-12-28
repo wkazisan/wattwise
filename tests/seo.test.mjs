@@ -24,9 +24,9 @@ test("robots.txt: সব allow, sitemap link, JS/CSS block নয়", () => {
 test("sitemap.xml: home + 22 calculator + maths + policy/about + main page, কোনো # নয়", () => {
   const x = read("sitemap.xml");
   const locs = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 60); // report/settings noindex, not in sitemap
+  assert.equal(locs.length, 59); // report/settings noindex; components removed (V10.0)
   assert.equal(locs[0], "https://wattwise.asf.sale/");
-  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "components", "guides", "guides/electricity-bill-bangladesh", "privacy-policy", "use-policy"])
+  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "guides", "guides/electricity-bill-bangladesh", "privacy-policy", "use-policy"])
     assert.ok(locs.includes("https://wattwise.asf.sale/" + p), p);
   assert.ok(locs.every((u) => !u.includes("#")));
   assert.equal(new Set(locs).size, locs.length);
@@ -92,7 +92,7 @@ test("llms.txt: summary + 22 calculator clean link", () => {
   for (const p of ["electricity-bill-calculator", "load-calculator", "pf-pfi-calculator", "solar-pv-calculator", "library", "reference", "about-me"])
     assert.ok(links.includes(p), p);
   assert.ok(!l.includes("#/"), "hash URL নয়");
-  const calc = links.filter((p) => !["library", "reference", "privacy-policy", "use-policy", "about-me", "components", "guides"].includes(p));
+  const calc = links.filter((p) => !["library", "reference", "privacy-policy", "use-policy", "about-me", "guides"].includes(p));
   assert.equal(new Set(calc).size, 22);
 });
 
@@ -108,7 +108,7 @@ test("guides + prerender static HTML + AI SEO", () => {
   assert.equal((g.match(/slug:'/g) || []).length, 8);
   for (const f of ["guides/index.html", "guides/earthing-system/index.html",
                    "electricity-bill-calculator/index.html",
-                   "electricity-bill-calculator/maths/index.html", "components/index.html"]) {
+                   "electricity-bill-calculator/maths/index.html"]) {
     const h = read(f);
     assert.match(h, /<h1>/, f);
     assert.match(h, /rel="canonical" href="https:\/\/wattwise\.asf\.sale\//, f);
@@ -184,8 +184,8 @@ test("load stability: font preload + optional, reserved count width, scrollbar g
   assert.equal((h.match(/rel="preload" as="font"/g) || []).length, 4);
   const css = read("assets/css/app.css");
   assert.match(css, /scrollbar-gutter:stable/);
-  assert.match(css, /\.views\{[^}]*min-width:96px/);
-  assert.match(css, /#viewcount\{min-width:120px/);
+  // V10.0: view counts hidden on pages
+  assert.doesNotMatch(read("index.html"), /viewcount|বার দেখা/);
 });
 
 test("Old short slugs redirect to real calculator pages (vercel.json + _redirects)", () => {
@@ -230,4 +230,20 @@ test("guide titles <=60, maths descriptions <=160, report/settings noindex", () 
     assert.match(read(`${p}/index.html`), /name="robots" content="noindex,follow"/, p);
     assert.ok(!read("sitemap.xml").includes(`wattwise.asf.sale/${p}<`), p + " in sitemap");
   }
+});
+
+test("V10.0 Alpha phase 1: components gone, bill table, mega nav, lang toggle", () => {
+  const h = read("index.html");
+  assert.doesNotMatch(h, /Interactive Components|data-go="components"/);
+  assert.match(h, /class="ticker"/);
+  assert.match(h, /class="herostats"/);
+  assert.match(h, /ddmenu mega/);
+  assert.match(h, /data-act="langtoggle"/);
+  const bill = read("electricity-bill-calculator/index.html");
+  assert.match(bill, /Unit অনুযায়ী বিলের তালিকা/);
+  assert.match(bill, /1000 unit/);
+  assert.match(bill, /মিটার ভাড়া বাদ/);
+  assert.ok(!read("sitemap.xml").includes("/components<"));
+  const v = JSON.parse(read("vercel.json"));
+  assert.ok(v.redirects.some(r => r.source === "/components" && r.destination === "/library"));
 });

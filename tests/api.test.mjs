@@ -93,7 +93,6 @@ test("vercel.json rewrite /api গিলবে না, clean URL অক্ষত
 test("client: idle-এ count, batched /api/views, abacus fallback, cache display", () => {
   const a = read("assets/js/app.js");
   assert.match(a, /requestIdleCallback/);
-  assert.match(a, /fetch\('\/api\/views'/);
   assert.match(a, /fetch\('\/api\/view'/);
   assert.match(a, /abacus\.jasoncameron\.dev/);
   assert.match(a, /ww_seen_/);
@@ -103,10 +102,10 @@ test("client: idle-এ count, batched /api/views, abacus fallback, cache display
   assert.doesNotMatch(fill, /abacusCount/);
   // 'pf' 2-অক্ষর key abacus 400 দিত — pf-page হয়ে যায়
   assert.match(a, /function abacusKey\(p\)\{return p\.length<3\?p\+'-page':p;\}/);
-  // billসহ সব page-এ counter placeholder সঙ্গে সঙ্গে + একই countPageView(page)
-  assert.match(a, /id="viewcount"[^>]*>👁 … বার দেখা<\/div>/);
+  // V10.0: view count পেজে দেখানো হয় না, backend counting countPageView-এই থাকে
+  assert.doesNotMatch(a, /id="viewcount"/);
+  assert.doesNotMatch(a, /data-views/);
   assert.match(a, /countPageView\(/);
-  assert.equal((a.match(/\/api\/views/g) || []).length, 1);
 });
 
 test("sw.js: cache v14, /api কখনো cache নয়", () => {
@@ -206,11 +205,11 @@ test("APK download system: WattWise.apk, version in section/app, counts, update 
   assert.match(open, /Access-Control-Allow-Origin/);
   const app = read("assets/js/app.js");
   assert.match(app, /Android APK/);
-  assert.match(app, /beta v0\.30/);
+  assert.match(app, /beta v0\.40/);
   assert.match(app, /\/api\/apk-download/);
   const ver = JSON.parse(read("app-version.json"));
-  assert.equal(ver.version, "0.30.0");
-  assert.equal(ver.versionCode, 30);
+  assert.equal(ver.version, "0.40.0");
+  assert.equal(ver.versionCode, 40);
   const cron = read("api/cron-weekly-views.js");
   assert.match(cron, /apkCounts/);
   const gs = read("docs/google-sheet-views.gs");
