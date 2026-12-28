@@ -110,7 +110,7 @@
     {
       "source": "/components",
       "destination": "/library",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/privacy",
@@ -335,7 +335,7 @@
     {
       "source": "/maths",
       "destination": "/library",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/home",
@@ -370,7 +370,7 @@
     {
       "source": "/Components",
       "destination": "/library",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/Electricity-Bill-Calculator",
@@ -396,6 +396,116 @@
       "source": "/About-Me",
       "destination": "/about-me",
       "permanent": false
+    },
+    {
+      "source": "/load-calculator/maths",
+      "destination": "/load-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/cable-voltage-drop-calculator/maths",
+      "destination": "/cable-voltage-drop-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/protection-device-calculator/maths",
+      "destination": "/protection-device-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/earthing-calculator/maths",
+      "destination": "/earthing-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/electricity-bill-calculator/maths",
+      "destination": "/electricity-bill-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/pf-pfi-calculator/maths",
+      "destination": "/pf-pfi-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/transformer-calculator/maths",
+      "destination": "/transformer-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/basic-tools-calculator/maths",
+      "destination": "/basic-tools-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/phase-balancing-calculator/maths",
+      "destination": "/phase-balancing-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/motor-calculator/maths",
+      "destination": "/motor-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/ups-ips-battery-calculator/maths",
+      "destination": "/ups-ips-battery-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/generator-calculator/maths",
+      "destination": "/generator-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/solar-pv-calculator/maths",
+      "destination": "/solar-pv-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/ir-test-calculator/maths",
+      "destination": "/ir-test-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance-checklist-calculator/maths",
+      "destination": "/maintenance-checklist-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/short-circuit-calculator/maths",
+      "destination": "/short-circuit-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/protection-coordination-relay-calculator/maths",
+      "destination": "/protection-coordination-relay-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/safety-calculator/maths",
+      "destination": "/safety-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/electronics-study-tools-calculator/maths",
+      "destination": "/electronics-study-tools-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/lightning-lps-calculator/maths",
+      "destination": "/lightning-lps-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/busbar-calculator/maths",
+      "destination": "/busbar-calculator#formula",
+      "permanent": true
+    },
+    {
+      "source": "/wiring-quick-reference-calculator/maths",
+      "destination": "/wiring-quick-reference-calculator#formula",
+      "permanent": true
     }
   ],
   "cleanUrls": true

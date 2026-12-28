@@ -1,5 +1,13 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2026-12-29 — SEO audit fixes (cache v36)
+
+- Components redirect is now permanent (308); all 22 maths pages consolidated into their calculator page formula section with permanent 308 redirects to the #formula anchor, removed from sitemap and internal links.
+- Sitemap: real per-page lastmod, privacy/use policy excluded (35 URLs).
+- Shorter home title, longer library and calculator meta descriptions, IR description trimmed to 160 characters.
+- Related guide links from calculator pages; per-calculator WebApplication and FAQ schema; expanded calculator FAQ.
+- Bill calculation unchanged: 180 units / 2 kW = ৳1,481.55.
+
 ## 2026-12-28 — v0.40 with V10.0 Alpha design, phase 1 (cache v35)
 
 - Emerald/mint BITAC-style shell: off-white background, white rounded cards, pill buttons, notice ticker and hero stat card.

@@ -21,12 +21,12 @@ test("robots.txt: সব allow, sitemap link, JS/CSS block নয়", () => {
   assert.doesNotMatch(r, /Disallow: \/(assets|.*\.js)/);
 });
 
-test("sitemap.xml: home + 22 calculator + maths + policy/about + main page, কোনো # নয়", () => {
+test("sitemap.xml: home + 22 calculator + guides + main page, maths/policy বাদ, কোনো # নয়", () => {
   const x = read("sitemap.xml");
   const locs = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 59); // report/settings noindex; components removed (V10.0)
+  assert.equal(locs.length, 35); // 22 calc + home/library/guides/reference/about + 8 guides; maths consolidated, policy excluded
   assert.equal(locs[0], "https://wattwise.asf.sale/");
-  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "guides", "guides/electricity-bill-bangladesh", "privacy-policy", "use-policy"])
+  for (const p of ["electricity-bill-calculator", "load-calculator", "library", "reference", "solar-pv-calculator", "lightning-lps-calculator", "busbar-calculator", "wiring-quick-reference-calculator", "about-me", "guides", "guides/electricity-bill-bangladesh"])
     assert.ok(locs.includes("https://wattwise.asf.sale/" + p), p);
   assert.ok(locs.every((u) => !u.includes("#")));
   assert.equal(new Set(locs).size, locs.length);
@@ -221,8 +221,10 @@ test("guide titles <=60, maths descriptions <=160, report/settings noindex", () 
     const t = h.match(/<title>([^<]+)<\/title>/)[1];
     assert.ok(t.length <= 60, slug + " title " + t.length);
   }
+  assert.ok(!read("sitemap.xml").includes("/maths<"), "maths in sitemap");
+  assert.ok(!read("sitemap.xml").includes("privacy-policy<"), "privacy in sitemap");
   for (const slug of ["busbar-calculator","ir-test-calculator","lightning-lps-calculator","motor-calculator","phase-balancing-calculator","protection-device-calculator","safety-calculator","short-circuit-calculator","solar-pv-calculator","ups-ips-battery-calculator","wiring-quick-reference-calculator"]) {
-    const h = read(`${slug}/maths/index.html`);
+    const h = read(`${slug}/index.html`);
     const d = h.match(/name="description" content="([^"]+)"/)[1];
     assert.ok(d.length <= 160, slug + " desc " + d.length);
   }
@@ -245,5 +247,6 @@ test("V10.0 Alpha phase 1: components gone, bill table, mega nav, lang toggle", 
   assert.match(bill, /মিটার ভাড়া বাদ/);
   assert.ok(!read("sitemap.xml").includes("/components<"));
   const v = JSON.parse(read("vercel.json"));
-  assert.ok(v.redirects.some(r => r.source === "/components" && r.destination === "/library"));
+  assert.ok(v.redirects.some(r => r.source === "/components" && r.destination === "/library" && r.permanent === true));
+  assert.ok(v.redirects.some(r => r.source === "/pf-pfi-calculator/maths" && r.destination === "/pf-pfi-calculator#formula" && r.permanent === true));
 });

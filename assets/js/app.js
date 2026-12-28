@@ -105,13 +105,13 @@ function defaults(){return {
 var S=defaults();
 try{var _tp=localStorage.getItem('ww-theme');if(['auto','light','dark'].indexOf(_tp)>-1)S.settings.theme=_tp;}catch(e){}
 /* Clean URL routing: / = home, /bill, /load ... ; পুরনো #/bill link-ও চলে (replace হয়ে /bill হয়) */
-function pathFor(p){if(p==='home')return '/';if(p.indexOf('guide:')===0)return '/guides/'+p.slice(6);if(p.indexOf('maths:')===0)return '/'+SLUGS[p.slice(6)]+'/maths';if(SLUGS[p])return '/'+SLUGS[p];return '/'+p;}
+function pathFor(p){if(p==='home')return '/';if(p.indexOf('guide:')===0)return '/guides/'+p.slice(6);if(p.indexOf('maths:')===0)return '/'+SLUGS[p.slice(6)]+'#formula';if(SLUGS[p])return '/'+SLUGS[p];return '/'+p;}
 function pageFromLocation(){
   var h=(location.hash||'').replace(/^#\/?/,'');
   var p=(h||(location.pathname||'/').replace(/^\/+|\/+$/g,'')).toLowerCase();
   if(!p)return 'home';
   if(p.indexOf('guides/')===0)return 'guide:'+p.slice(7);
-  if(p.slice(-6)==='/maths'){var base=p.slice(0,-6);var id=SLUG_TO_ID[base]||base;return SLUGS[id]?'maths:'+id:'library';}
+  if(p.slice(-6)==='/maths'){var base=p.slice(0,-6);var id=SLUG_TO_ID[base]||base;return SLUGS[id]?id:'library';}
   if(SLUG_TO_ID[p])return SLUG_TO_ID[p];
   if(REMOVED_PAGES.indexOf(p)>-1)return 'library';
   if(p==='privacy')return 'privacy-policy';
@@ -1362,7 +1362,7 @@ solarpv:{h:'Rooftop solar sizing — কত kW panel লাগবে',
 };
 function landingHtml(page){
   var L=LANDING[page];if(!L)return '';
-  var h='<section class="card" style="margin-top:16px"><h2>'+esc(L.h)+'</h2><p>'+esc(L.p)+'</p>';
+  var h='<section class="card" id="formula" style="margin-top:16px"><h2>'+esc(L.h)+'</h2><p>'+esc(L.p)+'</p>';
   h+='<h3>Formula</h3><ol class="mathslist">'+L.f.map(function(x){return '<li><code>'+esc(x)+'</code></li>';}).join('')+'</ol>';
   h+='<h3>উদাহরণ</h3><p>'+esc(L.e)+'</p>';
   h+='<h3>সাধারণ প্রশ্ন</h3>'+L.q.map(function(q){return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('');
@@ -1396,17 +1396,21 @@ function calcExtras(page){
   if(LANDING[page])h+=landingHtml(page);
   else{
     var t=TOOLS[page],rows=MATHS[page]||[];
-    h+='<section class="card" style="margin-top:16px"><h2>'+esc(t.n)+' — Formula ও Guide</h2><p>'+esc(t.d)+'</p>';
+    h+='<section class="card" id="formula" style="margin-top:16px"><h2>'+esc(t.n)+' — Formula ও Guide</h2><p>'+esc(t.d)+'</p>';
     if(rows.length)h+='<h3>Formula</h3><ol class="mathslist">'+rows.map(function(r){
       return '<li><code>'+esc(r)+'</code></li>';}).join('')+'</ol>';
     h+='<h3>উদাহরণ</h3><p>উপরে “উদাহরণ বসান” চাপলেই তৈরি মান বসে ফল দেখা যাবে — তারপর নিজের মান বদলে নিন, ফল সঙ্গে সঙ্গে বদলাবে। সূত্র: '+esc(TOOL_SRC[page]||'BNBC/BERC')+'।</p>'+
       '<h3>সাধারণ প্রশ্ন</h3>'+
       '<details class="steps"><summary>এই হিসাব কি চূড়ান্ত?</summary><div class="body"><p>না, প্রাথমিক ধারণার জন্য। বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p></div></details>'+
       '<details class="steps"><summary>মান কোথা থেকে এসেছে?</summary><div class="body"><p>সূত্র: '+esc(TOOL_SRC[page]||'BNBC/BERC')+'। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p></div></details>'+
+      '<details class="steps"><summary>কোন size নেব?</summary><div class="body"><p>হিসাবের মানের পরের BD-তে পাওয়া available size-টাই suggestion-এ আসে — exact size বাজারে না থাকলে ছোটটা নয়, পরের বড়টা নিন।</p></div></details>'+
+      '<details class="steps"><summary>উদাহরণ দিয়ে কীভাবে যাচাই করব?</summary><div class="body"><p>“উদাহরণ বসান” চাপলে তৈরি মান বসবে; উপরের formula-তে সেই মান বসিয়ে নিজে হিসাব করে result মিলিয়ে দেখুন।</p></div></details>'+
       '</section>';
   }
+  var _g=(typeof GUIDES!=='undefined'?GUIDES:[]).filter(function(g){return g.calc===page;})[0];
+  if(_g)h+='<div class="card" style="margin-top:16px"><h2>সম্পর্কিত Guide</h2><a class="rellink" href="/guides/'+_g.slug+'" data-go="guide:'+_g.slug+'"><span>'+esc(_g.t)+'</span><span>›</span></a></div>';
   if(page==='bill')h+=billUnitTable()+prepaidApplianceSection();
-  h+='<div class="mathsbar"><a class="btn primary" href="'+pathFor('maths:'+page)+'" data-go="maths:'+page+'">📐 এই হিসাবের গণিত / Formula দেখুন</a></div>';
+  h+='<div class="mathsbar"><a class="btn primary" href="#formula">📐 এই হিসাবের গণিত / Formula দেখুন</a></div>';
   return h;
 }
 var MATHS={
@@ -1545,7 +1549,7 @@ if(window.matchMedia){
 /* ================= SEO: per-page title/meta/canonical/OG/JSON-LD ================= */
 var SITE='https://wattwise.asf.sale';
 var PAGE_META={
- home:{t:'WattWise — বাংলাদেশের Electrical Calculator | বিল, Load, Cable',
+ home:{t:'WattWise — Electrical Calculator বাংলাদেশ | বিল, Cable',
        d:'বাংলাদেশের BNBC, DESCO ও BERC জুন ২০২৬ নিয়মে বিদ্যুৎ বিল, load, cable size, MCB, earthing, solarসহ ২২ calculator — ফ্রি, open source, অফলাইনেও চলে।'},
  library:{t:'সব Calculator — WattWise | ২২ Electrical Calculator',
        d:'WattWise-এর সব ২২ electrical calculator এক জায়গায়: বাসা ও বিল, energy ও ব্যাকআপ, শিল্প ও সেফটি, line ও power system, study tools।'},
@@ -1580,6 +1584,7 @@ function updateMeta(){
     d:TOOLS[page].d+' সূত্র: '+(TOOL_SRC[page]||'BNBC/BERC')+'। ফ্রি, রেজিস্ট্রেশন ছাড়াই।'};
   if(!m)m=PAGE_META.home;
   var url=SITE+pathFor(page);
+  if(m.d&&m.d.length>160)m.d=m.d.slice(0,157).replace(/\s+\S*$/,'')+'…';
   document.title=m.t;
   var robots=document.querySelector('meta[name="robots"]');
   if(page==='report'||page==='settings'){if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots);}robots.content='noindex,follow';}
@@ -1620,6 +1625,9 @@ function updateMeta(){
         datePublished:'2026-12-20',dateModified:'2026-12-27',image:SITE+'/assets/og-image.png',publisher:{'@type':'Organization',name:'WattWise',url:SITE+'/',logo:{'@type':'ImageObject',url:SITE+'/assets/og-image.png'}},author:{'@id':'https://wkazisan.pro.bd/#person'}});
         graph.push({'@type':'FAQPage',mainEntity:g2.faq.map(function(q){
           return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});}}
+    if(TOOLS[page]){graph.push({'@type':'WebApplication','@id':url+'#calculator',name:toolTitle(TOOLS[page].n),url:url,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:'bn',description:m.d,offers:{'@type':'Offer',price:'0',priceCurrency:'BDT'},isPartOf:{'@id':SITE+'/#app'},author:{'@id':'https://wkazisan.pro.bd/#person'}});
+      var _fq=(typeof LANDING!=='undefined'&&LANDING[page])?LANDING[page].q:[['এই হিসাব কি চূড়ান্ত?','না, প্রাথমিক ধারণার জন্য। বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।'],['মান কোথা থেকে এসেছে?','সূত্র: '+(TOOL_SRC[page]||'BNBC/BERC')+'।'],['কোন size নেব?','হিসাবের পরের BD-তে পাওয়া available size-টাই suggestion-এ আসে।'],['উদাহরণ দিয়ে কীভাবে যাচাই করব?','উদাহরণ বসিয়ে formula-তে মান বসিয়ে নিজে হিসাব করে মিলিয়ে দেখুন।']];
+      graph.push({'@type':'FAQPage',mainEntity:_fq.map(function(q){return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});}
     if(page==='home')graph.push({'@type':'FAQPage',mainEntity:FAQ_HOME.map(function(q){
       return {'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}};})});
     ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});
