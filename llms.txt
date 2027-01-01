@@ -1,6 +1,6 @@
 # WattWise
 
-> Bangladesh electrical calculator, beta v0.40, open source MIT, built with Muse AI. 22 calculators + 8 Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.
+> Bangladesh electrical calculator, beta v0.50, open source MIT, built with Muse AI. 22 calculators + 8 Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.
 
 ## Calculators
 - [Load Calculator](https://wattwise.asf.sale/load-calculator): যন্ত্র select করলেই গড় watt আসবে — মোট load, তার, MCB, voltage drop সব একসঙ্গে।

@@ -91,7 +91,7 @@ var MODULES=[
 function defaults(){return {
  home:{q:'',cat:'সব'},
  library:{q:'',phase:'সব',open:null},
- load:{rows:[{item:'',qty:'',watt:''}],demand:0.8,pf:0.9,length:'',phase:'auto'},
+ load:{rows:[{item:'',qty:'',watt:''}],demand:0.8,pf:0.9,length:'',phase:'auto',days:30},
  cable:{power:'',phase:'1',pf:0.9,length:'',size:'auto',mat:'cu',derate:100,type:'bya',install:'conduit',ambient:35,grouping:'1',sysv:'230'},
  protection:{type:'',device:'auto',power:'',phase:'1',pf:0.9,cable:'auto',fault:'',rcd:'30'},
  earthing:{soil:'',rho:'',length:3,dia:1.6,rods:'',target:10,method:'rod',rodtype:'gi',pipetype:'gi',pipedia:5,pipewall:3.2,perforated:'yes',backfill:'charcoal',platetype:'cu',platew:0.6,plateh:0.6,platethick:3,platedepth:3,chemtype:'compound',bore:20,compoundkg:25,watering:'6m'},
@@ -206,7 +206,10 @@ var TRUST={
 function head(title,sub,pg,opts){
   opts=opts||{};
   if(TRUST[pg])sub=(sub?sub+' ':'')+'<span class="trustline">'+TRUST[pg]+'</span>';
-  return '<div class="phead">'+(opts.back?'<button class="btn backbtn" data-go="'+(typeof opts.back==='string'?opts.back:'library')+'" aria-label="ফিরে যান">'+ic('back')+'</button>':'')+
+  var crumb='';
+  if(TOOLS[pg])crumb='<nav class="crumb" aria-label="Breadcrumb"><a href="/" data-go="home">হোম</a> <span>/</span> <a href="/library" data-go="library">Calculator</a> <span>/</span> <span aria-current="page">'+esc(TOOLS[pg].n)+'</span></nav>';
+  else if(pg==='guides'||pg==='guide')crumb='<nav class="crumb" aria-label="Breadcrumb"><a href="/" data-go="home">হোম</a> <span>/</span> <span aria-current="page">Guide ও লেখা</span></nav>';
+  return crumb+'<div class="phead">'+(opts.back?'<button class="btn backbtn" data-go="'+(typeof opts.back==='string'?opts.back:'library')+'" aria-label="ফিরে যান">'+ic('back')+'</button>':'')+
   '<div class="tt"><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div></div>';}
 function actionBar(pg){
   if(!TOOLS[pg])return '';
@@ -229,7 +232,7 @@ try{if(localStorage.getItem('ww-lang')==='en')WW_LANG='en';}catch(e){}
 var WW_I18N=[
  ['বাংলাদেশের Electrical Calculator','Electrical Calculator for Bangladesh'],
  ['ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে','Electrical calculations — easy, accurate, offline'],
- ['টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.40।',' calculators for electricians, diploma/BSc engineers and homeowners. Completely free, open source, beta v0.40.'],
+ ['টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.50।',' calculators for electricians, diploma/BSc engineers and homeowners. Completely free, open source, beta v0.50.'],
  ['🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)','🧾 Electricity bill (BERC 2026)'],
  ['সব Calculator','All Calculators'],['বিভাগ ▼','Categories ▼'],['আরো ▼','More ▼'],['আরো','More'],
  ['হোম','Home'],['Guide ও লেখা','Guides & articles'],['হিসাব (','Calculators ('],
@@ -239,7 +242,7 @@ var WW_I18N=[
  ['টা ফ্রি calculator',' free calculators'],['ফ্রি calculator','free calculators'],
  ['হিসাব করুন','Calculate'],['উদাহরণ বসান','Load example'],['রিসেট (মুছুন)','Reset (clear)'],
  ['Report-এ যোগ','Add to Report'],['একটার ফল পরেরটার input','One result feeds the next'],
- ['সম্প্রতি ব্যবহৃত','Recently used'],['পুরো পরিকল্পনা','The full plan'],['সাধারণ প্রশ্ন','Common questions'],
+ ['সম্প্রতি ব্যবহৃত','Recently used'],['সাধারণ প্রশ্ন','Common questions'],
  ['calculator — সব চলছে','calculators — all working'],['সব 22 calculator দেখুন','See all 22 calculators'],
  ['কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে দেখুন।','Nothing found. Try another word.'],
  ['কিছু পাওয়া যায়নি।','Nothing found.'],['Calculator Library','Calculator Library'],
@@ -441,6 +444,13 @@ function countPageView(p){
   });
 }
 
+function helplineStrip(){
+  var lines=[['DESCO','16120'],['DPDC','16116'],['BREB পল্লী বিদ্যুৎ','16899'],['NESCO','16603'],['BPDB','16200'],['WZPDCL','16117']];
+  return '<section class="helpline" aria-label="বিদ্যুৎ হেল্পলাইন"><div class="hltext"><span class="hlicon">☎</span><div><h2>বিদ্যুৎ নেই বা বিলে সমস্যা?</h2><p>আপনার বিতরণ কোম্পানিতে কল করুন — যেকোনো ফোন থেকে ফ্রি, 24/7।</p></div></div>'+
+    '<div class="hlgrid">'+lines.map(function(x){
+      return '<a class="hlcard" href="tel:'+x[1]+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></a>';}).join('')+
+    '<a class="hlcard hlmain" href="tel:16999"><span>☎ বিদ্যুৎ বিভাগ কেন্দ্রীয় সেবা</span><b>16999</b></a></div></section>';
+}
 /* ================= ১. Home ================= */
 function pgHome(){
   var q=S.home.q.trim().toLowerCase();
@@ -448,7 +458,7 @@ function pgHome(){
   var h='<div class="ticker" role="note"><span class="tickerin">📢 BERC জুন ২০২৬ tariff অনুযায়ী বিল হিসাব · BNBC 2020 voltage drop সীমা 2.5% · Net metering export credit 90% · সব 22 calculator অফলাইনেও চলে · হিসাব চূড়ান্ত নয়, যাচাই করে নিবেন</span></div>';
   h+='<section class="hero"><div class="eyebrow">BANGLADESH ELECTRICAL ENGINEERING SUITE · BNBC · DESCO/DPDC · BERC জুন ২০২৬</div>'+
     '<h1>ইলেকট্রিক্যাল হিসাব এখন সহজ, নির্ভুল ও অফলাইনে</h1>'+
-    '<p>'+TOOL_ORDER.length+'টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.40।</p>'+
+    '<p>'+TOOL_ORDER.length+'টা calculator, electrician, diploma/BSc engineer আর বাড়ির মালিকের জন্য। সম্পূর্ণ ফ্রি, open source, beta v0.50।</p>'+
     '<a class="btn primary herocta" href="/electricity-bill-calculator" data-go="bill">🧾 বিদ্যুৎ বিল হিসাব (BERC ২০২৬)</a>'+
     '<div class="herostats"><div class="hs"><b>'+TOOL_ORDER.length+'</b><span>calculator — সব চলছে</span></div>'+
     '<div class="hs"><b>90%</b><span>net metering export credit</span></div>'+
@@ -472,13 +482,10 @@ function pgHome(){
       .map(function(x,i,a){return '<button class="step" data-go="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'+
         (i<a.length-1?'<span class="arr">'+ic('arrow')+'</span>':'');}).join('')+'</div></div>';
     if(recent.length)h+='<h2 class="sect">সম্প্রতি ব্যবহৃত</h2><div class="toolgrid">'+recent.map(toolCard).join('')+'</div>';
-    h+='<h2 class="sect">পুরো পরিকল্পনা</h2><div class="statstrip">'+
-      '<div class="s"><div class="n">'+TOOL_ORDER.length+'</div><div class="l">calculator — সব চলছে</div></div>'+
-      '<div class="s"><div class="n">90%</div><div class="l">net metering export credit (10% maintenance charge বাদ)</div></div>'+
-      '<div class="s"><div class="n">2.5%</div><div class="l">BNBC voltage drop-এর সীমা</div></div></div>'+
-      '<div style="margin-top:14px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব '+TOOL_ORDER.length+' calculator দেখুন</a></div>';
-    if(!window.WW_APP)h+='<div class="card" style="margin-top:26px"><h2>📱 Android APK — offline-এও চলবে</h2><p class="hint">APK install করে internet ছাড়াই সব 22 calculator আর guide ব্যবহার করুন। Version: <b>beta v0.40</b> · <span id="apkdlcount">download count আসতেছে…</span></p><a class="btn primary" href="/api/apk-download" download>'+ic('download')+'WattWise.apk download করুন</a><p class="hint" style="margin-top:8px">Install-এর সময় “unknown source” allow করতে হতে পারে (Play Store-এর বাইরে বলে)। নতুন update এলে app-এই জানিয়ে দেবে।</p></div>';
-    h+='<h2 class="sect">সাধারণ প্রশ্ন</h2><div class="card">'+FAQ_HOME.map(function(q){
+    h+='<div style="margin-top:22px"><a class="btn navy" href="/library" data-go="library">'+ic('grid')+'সব '+TOOL_ORDER.length+' calculator দেখুন</a></div>';
+    h+=helplineStrip();
+    if(!window.WW_APP)h+='<div class="card" style="margin-top:26px"><h2>📱 Android APK — offline-এও চলবে</h2><p class="hint">APK install করে internet ছাড়াই সব 22 calculator আর guide ব্যবহার করুন। Version: <b>beta v0.50</b> · <span id="apkdlcount">download count আসতেছে…</span></p><a class="btn primary" href="/api/apk-download" download>'+ic('download')+'WattWise.apk download করুন</a><p class="hint" style="margin-top:8px">Install-এর সময় “unknown source” allow করতে হতে পারে (Play Store-এর বাইরে বলে)। নতুন update এলে app-এই জানিয়ে দেবে।</p></div>';
+    h+='<h2 class="sect">সাধারণ প্রশ্ন</h2><div class="card faqcard">'+FAQ_HOME.map(function(q){
       return '<details class="steps"><summary>'+esc(q[0])+'</summary><div class="body"><p>'+esc(q[1])+'</p></div></details>';}).join('')+'</div>';
   }
   return h;
@@ -521,33 +528,41 @@ function appRow(r,i){
 
 /* V10.0 Alpha: home-type presets — existing APPLIANCES data দিয়েই rows বসে */
 var HOME_PRESETS={
- room:{n:'এক রুম / মেস',rows:[[0,2],[2,1],[11,1]]},
- smallflat:{n:'ছোট ফ্ল্যাট',rows:[[0,6],[1,2],[2,3],[9,1],[11,1],[19,1]]},
- flatac:{n:'ফ্ল্যাট + AC',rows:[[0,8],[2,4],[7,1],[9,1],[11,1],[16,1],[19,1]]},
- largeflat:{n:'বড় ফ্ল্যাট',rows:[[0,12],[2,6],[7,2],[6,1],[9,1],[10,1],[11,2],[16,1],[15,1],[17,1]]},
- village:{n:'গ্রামের বাসা',rows:[[0,4],[2,2],[11,1],[22,1],[9,1]]},
- summer:{n:'গরমের peak',rows:[[0,8],[2,5],[7,2],[9,1],[29,1]]}
+ room:{n:'এক রুম / মেস',d:'2 light, 1 fan, phone, router',rows:[[0,2],[2,1],[11,1]]},
+ smallflat:{n:'ছোট ফ্ল্যাট',d:'2 room, fridge, TV, AC নেই',rows:[[0,6],[1,2],[2,3],[9,1],[11,1],[19,1]]},
+ flatac:{n:'ফ্ল্যাট + AC',d:'3 room, রাতে 1.5 ton AC',rows:[[0,8],[2,4],[7,1],[9,1],[11,1],[16,1],[19,1]]},
+ largeflat:{n:'বড় ফ্ল্যাট',d:'4 room, inverter AC, geyser',rows:[[0,12],[2,6],[7,2],[6,1],[9,1],[10,1],[11,2],[16,1],[15,1],[17,1]]},
+ village:{n:'গ্রামের বাসা',d:'Light, fan, TV, fridge',rows:[[0,4],[2,2],[11,1],[22,1],[9,1]]},
+ summer:{n:'গরমের peak',d:'দিনরাত fan, air cooler',rows:[[0,8],[2,5],[7,2],[9,1],[29,1]]}
 };
+var APP_CATS=[['Lights',[0,1]],['Fans ও Cooling',[2,3,4,5,29]],['AC',[6,7,8]],
+ ['Kitchen ও বাসা',[9,10,14,15,16,17,18,19,20,21]],['Electronics',[11,12,13,27,28]],
+ ['অন্যান্য',[22,23,24,25,26,30,31,32]]];
 function presetChips(){
-  return '<div class="preset"><span>বাসার ধরন অনুযায়ী preset:</span>'+
+  return '<section class="card presetcard"><h2>আপনার বাসার মতো একটা থেকে শুরু করুন</h2><div class="presetgrid">'+
     Object.keys(HOME_PRESETS).map(function(k){
-      return '<button data-homepreset="'+k+'">'+HOME_PRESETS[k].n+'</button>';}).join('')+
-    '<button data-act="appmodal">+ যন্ত্র খুঁজে যোগ করুন</button></div>'+
-    '<div class="appmodal" id="appmodal" hidden><div class="appmodalbox" role="dialog" aria-label="যন্ত্র যোগ করুন">'+
-    '<div class="appmodalhead"><b>যন্ত্র খুঁজে যোগ করুন</b><button class="btn small" data-act="appmodalclose">বন্ধ করুন</button></div>'+
-    '<input type="text" id="appq" placeholder="যন্ত্র খুঁজুন… যেমন: ফ্যান, AC, ফ্রিজ" aria-label="যন্ত্র খুঁজুন">'+
-    '<div class="applist" id="applist">'+APPLIANCES.map(function(ap,j){
-      return '<button data-addapp="'+j+'"><span>'+esc(ap[0])+'</span><b>'+(ap[1]||'—')+' W</b></button>';}).join('')+
-    '</div></div></div>';
+      return '<button class="presetcardbtn" data-homepreset="'+k+'"><b>'+HOME_PRESETS[k].n+'</b><span>'+HOME_PRESETS[k].d+'</span></button>';}).join('')+
+    '</div></section>'+
+    '<div class="appmodal" id="appmodal" hidden><div class="appmodalbox" role="dialog" aria-modal="true" aria-label="যন্ত্র যোগ করুন">'+
+    '<div class="appmodalhead"><b>যন্ত্র যোগ করুন</b><button class="iconbtn" data-act="appmodalclose" aria-label="বন্ধ করুন">'+ic('x')+'</button></div>'+
+    '<input type="text" id="appq" placeholder="খুঁজুন: fan, AC, fridge…" aria-label="যন্ত্র খুঁজুন">'+
+    '<div class="applist" id="applist">'+APP_CATS.map(function(c){
+      return '<div class="appcat"><h3>'+c[0]+'</h3><div class="appgrid">'+c[1].map(function(j){
+        var ap=APPLIANCES[j];
+        return '<button data-addapp="'+j+'"><span>'+esc(ap[0])+'</span><b>'+(ap[1]||'—')+' W</b></button>';}).join('')+'</div></div>';}).join('')+
+    '</div><button class="btn primary appdone" data-act="appmodalclose">Done</button></div></div>';
 }
 function pgLoad(){
   var st=S.load;
   return head('Load Calculator','আগে থেকে কিছু বসানো নেই — আপনার যন্ত্র select করুন, গড় watt নিজে আসবে, চাইলে বদলে নিন।','load',{back:1})+
-  legend()+presetChips()+'<div class="workspace"><div class="card"><h2>যন্ত্রের তালিকা</h2>'+
+  legend()+presetChips()+'<div class="workspace"><div class="card"><div class="yourapps"><h2>আপনার যন্ত্র</h2>'+
+  '<div class="daysstep"><span>মাসে দিন</span><button data-act="daysminus" aria-label="দিন কমান">−</button><b>'+esc(st.days||30)+'</b><button data-act="daysplus" aria-label="দিন বাড়ান">+</button></div></div>'+
   '<p class="hint">Select করলেই BNBC/DESCO-র গড় watt বসবে। সংখ্যা লিখলেই পাশে মোট। আরেকটা load চাইলে নিচের বোতাম।</p>'+
   '<div class="rowhead"><div>যন্ত্র</div><div>সংখ্যা</div><div>Watt / টি</div><div style="text-align:right">মোট</div><div>x</div></div>'+
   '<div id="rows">'+st.rows.map(appRow).join('')+'</div>'+
-  '<button class="addrow" data-act="addrow">'+ic('plus')+'আরেকটা যন্ত্র যোগ করুন</button>'+
+  '<div class="appbtns"><button class="btn primary" data-act="appmodal">'+ic('plus')+'যন্ত্র যোগ করুন</button>'+
+  '<button class="btn" data-act="customitem">Custom item</button>'+
+  '<button class="btn ghost" data-act="clearrows">Clear</button></div>'+
   '<div style="height:18px"></div><div class="frow">'+
     field('তার কত লম্বা হবে','মিটার',num('length',st.length,'যেমন 30'))+
     field('Phase','',sel('phase',st.phase,[['auto','Auto — নিজে ঠিক করবে'],['1','1-phase (230 V)'],['3','3-phase (400 V)']]))+
@@ -919,11 +934,46 @@ function pgBill(){
   '<div class="frow">'+field('Meter','',sel('meter',st.meter,[['1p','1-phase — ভাড়া ৳40'],['3p','3-phase — ভাড়া ৳250'],['own','নিজের কেনা — ভাড়া নেই']]))+
   field('মিটারের ধরন','',sel('prepaid',st.prepaid,[['no','পোস্টপেইড'],['yes','প্রিপেইড — 0.5% ছাড়']]))+'</div>'+
   field('দেরিতে বিল দেওয়া (late fee)','',sel('late',st.late,[['no','সময়মতো — late fee নেই'],['yes','দেরি হয়েছে — এককালীন 5% late fee']]))+
-  '<div class="frow">'+field('Prepaid recharge (থাকলে)','টাকা',num('recharge',st.recharge,'যেমন 1000'))+
-  field('মাসের প্রথম recharge?','',sel('first',st.first,[['yes','হ্যাঁ — demand + meter rent কাটবে'],['no','না — এই মাসে কাটা হয়ে গেছে']]))+'</div>'+
-  field('বাদ পড়া মাস','মাস',num('missed',st.missed,'0'))+
   '<p style="font-size:13.5px;color:var(--muted)">Meter rent সব সংস্থায় যাচাই করা মান 1-phase ৳40, 3-phase ৳250, নিজের meter ০। BREB ৳80 শোনা গেলেও প্রমাণ মেলেনি — receipt দেখে যাচাই করে নিবেন।</p></div>'+
-  '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>';
+  '<div class="resultcol"><div class="result" id="res"></div><div id="extra"></div></div></div>'+prepaidCard(st);
+}
+function prepaidCard(st){
+  var chips=[500,1000,2000,5000].map(function(a){
+    return '<button class="amtchip'+(String(st.recharge)===String(a)?' on':'')+'" data-recharge="'+a+'">৳'+a.toLocaleString('en-IN')+'</button>';}).join('');
+  return '<section class="card prepaidcard" id="prepaid"><h2>Prepaid recharge — meter-এ কত টাকা পৌঁছাবে</h2>'+
+  '<p class="hint">Recharge-এর টাকা আর sanctioned load দিলেই দেখা যাবে কত টাকা energy হিসেবে meter-এ যাবে, আর মাসের প্রথম recharge-এ কেন কম যায়।</p>'+
+  field('আপনি কত টাকা দেবেন','টাকা',num('recharge',st.recharge,'যেমন 600'))+
+  '<div class="amtchips">'+chips+'</div>'+
+  '<div class="frow"><div class="field"><label>Meter</label><div class="seg" role="group" aria-label="Phase">'+
+    '<button class="'+(st.meter==='1p'?'on':'')+'" data-meter="1p">Single phase</button>'+
+    '<button class="'+(st.meter==='3p'?'on':'')+'" data-meter="3p">Three phase</button></div></div>'+
+  field('Sanctioned load','kW',num('kw',st.kw,'যেমন 2'))+'</div>'+
+  '<div class="field"><label>কোন recharge?</label><div class="seg big" role="group" aria-label="প্রথম না দ্বিতীয় recharge">'+
+    '<button class="'+(st.first==='yes'?'on':'')+'" data-first="yes">প্রথম recharge<small>demand + meter rent কাটবে</small></button>'+
+    '<button class="'+(st.first==='no'?'on':'')+'" data-first="no">দ্বিতীয় recharge<small>এই মাসে কাটা হয়ে গেছে</small></button></div></div>'+
+  '<div class="missedrow"><span>এর আগে বাদ পড়া মাস</span><div class="daysstep"><button data-act="missedminus" aria-label="বাদ পড়া মাস কমান">−</button><b>'+esc(st.missed||0)+'</b><button data-act="missedplus" aria-label="বাদ পড়া মাস বাড়ান">+</button></div></div>'+
+  '<div id="prepaidres"></div></section>';
+}
+function prepaidResult(st,demand,rent){
+  var el=document.getElementById('prepaidres');if(!el)return;
+  if(st.prepaid!=='yes'){el.innerHTML='<div class="checks">'+check('warn','উপরে মিটারের ধরন “প্রিপেইড” select করুন','তাহলেই recharge-এর হিসাব এখানে আসবে')+'</div>';return;}
+  if(!has(st.recharge)||n(st.recharge)<=0){el.innerHTML='<div class="checks">'+check('warn','Recharge-এর টাকা লিখুন','যেমন 600 টাকা — VAT, demand charge, meter rent আর rebate ভাগ করে দেখানো হবে')+'</div>';return;}
+  var rec=n(st.recharge),months=(st.first==='yes'?1:0)+Math.max(0,Math.round(n(st.missed)||0));
+  var deduct=(demand+rent)*months,vatAmt=rec-rec/1.05;
+  var base=rec/1.05-deduct,rebate=base*0.005,toMeter=base*1.005;
+  var second=(rec/1.05)*1.005;
+  var wE=Math.max(0,toMeter/rec*100),wV=vatAmt/rec*100,wD=Math.max(0,deduct/rec*100);
+  el.innerHTML='<div class="prepaidout"><div class="pohead"><div><span class="rlabel">Meter-এ পৌঁছাবে</span><div class="big"><span class="amber">৳'+f(toMeter)+'</span></div></div>'+
+    '<div class="popay"><span>আপনি দিলেন</span><b>৳'+f(rec)+'</b></div></div>'+
+    '<div class="breakbar" aria-hidden="true"><span class="bb-vat" style="width:'+wV+'%"></span><span class="bb-fix" style="width:'+wD+'%"></span><span class="bb-energy" style="width:'+wE+'%"></span></div>'+
+    '<div class="breakrows">'+
+    '<div class="brow"><span><i class="dotc c-vat"></i>VAT (5%)</span><b>− ৳'+f(vatAmt)+'</b></div>'+
+    '<div class="brow"><span><i class="dotc c-fix"></i>Demand charge'+(months?' ('+months+' মাস)':'')+'</span><b>− ৳'+f(demand*months)+'</b></div>'+
+    '<div class="brow"><span><i class="dotc c-fix"></i>Meter rent'+(months?' ('+months+' মাস)':'')+'</span><b>− ৳'+f(rent*months)+'</b></div>'+
+    '<div class="brow"><span><i class="dotc c-reb"></i>Prepaid rebate (0.5%)</span><b>+ ৳'+f(rebate)+'</b></div></div>'+
+    '<p class="prepaidnote">'+(st.first==='yes'
+      ?'একই টাকা এই মাসে <b>দ্বিতীয় recharge</b> হিসেবে দিলে meter-এ যেত <b>৳'+f(second)+'</b> — fixed charge মাসে একবারই কাটে।'
+      :'এটা দ্বিতীয় recharge বলে demand charge + meter rent কাটেনি। মাসের প্রথম recharge-এ ওগুলো একসঙ্গে কাটে।')+'</p></div>';
 }
 function calcBill(){
   var st=S.bill;summaries.bill=null;
@@ -935,7 +985,7 @@ function calcBill(){
   if(has(st.kw)&&n(st.kw)<0){summaries.bill=null;
     $('#res').innerHTML='<div class="checks">'+check('bad','Sanctioned load ঋণাত্মক হতে পারে না — 0 বা তার বেশি kW লিখুন।')+'</div>';
     $('#extra').innerHTML=noticeBox();return;}
-  if(!has(st.units)){$('#res').innerHTML=emptyResult('মাসে কত unit ব্যবহার হয়েছে লিখুন।');$('#extra').innerHTML=noticeBox();return;}
+  if(!has(st.units)){$('#res').innerHTML=emptyResult('মাসে কত unit ব্যবহার হয়েছে লিখুন।');$('#extra').innerHTML=noticeBox();prepaidResult(st,(has(st.kw)?n(st.kw):0)*cat.demand,st.meter==='1p'?40:st.meter==='3p'?250:0);return;}
   var u=n(st.units),kw=has(st.kw)?n(st.kw):0,parts=[],energy=0;
   if(cat.rate){energy=u*cat.rate;parts=[[u,cat.rate,energy,cat.n+' flat rate']];}
   else if(u<=50&&u>0){energy=u*4.63;parts=[[u,4.63,energy,'lifeline (50 unit পর্যন্ত)']];}
@@ -967,16 +1017,7 @@ function calcBill(){
     (lateFee?stat('Late fee 5% (এককালীন)','৳'+f(lateFee),1):'')+'</div>';
   if(type==='lta'&&u>50&&u<=75)h+='<div class="checks">'+check('warn','50 unit পেরোলেই lifeline শেষ','51 unit থেকে প্রথম ধাপ ৳5.26/unit')+'</div>';
   if(type==='lta'&&u>400)h+='<div class="checks">'+check('warn','400 unit পেরোলেই slab-এর দাম প্রায় দেড় গুণ','401–600 unit-এ ৳15.01/unit — AC-র ব্যবহারই এখানে সবচেয়ে বড়')+'</div>';
-  if(st.prepaid==='yes'&&has(st.recharge)&&n(st.recharge)>0){
-    var rec=n(st.recharge),months=(st.first==='yes'?1:0)+Math.max(0,Math.round(n(st.missed)||0));
-    var deduct=(demand+rent)*months;
-    var toMeter=(rec/1.05-deduct)*1.005;
-    h+='<div class="secttl">Prepaid recharge-এ কত টাকা meter-এ যাবে</div><div class="statgrid" style="margin-top:0">'+
-      stat('Recharge','৳'+f(rec))+stat('VAT 5% বাদে','৳'+f(rec/1.05))+
-      stat('Demand + meter rent ('+months+' মাস)','− ৳'+f(deduct))+
-      stat('0.5% rebateসহ meter-এ','৳'+f(toMeter),1)+'</div>'+
-      '<div class="checks">'+check('warn','মাসের প্রথম recharge-এই demand charge + meter rent একসঙ্গে কাটে','একই মাসে দ্বিতীয় recharge-এ আবার কাটে না; বাদ পড়া মাসেরটা পরের recharge-এ একসঙ্গে কাটে')+'</div>';
-  }
+  prepaidResult(st,demand,rent);
   h+=racts('bill','<button class="btn" data-act="copybill">'+ic('copy')+'সারাংশ কপি</button>');
   $('#res').innerHTML=h;
   summaries.bill={t:'বিদ্যুৎ বিল',lines:[prov+', '+cat.n+', '+fi(u)+' unit'+(kw?', sanctioned '+kw+' kW':''),
@@ -1452,7 +1493,7 @@ function pgPolicy(kind){
   var h=head(priv?'Privacy Policy':'Use Policy',priv?'আপনার তথ্য কীভাবে থাকে':'WattWise ব্যবহারের শর্ত',priv?'privacy-policy':'use-policy');
   h+='<div class="card policy">'+(priv?
    '<h2>Privacy Policy</h2><p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p>':
-   '<h2>Use Policy</h2><p>WattWise beta v0.40 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p>')+
+   '<h2>Use Policy</h2><p>WattWise beta v0.50 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p>')+
    '<p><a href="/privacy-policy" data-go="privacy-policy">Privacy Policy</a> · <a href="/use-policy" data-go="use-policy">Use Policy</a></p></div>';
   return h;
 }
@@ -1508,17 +1549,34 @@ function pgGuides(){
   return '<a class="tool" href="/guides/'+g.slug+'" data-go="guide:'+g.slug+'"><span class="src">Guide · '+g.mins+' মিনিট</span><b>'+esc(g.t)+'</b><p>'+esc(g.d)+'</p></a>';}).join('')+'</div>';
  return h+noticeBox();
 }
+var GUIDE_LINKS=[['demand charge','bill','/electricity-bill-calculator'],
+ ['prepaid recharge','bill','/electricity-bill-calculator'],['voltage drop','guide:cable-size-selection','/guides/cable-size-selection'],
+ ['sanctioned load','guide:load-calculation-home','/guides/load-calculation-home'],['net metering','guide:solar-net-metering-bangladesh','/guides/solar-net-metering-bangladesh'],
+ ['power factor','guide:power-factor-pfi','/guides/power-factor-pfi'],['MCB','guide:mcb-rccb-selection','/guides/mcb-rccb-selection'],
+ ['RCCB','guide:mcb-rccb-selection','/guides/mcb-rccb-selection'],['earthing','guide:earthing-system','/guides/earthing-system'],
+ ['motor','guide:motor-starter-vfd','/guides/motor-starter-vfd'],['cable size','cable','/cable-voltage-drop-calculator'],
+ ['load calculation','load','/load-calculator'],['বিদ্যুৎ বিল','bill','/electricity-bill-calculator'],['slab','guide:electricity-bill-bangladesh','/guides/electricity-bill-bangladesh'],['voltage','cable','/cable-voltage-drop-calculator'],['VFD','guide:motor-starter-vfd','/guides/motor-starter-vfd'],['PFI','guide:power-factor-pfi','/guides/power-factor-pfi'],['solar','guide:solar-net-metering-bangladesh','/guides/solar-net-metering-bangladesh']];
+function linkifyGuide(text,slug){
+  var out=esc(text),used={};
+  GUIDE_LINKS.forEach(function(L){
+    if(L[1]==='guide:'+slug||used[L[1]])return;
+    var i=out.toLowerCase().indexOf(L[0].toLowerCase());
+    if(i<0)return;used[L[1]]=1;
+    out=out.slice(0,i)+'<a class="inlink" href="'+L[2]+'" data-go="'+L[1]+'">'+out.slice(i,i+L[0].length)+'</a>'+out.slice(i+L[0].length);
+  });
+  return out;
+}
 function pgGuide(slug){
  var g=guideBySlug(slug);if(!g)return pgGuides();
  var h=head(esc(g.t),esc(g.d),'guide',{back:'guides'});
  h+='<article class="card guidebody"><p class="hint">লিখেছেন: <a href="/about-me">Waiz Kuruni Ahmed Zisan</a> · প্রকাশ: 20 December 2026 · হালনাগাদ: 27 December 2026</p><h2>এই guide-এ যা আছে</h2><ul>'+g.body.map(function(sec){return '<li>'+esc(sec[0])+'</li>';}).join('')+'</ul>'+g.body.map(function(sec){
-   return '<h2>'+esc(sec[0])+'</h2><p>'+esc(sec[1])+'</p>';}).join('')+
+   return '<h2>'+esc(sec[0])+'</h2><p>'+linkifyGuide(sec[1],slug)+'</p>';}).join('')+
   '<h2>সাধারণ প্রশ্ন</h2>'+g.faq.map(function(q){
-   return '<h3>'+esc(q[0])+'</h3><p>'+esc(q[1])+'</p>';}).join('')+
+   return '<h3>'+esc(q[0])+'</h3><p>'+linkifyGuide(q[1],slug)+'</p>';}).join('')+
   guideTable(slug)+
   '<h2>তথ্যের সূত্র</h2><p>সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)। হিসাব চূড়ান্ত নয় — লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p>'+
   '<p><a class="btn primary" href="'+pathFor(g.calc)+'" data-go="'+g.calc+'">এবার calculator-এ হিসাব করুন →</a></p></article>';
- var rel=GUIDES.filter(function(x){return x.slug!==slug;}).slice(0,3);
+ var rel=GUIDES.filter(function(x){return x.slug!==slug;}).sort(function(a,b){return (catOf(b.calc)===catOf(g.calc)?1:0)-(catOf(a.calc)===catOf(g.calc)?1:0);}).slice(0,3);
  h+='<div class="card"><h2>আরো guide</h2>'+rel.map(function(x){
    return '<a class="rellink" href="/guides/'+x.slug+'" data-go="guide:'+x.slug+'"><span>'+esc(x.t)+'</span><span>›</span></a>';}).join('')+'</div>';
  return h+noticeBox();
@@ -1693,6 +1751,8 @@ function bind(){
   $$('[data-k]').forEach(function(el){
     el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){
       var k=el.dataset.k;S[page][k]=el.value;
+      $$('[data-k="'+k+'"]').forEach(function(o){if(o!==el)o.value=el.value;});
+      if(page==='bill'&&k==='recharge'&&has(el.value)&&n(el.value)>0)S.bill.prepaid='yes';
       if(page==='earthing'&&k==='soil'&&el.value!==''){
         S.earthing.rho=SOILS[+el.value][1];
         var r=$('[data-k="rho"]');if(r)r.value=S.earthing.rho;
@@ -1750,7 +1810,13 @@ document.addEventListener('click',function(e){
     var empty=S.load.rows.filter(function(r){return r.item==='';})[0];
     if(empty){empty.item=String(ai);empty.qty=1;empty.watt=APPLIANCES[ai][1]||'';}
     else S.load.rows.push({item:String(ai),qty:1,watt:APPLIANCES[ai][1]||''});
-    render();toast(APPLIANCES[ai][0]+' যোগ হয়েছে');return;}
+    render();var mm=document.getElementById('appmodal');if(mm)mm.hidden=false;toast(APPLIANCES[ai][0]+' যোগ হয়েছে — আরো যোগ করুন বা Done চাপুন');return;}
+  var rc=e.target.closest('[data-recharge]');
+  if(rc){S.bill.recharge=+rc.dataset.recharge;S.bill.prepaid='yes';render();return;}
+  var fm=e.target.closest('[data-first]');
+  if(fm){S.bill.first=fm.dataset.first;S.bill.prepaid='yes';render();return;}
+  var mt=e.target.closest('[data-meter]');
+  if(mt){S.bill.meter=mt.dataset.meter;render();return;}
   var pr=e.target.closest('[data-preset]');
   if(pr){S.bill.units=+pr.dataset.preset;render();return;}
   var ph=e.target.closest('[data-phase]');
@@ -1773,6 +1839,11 @@ document.addEventListener('click',function(e){
     b.setAttribute('aria-expanded',String(!document.getElementById(targetId).hidden));
     return;}
 
+  if(act==='daysminus'||act==='daysplus'){S.load.days=Math.max(1,Math.min(31,(+S.load.days||30)+(act==='daysplus'?1:-1)));render();return;}
+  if(act==='missedminus'||act==='missedplus'){S.bill.missed=Math.max(0,Math.min(12,(+S.bill.missed||0)+(act==='missedplus'?1:-1)));render();return;}
+  if(act==='customitem'){S.load.rows.push({item:String(APPLIANCES.length-1),qty:1,watt:''});render();return;}
+  if(act==='clearrows'){S.load.rows=[{item:'',qty:'',watt:''}];render();return;}
+  if(act==='langset'){WW_LANG=b.dataset.lang==='en'?'en':'bn';try{localStorage.setItem('ww-lang',WW_LANG);}catch(e){}if(WW_LANG==='bn')document.documentElement.setAttribute('lang','bn');render();return;}
   if(act==='appmodal'){var m=document.getElementById('appmodal');if(m){m.hidden=false;
     var q=document.getElementById('appq');if(q)q.focus();}return;}
   if(act==='appmodalclose'){var m2=document.getElementById('appmodal');if(m2)m2.hidden=true;return;}
@@ -1940,4 +2011,3 @@ render();
 document.body.classList.add('ww-ready');
 
 /* Footer author credit (all pages) */
-(function(){try{var f=document.querySelector('footer.sitefoot .inner');if(f&&f.innerHTML.indexOf('Built by Waiz')<0){var d=document.createElement('div');d.style.cssText='margin-top:8px;font-size:13px';d.innerHTML='Built by <a href="https://wkazisan.pro.bd" target="_blank" rel="noopener noreferrer">Waiz Kuruni Ahmed Zisan (wkazisan)</a> — Diploma Electrical Engineer, Bangladesh';f.appendChild(d);}}catch(e){}})();

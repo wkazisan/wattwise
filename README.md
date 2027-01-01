@@ -9,7 +9,7 @@ MCB/MCCB/RCBO protection, earthing, electricity bill, power factor, transformer,
 solar-ready modules — built for Bangladesh first, open to every country and language.
 
 🌐 **Live:** https://wattwise.asf.sale/  
-📱 **Android APK (beta v0.40, offline):** https://wattwise.asf.sale/api/apk-download — file name `WattWise.apk` (no version in the file name; the version is shown inside the app and in the download section on the home page)  
+📱 **Android APK (beta v0.50, offline):** https://wattwise.asf.sale/api/apk-download — file name `WattWise.apk` (no version in the file name; the version is shown inside the app and in the download section on the home page)  
 🏷️ **Releases:** https://github.com/wkazisan/wattwise/releases — current and past versions, each with its `WattWise.apk` attached
 
 > **Open Source (MIT) · Built with Muse AI**
@@ -27,7 +27,7 @@ solar-ready modules — built for Bangladesh first, open to every country and la
 
 ## কী আছে
 
-- **২২ calculator, beta v0.40:** Load, Cable + Voltage Drop, Protection Device (MCB/MCCB/RCCB/RCBO/overload/SPD/fuse), Earthing (pipe/chemical/plate/rod), বিদ্যুৎ বিল, PF/PFI, Transformer, Short-Circuit, Motor, UPS/IPS ও Battery, Generator, Solar PV, Phase Balancing, Busbar, IR Test, Maintenance, Protection Coordination ও Relay, Safety, Lightning/LPS, Basic Tools, Wiring Quick Reference, Electronics Study Tools
+- **২২ calculator, beta v0.50:** Load, Cable + Voltage Drop, Protection Device (MCB/MCCB/RCCB/RCBO/overload/SPD/fuse), Earthing (pipe/chemical/plate/rod), বিদ্যুৎ বিল, PF/PFI, Transformer, Short-Circuit, Motor, UPS/IPS ও Battery, Generator, Solar PV, Phase Balancing, Busbar, IR Test, Maintenance, Protection Coordination ও Relay, Safety, Lightning/LPS, Basic Tools, Wiring Quick Reference, Electronics Study Tools
 - **৮টি Bangla guide** (`/guides`): বিদ্যুৎ বিল, cable size, MCB/RCCB, earthing, load, solar net metering, PF/PFI, motor/VFD — প্রতিটায় ব্যাখ্যা, FAQ ও calculator link
 - **Android APK:** home page থেকে download, ২২ calculator + guides offline চলে (Components APK-তে নেই, website-এ আছে); নতুন version এলে app খুললেই update banner/notification
 - **Pre-render:** সব 62 route-এর static HTML — প্রথম HTML-এই title/H1/content/schema, তার ওপর app hydrate হয়; sitemap 62 URL
@@ -90,7 +90,7 @@ Dynamic architecture, কিন্তু site দেখতে কোনো build
 
 ## Android APK — repo-তে কোথায় আছে
 
-APK binary file হিসেবে repo-তে নেই। Signed `WattWise.apk` (beta v0.40)
+APK binary file হিসেবে repo-তে নেই। Signed `WattWise.apk` (beta v0.50)
 base64 **text** হিসেবে [`api/_apk-data.js`](api/_apk-data.js)-এ রাখা আছে,
 আর [`api/apk-download.js`](api/apk-download.js) সেটা decode করে
 `WattWise.apk` নামে serve করে (সঙ্গে download count)। Version তথ্য

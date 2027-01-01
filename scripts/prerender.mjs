@@ -188,13 +188,13 @@ const routes = [
   body:"<p>WattWise-এ হিসাব আপনার browser-এই হয়। আপনি যা লেখেন তা আমাদের server-এ পাঠানো হয় না; theme আর হিসাবের খসড়া আপনার device-এর localStorage-এ থাকে, Settings থেকে মুছতে পারবেন।</p><p>শুধু anonymous page view count রাখা হয় — নাম, phone বা ব্যক্তিগত তথ্য নয়। কোনো বিজ্ঞাপন বা tracking cookie নেই।</p><p>তথ্যের সূত্র: সরকারি বই ও সরকারি সংস্থার প্রকাশনা — BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025 (বিদ্যুৎ বিভাগ), Grid Code (BERC)।</p><p><a href=\"/use-policy\">Use Policy পড়ুন</a></p>"},
  {path:"/use-policy",sitemapExclude:true,lastmod:"2026-12-28",h1:"Use Policy",title:"Use Policy | WattWise",
   desc:"WattWise use policy — হিসাব চূড়ান্ত নয়, লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।",
-  body:"<p>WattWise beta v0.40 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p><p><a href=\"/privacy-policy\">Privacy Policy পড়ুন</a></p>"},
+  body:"<p>WattWise beta v0.50 — শিক্ষা ও প্রাথমিক ধারণার জন্য। <b>এই site-এর হিসাব চূড়ান্ত ধরে নেবেন না।</b> বাস্তবে কাজের আগে লাইসেন্সপ্রাপ্ত প্রকৌশলী দিয়ে যাচাই করে নিবেন।</p><p>তথ্যের সূত্র শুধু সরকারি বই ও সরকারি সংস্থার reference: BNBC 2020, বিদ্যুৎ বিধিমালা 2020, BERC tariff order, Net Metering Guideline 2025, Grid Code। যেখানে “যাচাই করে নিবেন” লেখা, সেই মান অফিসিয়াল সূত্রে নিশ্চিত নয়।</p><p>Open source (MIT) — code ব্যবহার করা যাবে, credit রাখবেন।</p><p><a href=\"/privacy-policy\">Privacy Policy পড়ুন</a></p>"},
 ];
 for (const id of toolIds) {
   const name = names[id] || id, d = descs[id] || name;
   let desc = d + " Formula, guide, উদাহরণ ও FAQ একই page-এ নিচে। ফ্রি, রেজিস্ট্রেশন ছাড়াই।";
   if (desc.length > 160) desc = (d + " ফ্রি, রেজিস্ট্রেশন ছাড়াই।").slice(0,157).replace(/\s+\S*$/,"") + "…";
-  routes.push({path:"/"+slugs[id],calc:id,lastmod:"2026-12-29",h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc});
+  routes.push({path:"/"+slugs[id],calc:id,lastmod:"2027-01-01",h1:name,title:`${name} — WattWise | বাংলায় হিসাব`,desc});
 }
 for (const g of GUIDES) routes.push({path:"/guides/"+g.slug,lastmod:"2026-12-27",h1:g.t,title:GUIDE_SHORT_TITLES[g.slug]||g.t+" | WattWise Guide",desc:g.d,guide:g,
   body:g.body.map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")+
@@ -208,13 +208,13 @@ for (const r of routes) {
   writeFileSync(out, render(r)); count++;
 }
 // Sitemap + llms from the same route list
-const today = "2026-12-29";
+const today = "2027-01-01";
 writeFileSync(join(root,"sitemap.xml"),
  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
  routes.filter(r=>!r.noindex&&!r.sitemapExclude).map(r=>`<url><loc>${SITE}${r.path}</loc><lastmod>${r.lastmod||today}</lastmod><xhtml:link rel="alternate" hreflang="bn" href="${SITE}${r.path}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${r.path}"/></url>`).join("\n") +
  `\n</urlset>\n`);
 writeFileSync(join(root,"llms.txt"),
- `# WattWise\n\n> Bangladesh electrical calculator, beta v0.40, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
+ `# WattWise\n\n> Bangladesh electrical calculator, beta v0.50, open source MIT, built with Muse AI. 22 calculators + ${GUIDES.length} Bangla guides. BNBC 2020, BERC June 2026 tariff, DESCO rules. Calculations are preliminary; verify with a licensed engineer. Net metering export credit is 90% (Guideline 2025), not 100%.\n\n## Calculators\n` +
  toolIds.map(id=>`- [${names[id]||id}](${SITE}/${slugs[id]}): ${descs[id]||""}`).join("\n") +
  `\n\n## Guides (Bangla)\n` + GUIDES.map(g=>`- [${g.t}](${SITE}/guides/${g.slug}): ${g.d}`).join("\n") +
  `\n\n## Other\n- [All calculators](${SITE}/library)\n- [Guides](${SITE}/guides)\n- [Reference](${SITE}/reference)\n- [About the author](${SITE}/about-me)\n- [Privacy Policy](${SITE}/privacy-policy)\n- [Use Policy](${SITE}/use-policy)\n- [Source code](https://github.com/wkazisan/wattwise)\n`);

@@ -1,5 +1,19 @@
 # WattWise — কাজের রেকর্ড (CHANGELOG)
 
+## 2027-01-01 — v0.50 design update (cache v37)
+
+- Calculator pages follow the reference layout: breadcrumb, big title with subtitle, white input card, tinted result box with a big answer; formula/guide/example/FAQ stay below inside each calculator.
+- Guide pages link to each other and to calculators from inside the text; related guides are chosen by category.
+- Home page helpline strip with official distribution-company numbers (DESCO 16120, DPDC 16116, BREB 16899, NESCO 16603, BPDB 16200, WZPDCL 16117, Power Division central service 16999), each verified against an official source.
+- Box spacing increased everywhere boxes touched, including FAQ items.
+- Footer rebuilt as a card (icon, name, domain, description, bullets, June 2026 BERC tariff source box, EN/বাংলা language toggle); duplicate Built-by line removed, policy/contribute/portfolio/blog links kept.
+- Mega dropdown opens on hover, fits the viewport height with its own scroll, and adapts columns to screen width.
+- "The full plan" stat cards removed from the home page.
+- Load calculator: home-type preset cards, "Your appliances" with days-per-month stepper, Custom item and Clear; add-appliance modal grouped by category with search, watt per appliance and a Done button.
+- Prepaid recharge calculator in the reference style: amount chips (500/1,000/2,000/5,000), single/three-phase toggle, clear first/second recharge buttons, months-skipped stepper, big "reaches your meter" figure, colour breakdown bar with VAT/demand/meter-rent/rebate rows, and a second-recharge note.
+- Maths unchanged: bill 180 units / 2 kW = ৳1,481.55; prepaid 600 Tk / 2 kW first recharge ৳449.67, second ৳574.29. Rebate basis unchanged.
+- Version labels updated to beta v0.50; Android APK binary is still the v0.30 build, rebuild pending.
+
 ## 2026-12-29 — SEO audit fixes (cache v36)
 
 - Components redirect is now permanent (308); all 22 maths pages consolidated into their calculator page formula section with permanent 308 redirects to the #formula anchor, removed from sitemap and internal links.
